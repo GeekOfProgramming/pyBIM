@@ -31,28 +31,29 @@
     "zero_data": "OBIETTIVO: NO EGRESS API AI"
   },
   "block2": {
-    "title": "2. Matrice di Allineamento Tecnico e Normativo",
-    "headers": ["Framework / Standard", "Obiettivo di Sicurezza", "Capacità di Implementazione Tecnica pyBIM"],
+    "title": "2. Matrice di allineamento a standard, normativa e riservatezza",
+    "headers": ["Quadro / Obbligo", "Obiettivo informativo e di sicurezza", "Approccio e ambito applicativo pyBIM"],
+    "matrix_note": "Nota: Questa matrice ha valore di riferimento tecnico e allineamento architetturale; non costituisce certificazione formale, audit indipendente di conformità né deroga agli obblighi normativi o contrattuali applicabili.",
     "rows": [
       {
-        "mandate": "ISO 19650-5 (Principi di Sicurezza Informatica)",
-        "requirement": "Tutela dei metadati e custodia del modello",
-        "execution": "L'attuale delivery BIM opera negli ACDat/CDE forniti dal cliente sotto NDA bilaterali; la ricerca di Fase III esplora l'esecuzione offline su reti isolate."
+        "mandate": "ISO 19650-5:2020 (Approccio orientato alla sicurezza)",
+        "requirement": "Approccio orientato alla sicurezza per informazioni sensibili, controllo degli accessi, gestione dei dati e requisiti di sicurezza di progetto",
+        "execution": "In Fase I le attività operano in ambienti autorizzati dal cliente secondo le regole di sicurezza di progetto; la ricerca futura R&S di Fase III esplora l'esecuzione su reti isolate come obiettivo progettuale post-Fase II (non certificata né sottoposta ad audit)."
       },
       {
-        "mandate": "UNI 11337 (Gestione Digitale)",
-        "requirement": "Controllo dei flussi informativi BIM",
-        "execution": "Gli script di automazione di Fase I operano localmente sui file Revit di progetto senza trasmettere geometrie a servizi AI pubblici di terze parti."
+        "mandate": "Serie UNI 11337 (Gestione digitale dei processi informativi)",
+        "requirement": "Flussi informativi BIM controllati, ambienti ACDat/CDE concordati, requisiti di scambio informativo e ruoli e responsabilità definiti",
+        "execution": "In Fase I modellazione BIM, coordinamento e automazione specifica per commessa seguono i requisiti di scambio e i ruoli concordati negli ACDat/CDE autorizzati dal cliente; pyBIM non detiene certificazioni sulla serie UNI 11337."
       },
       {
-        "mandate": "GDPR (Principi Regolamento UE 2016/679)",
-        "requirement": "Minimizzazione dei dati e controllo accessi",
-        "execution": "I file di progetto restano negli ambienti autorizzati dal committente; il sito web raccoglie dati minimi con informative e conservazione dichiarate."
+        "mandate": "GDPR / RGPD — Regolamento (UE) 2016/679 (Normativa di legge)",
+        "requirement": "Limitazione delle finalità, minimizzazione dei dati, limitazione della conservazione, integrità e riservatezza e misure adeguate al rischio",
+        "execution": "Distingue gli ambienti di progetto dei clienti (regolati da accordi di commessa) dai moduli pubblici del sito (Contatto, Accesso anticipato, idoneità ROI via TLS, Turnstile e invio email). Gli obblighi di legge si applicano a prescindere da certificazioni; nessuna certificazione GDPR è dichiarata e la verifica operativa rientra nella Technical Review."
       },
       {
-        "mandate": "NDA Bilaterali e Riservatezza",
-        "requirement": "Riservatezza dei dati di progetto e integrità CDE",
-        "execution": "Modelli Revit e file IFC gestiti esclusivamente attraverso i canali ACDat/CDE del cliente secondo accordi contrattuali bilaterali e NDA."
+        "mandate": "Riservatezza contrattuale e NDA (Accordi di commessa)",
+        "requirement": "Ambienti autorizzati dal cliente, canali di scambio concordati, obblighi di riservatezza specifici per commessa e responsabilità definite su accessi e gestione",
+        "execution": "Termini di riservatezza, perimetro degli NDA e canali consentiti per lo scambio di file RVT/IFC sono definiti per singolo incarico nei contratti con il cliente, senza un modello NDA unico né garanzie assolute."
       }
     ]
   },

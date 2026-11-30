@@ -31,28 +31,29 @@
     "zero_data": "TARGET: NO PUBLIC AI API EGRESS"
   },
   "block2": {
-    "title": "2. Standards & Technical Alignment Matrix",
-    "headers": ["Framework / Standard", "Security Objective", "pyBIM Technical Implementation Capability"],
+    "title": "2. Standards, Regulatory & Confidentiality Alignment Matrix",
+    "headers": ["Framework / Obligation", "Information & Security Objective", "pyBIM Approach & Implementation Scope"],
+    "matrix_note": "Note: This matrix is a technical reference and alignment overview; it does not constitute formal certification, an independent compliance audit, or a waiver of applicable statutory or contractual obligations.",
     "rows": [
       {
-        "mandate": "ISO 19650-5 (Information Security Principles)",
-        "requirement": "Metadata protection & model custody",
-        "execution": "Current BIM delivery operates within customer-provided CDEs under bilateral NDAs; planned Phase III R&D explores offline execution inside isolated client networks."
+        "mandate": "ISO 19650-5:2020 (Security-Minded Information Management)",
+        "requirement": "Security-minded approach to sensitive information, controlled access, information handling, and project-specific security requirements",
+        "execution": "Phase I engineering practices operate within agreed client-authorized environments and project-specific security rules; Phase III future R&D explores isolated-network execution as a post-Phase II design goal (not certified or audited)."
       },
       {
-        "mandate": "UNI 11337 (Digital Management)",
-        "requirement": "Controlled BIM data workflows",
-        "execution": "Phase I automation scripts run locally against project Revit files without sending model geometry to public third-party AI APIs."
+        "mandate": "UNI 11337 Series (Digital Construction Information Management)",
+        "requirement": "Controlled BIM information workflows, agreed CDE/ACDat environments, information exchange requirements, and defined roles and responsibilities",
+        "execution": "Phase I BIM modeling, coordination, and project-specific automation follow agreed exchange requirements and role boundaries within client-authorized CDEs/ACDat; pyBIM holds no UNI 11337 series certification."
       },
       {
-        "mandate": "GDPR (EU 2016/679 Principles)",
-        "requirement": "Data minimization & access control",
-        "execution": "Project engineering files stay in client-authorized repositories; the public website collects minimal voluntary enquiry data with published retention practices."
+        "mandate": "GDPR — Regulation (EU) 2016/679 (Statutory Regulation)",
+        "requirement": "Purpose limitation, data minimization, storage limitation, integrity and confidentiality, and risk-appropriate security measures",
+        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via TLS, Turnstile, and email dispatch). Statutory obligations apply regardless of certification; no GDPR certification is claimed and operational verification is part of Technical Review."
       },
       {
-        "mandate": "Bilateral NDA & Confidentiality",
-        "requirement": "BIM project data privacy & CDE integrity",
-        "execution": "Client Revit models and IFC files are managed exclusively through agreed client CDE channels governed by bilateral contracts and NDAs."
+        "mandate": "Contractual Confidentiality & NDAs (Project Agreements)",
+        "requirement": "Client-authorized environments, agreed exchange channels, project-specific confidentiality obligations, and defined access and handling responsibilities",
+        "execution": "Confidentiality terms, NDA scope, and permitted RVT/IFC exchange channels are defined per engagement under applicable client contracts rather than a single uniform NDA or absolute guarantee."
       }
     ]
   },

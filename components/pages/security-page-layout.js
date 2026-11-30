@@ -278,6 +278,12 @@ export default function SecurityPageLayout() {
               </tbody>
             </table>
           </div>
+
+          {data.block2.matrix_note && (
+            <p className="text-xs sm:text-sm text-brand-textSecondary leading-relaxed px-1">
+              {data.block2.matrix_note}
+            </p>
+          )}
         </div>
       </LegalPageSection>
 

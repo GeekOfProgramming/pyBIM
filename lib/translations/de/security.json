@@ -31,28 +31,29 @@
     "zero_data": "ZIEL: KEIN KI-API-EGRESS"
   },
   "block2": {
-    "title": "2. Standards & Technische Ausrichtungsmatrix",
-    "headers": ["Framework / Standard", "Sicherheitsziel", "Technische pyBIM-Umsetzungsfähigkeit"],
+    "title": "2. Matrix zur Ausrichtung an Standards, Recht und Vertraulichkeit",
+    "headers": ["Rahmenwerk / Verpflichtung", "Informations- & Sicherheitsziel", "pyBIM-Ansatz & Umsetzungsumfang"],
+    "matrix_note": "Hinweis: Diese Matrix dient als technische Referenz- und Ausrichtungsübersicht; sie stellt weder eine formale Zertifizierung noch ein unabhängiges Compliance-Audit oder einen Verzicht auf geltende gesetzliche oder vertragliche Verpflichtungen dar.",
     "rows": [
       {
-        "mandate": "ISO 19650-5 (Grundsätze der Informationssicherheit)",
-        "requirement": "Schutz von Metadaten & Modellverwahrung",
-        "execution": "Aktuelle BIM-Projekte laufen in kundeneigenen CDEs unter bilateralen NDAs; künftige Phase-III-F&E erforscht Offline-Ausführung in isolierten Kundennetzen."
+        "mandate": "ISO 19650-5:2020 (Sicherheitsorientiertes Informationsmanagement)",
+        "requirement": "Sicherheitsorientierter Ansatz für sensible Informationen, kontrollierten Zugriff, Informationshandhabung und projektspezifische Sicherheitsanforderungen",
+        "execution": "In Phase I erfolgen Leistungen in vereinbarten, vom Kunden autorisierten Umgebungen gemäß projektspezifischen Sicherheitsvorgaben; die künftige Phase-III-F&E untersucht eine isolierte Netzausführung als Designziel nach Phase II (nicht zertifiziert oder auditiert)."
       },
       {
-        "mandate": "UNI 11337 (Digitales Management)",
-        "requirement": "Kontrollierte BIM-Datenabläufe",
-        "execution": "Phase-I-Automatisierungsskripte laufen lokal auf Projekt-Revit-Dateien ohne Weitergabe von Modellgeometrie an öffentliche KI-APIs."
+        "mandate": "Normenreihe UNI 11337 (Digitales Informationsmanagement im Bauwesen)",
+        "requirement": "Kontrollierte BIM-Informationsabläufe, vereinbarte CDE-/ACDat-Umgebungen, Informationsaustauschanforderungen sowie definierte Rollen und Verantwortlichkeiten",
+        "execution": "In Phase I folgen BIM-Modellierung, Koordination und projektspezifische Automatisierung den vereinbarten Austauschanforderungen und Rollen in autorisierten CDEs/ACDat; eine Zertifizierung nach der Reihe UNI 11337 besteht nicht."
       },
       {
-        "mandate": "DSGVO (Grundsätze Verordnung EU 2016/679)",
-        "requirement": "Datenminimierung & Zugriffskontrolle",
-        "execution": "Projektdaten verbleiben in autorisierten Kundenumgebungen; die Website erfasst nur minimale freiwillige Anfragedaten."
+        "mandate": "DSGVO — Verordnung (EU) 2016/679 (Gesetzliche Verordnung)",
+        "requirement": "Zweckbindung, Datenminimierung, Speicherbegrenzung, Integrität und Vertraulichkeit sowie risikoadäquate Sicherheitsmaßnahmen",
+        "execution": "Unterscheidet zwischen Kundenprojektumgebungen (durch Projektverträge geregelt) und öffentlichen Website-Anfragen (Kontakt, Early Access, ROI-Prüfung über TLS, Turnstile und E-Mail-Versand). Gesetzliche Pflichten gelten unabhängig von Zertifizierungen; eine DSGVO-Zertifizierung wird nicht beansprucht, und die betriebliche Prüfung erfolgt im Technical Review."
       },
       {
-        "mandate": "Bilaterale NDAs & Vertraulichkeit",
-        "requirement": "Projektdatenschutz & CDE-Integrität",
-        "execution": "Revit-Modelle und IFC-Dateien werden ausschließlich über vereinbarte Kunden-CDE-Kanäle gemäß bilateralen Verträgen und NDAs verarbeitet."
+        "mandate": "Vertragliche Vertraulichkeit & NDAs (Projektvereinbarungen)",
+        "requirement": "Vom Kunden autorisierte Umgebungen, vereinbarte Austauschkanäle, projektspezifische Vertraulichkeitspflichten sowie definierte Zugriffs- und Handhabungsverantwortlichkeiten",
+        "execution": "Vertraulichkeitsbedingungen, NDA-Umfang und zulässige Austauschkanäle für RVT-/IFC-Dateien werden je Auftrag in den jeweiligen Kundenverträgen festgelegt — ohne einheitlichen Standard-NDA oder absolute Garantien."
       }
     ]
   },
