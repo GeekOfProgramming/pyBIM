@@ -5,28 +5,30 @@
   "title": "Engineering Data Security & Architecture Overview",
   "subtitle": "Technical overview distinguishing current Phase I specialist BIM engineering services—where project data is handled within agreed client-authorized CDE environments under confidentiality arrangements and project-specific automation—from pyBIM Cloud Connect (Phase II, approximately 70% in development, conditional Q4 2027 release target, not yet commercially available) and Sovereign Enterprise Edge AI (Phase III future R&D, where 30% reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no announced release date).",
   "scope_clarification": {
+    "eyebrow": "System Boundary",
     "title": "Architecture Scope & Dual-Zone Model",
     "badge": "Operational Boundary",
-    "client_zone_title": "Zone 1: Current BIM Delivery & Post-Phase II On-Premise R&D",
-    "client_zone_desc": "Today (Phase I), pyBIM delivers BIM modeling, coordination, QA/QC, and local C#/Python Revit automation strictly within customer-provided CDEs and bilateral NDAs (pyBIM does not provide its own commercial cloud platform today). The air-gapped Edge AI topology shown below illustrates a conceptual Phase III R&D architecture; dedicated Phase III work starts after Phase II validation and is not currently commercially available.",
-    "web_zone_title": "Zone 2: Public Website & Inbound Services (Current Infrastructure)",
-    "web_zone_desc": "Hosted on Cloudflare Workers edge architecture. Public endpoints utilize Cloudflare Turnstile for privacy-preserving bot detection and Resend for transactional email notifications (Contact and ROI lead notifications)."
+    "client_zone_title": "Zone 1: Engineering Project Environments & Future R&D",
+    "client_zone_desc": "Today (Phase I), pyBIM delivers specialist BIM engineering, multidisciplinary coordination, model QA/QC, and project-specific Revit automation within agreed client-authorized environments, CDEs, and applicable confidentiality arrangements—with infrastructure and NDA terms tailored per engagement. pyBIM Cloud Connect (Phase II) is approximately 70% in development (conditional Q4 2027 release target, not currently commercially available). Sovereign Enterprise Edge AI (Phase III) is future R&D whose 30% indicator reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no operational product or announced release date.",
+    "web_zone_title": "Zone 2: Public Website & Inbound Enquiry Services",
+    "web_zone_desc": "Separated from client engineering project environments. In source code, the public site is structured for Cloudflare Workers edge hosting and integrates Cloudflare Turnstile verification and Resend transactional email dispatch for voluntary inbound submissions (Contact, ROI Eligibility, and Early Access); production operation remains subject to deployment configuration and verification."
   },
   "block1": {
-    "title": "1. Conceptual Network Isolation Topology (Phase III R&D)",
-    "diagram_caption": "Conceptual R&D Topology (Not Commercially Available): Future Phase III architecture explored for post-Phase II validation, illustrating isolated execution inside a client network."
+    "title": "1. Conceptual Network Isolation Topology (Phase III Future R&D)",
+    "diagram_caption": "Conceptual Target Architecture (Not Operational / Not Commercially Available): Illustrates a proposed Phase III R&D design for post-Phase II validation, where restricting outbound public AI API traffic is a target architectural requirement rather than a verified operational or physical air-gapping guarantee.",
+    "diagram_aria": "Conceptual Phase III target architecture diagram illustrating a proposed client LAN perimeter without outbound public AI API connections (not operational)"
   },
   "diagram_text": {
-    "lan": "CLIENT LAN PERIMETER",
-    "edge": "pyBIM Edge Hardware / Local Docker",
+    "lan": "PROPOSED CLIENT LAN PERIMETER",
+    "edge": "Planned Edge Node / Local Docker (R&D)",
     "local_llm": "Local LLM",
     "rag": "RAG Pipeline",
     "python": "Python Engine",
-    "revit": "Revit Database",
+    "revit": "Revit Models",
     "cde": "Local CDE",
     "public_apis": "Public APIs",
     "cloud": "(External Cloud APIs)",
-    "zero_data": "NO OUTBOUND AI API EGRESS"
+    "zero_data": "TARGET: NO PUBLIC AI API EGRESS"
   },
   "block2": {
     "title": "2. Standards & Technical Alignment Matrix",

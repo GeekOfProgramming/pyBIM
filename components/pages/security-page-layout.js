@@ -70,7 +70,7 @@ export default function SecurityPageLayout() {
               <div className="flex items-center justify-between flex-wrap gap-3 border-b border-brand-border pb-4">
                 <div>
                   <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                    System Boundary
+                    {data.scope_clarification.eyebrow || "System Boundary"}
                   </span>
                   <h2 id="dual-zone-heading" className="text-xl sm:text-2xl font-bold text-brand-textPrimary">
                     {data.scope_clarification.title}
@@ -126,7 +126,7 @@ export default function SecurityPageLayout() {
                   viewBox="0 0 800 400"
                   className="w-full min-w-[680px] h-auto font-mono select-none"
                   role="img"
-                  aria-label="Network isolation architecture diagram showing client LAN perimeter isolated from public cloud APIs"
+                  aria-label={data.block1.diagram_aria || "Conceptual Phase III target architecture diagram illustrating a proposed client LAN perimeter without outbound public AI API connections (not operational)"}
                 >
                   {/* Client LAN Perimeter */}
                   <rect

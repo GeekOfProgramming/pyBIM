@@ -5,28 +5,30 @@
   "title": "Engineering-Datensicherheit & Architekturübersicht",
   "subtitle": "Technische Übersicht zur klaren Abgrenzung der aktuellen spezialisierten BIM-Ingenieurleistungen der Phase I — bei denen Projektdaten in vereinbarten, vom Kunden autorisierten CDE-Umgebungen unter Vertraulichkeitsvereinbarungen und mit projektspezifischer Automatisierung verarbeitet werden — von pyBIM Cloud Connect (Phase II, ca. 70 % Entwicklungsstand, bedingtes kommerzielles Ziel Q4 2027, derzeit nicht kommerziell verfügbar) sowie Sovereign Enterprise Edge AI (künftige F&E der Phase III, bei der sich 30 % ausschließlich auf gemeinsame technologische Grundlagen mit Phase II beziehen; die dedizierte Entwicklung beginnt erst nach Abschluss und Validierung von Phase II, ohne angekündigtes Release-Datum).",
   "scope_clarification": {
+    "eyebrow": "Systemgrenze",
     "title": "Architektur-Geltungsbereich & Zwei-Zonen-Modell",
     "badge": "Betriebsgrenze",
-    "client_zone_title": "Zone 1: Aktive BIM-Lieferung & Geplante On-Premise-F&E (nach Phase II)",
-    "client_zone_desc": "Heute (Phase I) erbringt pyBIM BIM-Modellierung, Koordination, QA/QC und lokale C#/Python-Revit-Skripte direkt in kundeneigenen CDE-Umgebungen unter bilateralen NDAs (pyBIM bietet derzeit keine eigene kommerzielle Cloud-Plattform an). Die unten dargestellte Air-Gapped-Edge-AI-Topologie beschreibt ein künftiges Phase-III-F&E-Konzept; dessen dedizierte Entwicklung startet erst nach Validierung von Phase II und ist derzeit nicht kommerziell verfügbar.",
-    "web_zone_title": "Zone 2: Öffentliche Website & Kontaktinfrastruktur (Aktuelle Infrastruktur)",
-    "web_zone_desc": "Gehostet auf der serverlosen Edge-Architektur von Cloudflare Workers. Öffentliche Endpunkte nutzen Cloudflare Turnstile zur datenschutzfreundlichen Bot-Abwehr und Resend für transaktionale E-Mail-Benachrichtigungen (Kontaktanfragen und ROI-Lead-Mitteilungen)."
+    "client_zone_title": "Zone 1: Projektumgebungen & künftige F&E",
+    "client_zone_desc": "Heute (Phase I) erbringt pyBIM spezialisiertes BIM-Engineering, fachübergreifende Koordination, Modell-QA/QC sowie projektspezifische Revit-Automatisierung innerhalb vereinbarter, vom Kunden autorisierter Umgebungen, CDEs und jeweils passender Vertraulichkeitsvereinbarungen. pyBIM Cloud Connect (Phase II) befindet sich zu ca. 70 % in Entwicklung (bedingtes kommerzielles Ziel Q4 2027, derzeit nicht kommerziell verfügbar). Sovereign Enterprise Edge AI (Phase III) ist künftige F&E, bei der sich die 30-%-Angabe ausschließlich auf gemeinsame technologische Grundlagen mit Phase II bezieht; die dedizierte Entwicklung beginnt erst nach Abschluss und Validierung von Phase II — ohne operatives Produkt oder angekündigtes Release-Datum.",
+    "web_zone_title": "Zone 2: Öffentliche Website & Anfragedienste",
+    "web_zone_desc": "Getrennt von den Engineering-Projektumgebungen der Kunden. Im Quellcode ist die öffentliche Website für Edge-Hosting auf Cloudflare Workers ausgelegt und bindet Cloudflare Turnstile sowie den transaktionalen E-Mail-Versand über Resend für freiwillige Anfragen (Kontakt, ROI-Prüfung und Early Access) ein; der produktive Betrieb hängt von der Bereitstellungskonfiguration und der technischen Abnahme ab."
   },
   "block1": {
-    "title": "1. Konzeptionelle Netzwerk-Isolationsarchitektur (Phase-III-F&E)",
-    "diagram_caption": "Konzeptionelle F&E-Topologie (Nicht kommerziell verfügbar): Künftiges Phase-III-Zielkonzept für den Zeitraum nach der Phase-II-Validierung zur isolierten Ausführung im Kundennetzwerk."
+    "title": "1. Konzeptionelle Netzwerk-Isolationstopologie (Künftige Phase-III-F&E)",
+    "diagram_caption": "Konzeptionelle Zielarchitektur (Nicht operativ / Nicht kommerziell verfügbar): Veranschaulicht ein künftiges Phase-III-F&E-Konzept für die Zeit nach der Phase-II-Validierung, bei dem die Unterbindung ausgehenden Datenverkehrs an öffentliche KI-APIs eine geplante Architekturanforderung und keine verifizierte betriebliche oder physische Air-Gap-Garantie darstellt.",
+    "diagram_aria": "Konzeptionelles Zielarchitekturdiagramm für Phase III, das einen geplanten Kunden-LAN-Perimeter ohne ausgehende Verbindungen zu öffentlichen KI-APIs darstellt (nicht operativ)"
   },
   "diagram_text": {
-    "lan": "KUNDEN-LAN-PERIMETER",
-    "edge": "pyBIM Edge-Hardware / Lokales Docker",
+    "lan": "GEPLANTER KUNDEN-LAN-PERIMETER",
+    "edge": "Geplanter Edge-Node / Docker (F&E)",
     "local_llm": "Lokales LLM",
     "rag": "RAG-Pipeline",
     "python": "Python-Engine",
-    "revit": "Revit-Datenbank",
+    "revit": "Revit-Modelle",
     "cde": "Lokale CDE",
     "public_apis": "Öffentliche APIs",
     "cloud": "(Externe Cloud-APIs)",
-    "zero_data": "KEINE WEITERGABE AN KI-APIS"
+    "zero_data": "ZIEL: KEIN KI-API-EGRESS"
   },
   "block2": {
     "title": "2. Standards & Technische Ausrichtungsmatrix",
