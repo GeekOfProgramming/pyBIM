@@ -66,37 +66,37 @@
   },
   "block4": {
     "title": "4. Security Engineering & Infrastructure Protocols",
-    "sector1_title": "Private Automation & Cloud Connect (Phase I / Target 2027)",
+    "sector1_title": "Private Automation & Cloud Connect (Phase I / Phase II Target Q4 2027)",
     "sector1_items": [
       {
-        "title": "Encrypted Storage & Access Hygiene",
-        "text": "Supports encrypted storage (AES-256) and isolated project workspaces for custom Phase I tooling and planned 2027 Cloud Connect modules."
+        "title": "Encryption at Rest, Access Control & Workspaces",
+        "text": "Where required by client IT policies or project contracts, Phase I tooling can align with client-managed encryption at rest (such as AES-256), role-based access control, and workspace separation; these are also planned architectural requirements for pyBIM Cloud Connect (Phase II, ~70% in development, conditional Q4 2027 target, not yet commercially available)."
       },
       {
-        "title": "Authenticated Transport Tunnels",
-        "text": "Supports access control and encrypted administrative tunnels (such as WireGuard or Tailscale) where required by client IT policies."
+        "title": "Transport Encryption & Network Segmentation",
+        "text": "Encryption in transit and network segmentation depend on agreed client environments. Encrypted administrative tunnels (such as WireGuard or Tailscale) are referenced as optional project-specific controls or planned Phase II options, not standard deployed pyBIM infrastructure."
       }
     ],
-    "sector2_title": "Future Edge Appliance Concept (Phase III R&D — No Date)",
+    "sector2_title": "Future Edge Appliance Concept (Phase III R&D — No Release Date)",
     "sector2_items": [
       {
-        "title": "Hardened OS Research Architecture",
-        "text": "Conceptual post-Phase II target architecture evaluating hardened Linux environments with mandatory access controls such as AppArmor or SELinux (not yet commercially available)."
+        "title": "Hardened Linux & Access-Control Evaluation",
+        "text": "Conceptual post-Phase II R&D direction evaluating hardened Linux environments with mandatory access controls such as AppArmor or SELinux. Dedicated Phase III development has not started; these remain unimplemented design objectives, not certified operating systems."
       },
       {
-        "title": "On-Premise Isolation Concept",
-        "text": "Future R&D concept for local headless execution after Phase II completion and validation; not an active deployment offering or certified defense hardware."
+        "title": "On-Premise Headless Execution Objective",
+        "text": "Future R&D objective exploring isolated on-premise headless processing after Phase II completion and validation (30% reflects only shared Phase II foundations)—not an operational prototype, physical air-gap guarantee, or accredited hardware."
       }
     ],
-    "sector3_title": "Public Web Sector (Cloudflare & Edge)",
+    "sector3_title": "Public Website Infrastructure (Source-Level Architecture)",
     "sector3_items": [
       {
-        "title": "Edge Delivery & Turnstile",
-        "text": "Public website served globally via Cloudflare Workers serverless edge. Cloudflare Turnstile provides bot defense without tracking cookies."
+        "title": "Cloudflare Workers, Turnstile & Endpoint Checks",
+        "text": "In source code, the site targets Cloudflare Workers (OpenNext) and applies input validation, per-isolate rate limiting, and Cloudflare Turnstile on Contact, Early Access, and ROI eligibility endpoints without advertising tracking cookies. Live production operation remains subject to deployment verification."
       },
       {
-        "title": "Transactional Email (Resend)",
-        "text": "Contact submissions and ROI lead notifications dispatched via Resend TLS-encrypted transactional APIs with payload validation."
+        "title": "Inbound Email Transport (Resend / SMTP) & TLS",
+        "text": "Configured inbound routes support Resend or SMTP over TLS (mock transport is blocked in production) for Contact, Early Access, and ROI notifications. Transport encryption is not end-to-end email encryption; live keys and delivery remain subject to Technical Review."
       }
     ]
   }

@@ -65,38 +65,38 @@
     "purge_text": "Nell'architettura concettuale R&S di Fase III, eventuali vettori intermedi e artefatti temporanei di elaborazione sono concepiti come obiettivi progettuali da gestire in memoria e rimuovere al termine dell'operazione, distinguendoli dai modelli BIM sorgente nell'ACDat/CDE, dagli elaborati autorizzati, da eventuali indici persistenti e dai log locali di audit. Tali controlli non costituiscono funzionalità attualmente implementate né garanzie di cancellazione certificata."
   },
   "block4": {
-    "title": "4. Ingegneria della Sicurezza e Protocolli di Infrastruttura",
-    "sector1_title": "Automazione Privata & Cloud Connect (Fase I / Target 2027)",
+    "title": "4. Ingegneria della sicurezza e protocolli di infrastruttura",
+    "sector1_title": "Automazione privata e Cloud Connect (Fase I / Target Fase II Q4 2027)",
     "sector1_items": [
       {
-        "title": "Crittografia & Igiene degli Accessi",
-        "text": "Supporto a storage cifrato AES-256 e ambienti isolati per gli strumenti personalizzati di Fase I e i futuri moduli Cloud Connect (target Q4 2027)."
+        "title": "Crittografia at-rest, controllo accessi e workspace",
+        "text": "Quando previsto da policy IT o contratti del cliente, gli strumenti di Fase I possono operare con cifratura at-rest gestita dal cliente (es. AES-256), controllo accessi e separazione degli spazi; tali controlli sono anche requisiti pianificati per pyBIM Cloud Connect (Fase II, ~70% in sviluppo, target condizionato Q4 2027, non ancora disponibile)."
       },
       {
-        "title": "Tunnel di Rete Autenticati",
-        "text": "Accesso controllato tramite tunnel cifrati autenticati (es. WireGuard o Tailscale) quando previsto dalle policy IT del cliente."
+        "title": "Crittografia in transito e segmentazione di rete",
+        "text": "La cifratura in transito e la segmentazione dipendono dagli ambienti concordati con il cliente. Eventuali tunnel cifrati (es. WireGuard o Tailscale) rappresentano possibili controlli di commessa o opzioni pianificate per la Fase II, non infrastruttura standard già attiva."
       }
     ],
-    "sector2_title": "Concept Edge Appliance Futuro (R&S Fase III — Senza Data)",
+    "sector2_title": "Concept Edge Appliance futuro (R&S Fase III — Senza data)",
     "sector2_items": [
       {
-        "title": "Architettura OS Hardened in Ricerca",
-        "text": "Architettura concettuale post-Fase II basata su ambienti Linux rinforzati con controlli d'accesso AppArmor o SELinux (non ancora disponibile sul mercato)."
+        "title": "Valutazione Linux hardened e controlli d'accesso",
+        "text": "Direzione concettuale R&S post-Fase II per valutare ambienti Linux rinforzati con controlli obbligatori come AppArmor o SELinux. Lo sviluppo dedicato della Fase III non è ancora iniziato: si tratta di obiettivi progettuali, non di sistemi certificati."
       },
       {
-        "title": "Concept di Isolamento Locale",
-        "text": "Direzione esplorativa per esecuzione locale dedicata dopo la validazione della Fase II; non costituisce un'offerta commerciale attiva né hardware accreditato."
+        "title": "Obiettivo di esecuzione on-premise isolata",
+        "text": "Obiettivo futuro R&S per l'elaborazione locale headless dopo completamento e validazione della Fase II (il 30% riflette solo basi condivise con la Fase II): non è un prototipo operativo, una garanzia di air-gap fisico né hardware accreditato."
       }
     ],
-    "sector3_title": "Settore Web Pubblico (Cloudflare & Edge)",
+    "sector3_title": "Infrastruttura sito web pubblico (Architettura sorgente)",
     "sector3_items": [
       {
-        "title": "Distribuzione Edge e Turnstile",
-        "text": "Sito web pubblico erogato tramite Cloudflare Workers. Cloudflare Turnstile protegge da bot automatizzati senza cookie pubblicitari."
+        "title": "Cloudflare Workers, Turnstile e controlli endpoint",
+        "text": "Nel codice sorgente il sito è predisposto per Cloudflare Workers (OpenNext) e applica validazione input, rate limiting e Cloudflare Turnstile su Contatto, Accesso anticipato e idoneità ROI senza cookie di tracciamento pubblicitario. L'operatività live è soggetta a verifica di rilascio."
       },
       {
-        "title": "Email Transazionali (Resend)",
-        "text": "Invio dei moduli di contatto e delle notifiche lead ROI gestito tramite API transazionali Resend con crittografia TLS e validazione dei dati."
+        "title": "Trasporto email (Resend / SMTP) e TLS",
+        "text": "Gli endpoint di invio supportano Resend o SMTP su TLS (il trasporto mock è bloccato in produzione) per notifiche di Contatto, Accesso anticipato e ROI. La cifratura di trasporto non equivale a crittografia end-to-end; chiavi e recapito in produzione rientrano nella Technical Review."
       }
     ]
   }

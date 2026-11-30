@@ -66,37 +66,37 @@
   },
   "block4": {
     "title": "4. Sicherheitstechnik & Infrastrukturprotokolle",
-    "sector1_title": "Private Automatisierung & Cloud Connect (Phase I / Ziel 2027)",
+    "sector1_title": "Private Automatisierung & Cloud Connect (Phase I / Phase-II-Ziel Q4 2027)",
     "sector1_items": [
       {
-        "title": "Verschlüsselter Speicher & Zugriffshygiene",
-        "text": "Unterstützt AES-256-Verschlüsselung und getrennte Projekt-Arbeitsbereiche für Phase-I-Automatisierung sowie für 2027 geplante Cloud-Connect-Module."
+        "title": "Ruhende Verschlüsselung, Zugriffskontrolle & Workspaces",
+        "text": "Sofern IT-Richtlinien oder Kundenverträge dies vorsehen, lassen sich Phase-I-Werkzeuge in kundenseitig verwaltete Verschlüsselung at rest (z. B. AES-256), Zugriffskontrollen und getrennte Arbeitsbereiche einbinden; dies sind zugleich geplante Architekturanforderungen für pyBIM Cloud Connect (Phase II, ca. 70 % entwickelt, bedingtes Ziel Q4 2027, nicht kommerziell verfügbar)."
       },
       {
-        "title": "Authentifizierte Transporttunnel",
-        "text": "Unterstützt Zugriffskontrollen und verschlüsselte Tunnel (z. B. WireGuard oder Tailscale) gemäß IT-Richtlinien des Kunden."
+        "title": "Transportverschlüsselung & Netzwerksegmentierung",
+        "text": "Transportverschlüsselung und Netzwerksegmentierung richten sich nach vereinbarten Kundenumgebungen. Verschlüsselte Tunnel (z. B. WireGuard oder Tailscale) sind optionale projektbezogene Kontrollen oder geplante Phase-II-Optionen, keine standardmäßig betriebene pyBIM-Infrastruktur."
       }
     ],
     "sector2_title": "Künftiges Edge-Appliance-Konzept (Phase-III-F&E — Ohne Datum)",
     "sector2_items": [
       {
-        "title": "Gehärtete OS-Forschungsarchitektur",
-        "text": "Konzeptionelle Zielarchitektur nach Phase II zur Evaluierung gehärteter Linux-Systeme mit AppArmor oder SELinux (noch nicht kommerziell verfügbar)."
+        "title": "Evaluierung gehärteter Linux-Systeme & MAC",
+        "text": "Konzeptionelle F&E-Richtung nach Phase II zur Evaluierung gehärteter Linux-Umgebungen mit Mandatory Access Controls wie AppArmor oder SELinux. Die dedizierte Phase-III-Entwicklung hat noch nicht begonnen; dies sind Entwurfsziele und keine zertifizierten Betriebssysteme."
       },
       {
-        "title": "Lokales Isolationskonzept",
-        "text": "Künftiges F&E-Konzept für lokale On-Premise-Ausführung nach Abschluss und Validierung von Phase II — kein aktives Produktangebot und keine Verteidigungs-/Geheimschutz-Akkreditierung."
+        "title": "Entwurfsziel lokaler Headless-Ausführung",
+        "text": "Künftiges F&E-Ziel für isolierte On-Premise-Verarbeitung nach Abschluss und Validierung von Phase II (30 % beziehen sich nur auf gemeinsame Phase-II-Grundlagen) — kein operativer Prototyp, keine physische Air-Gap-Garantie und keine akkreditierte Hardware."
       }
     ],
-    "sector3_title": "Öffentlicher Web-Bereich (Cloudflare & Edge)",
+    "sector3_title": "Öffentliche Website-Infrastruktur (Quellcode-Architektur)",
     "sector3_items": [
       {
-        "title": "Edge-Bereitstellung & Turnstile",
-        "text": "Öffentliche Website weltweit über Cloudflare Workers bereitgestellt. Cloudflare Turnstile bietet Bot-Schutz ohne Werbe-Cookies."
+        "title": "Cloudflare Workers, Turnstile & Endpunktprüfungen",
+        "text": "Im Quellcode ist die Website für Cloudflare Workers (OpenNext) ausgelegt und nutzt Eingabevalidierung, Rate-Limiting sowie Cloudflare Turnstile auf Kontakt-, Early-Access- und ROI-Endpunkten ohne Werbe-Tracking-Cookies. Der produktive Betrieb unterliegt der Release-Prüfung."
       },
       {
-        "title": "Transaktionale E-Mails (Resend)",
-        "text": "Übermittlung von Kontaktanfragen und ROI-Lead-Mitteilungen über TLS-verschlüsselte Schnittstellen von Resend mit Datenvalidierung."
+        "title": "E-Mail-Transport (Resend / SMTP) & TLS",
+        "text": "Konfigurierte Endpunkte unterstützen Resend oder SMTP über TLS (Mock-Transport ist in Produktion gesperrt) für Kontakt-, Early-Access- und ROI-Meldungen. Transportverschlüsselung ist keine Ende-zu-Ende-E-Mail-Verschlüsselung; Produktivschlüssel und Zustellung werden im Technical Review geprüft."
       }
     ]
   }
