@@ -24,7 +24,7 @@ export default function SecurityPageLayout() {
           <ol className="flex items-center gap-2 text-xs font-mono text-brand-textSecondary">
             <li>
               <Link href="/" className="hover:text-brand-primary transition-colors">
-                pybim.com
+                {language === "it" ? "pybim.it" : "pybim.com"}
               </Link>
             </li>
             <li aria-hidden="true" className="text-brand-border">/</li>
