@@ -11,11 +11,11 @@
     "client_zone_title": "Zone 1: Engineering Project Environments & Future R&D",
     "client_zone_desc": "Today (Phase I), pyBIM delivers specialist BIM engineering, multidisciplinary coordination, model QA/QC, and project-specific Revit automation within agreed client-authorized environments, CDEs, and applicable confidentiality arrangements—with infrastructure and NDA terms tailored per engagement. pyBIM Cloud Connect (Phase II) is approximately 70% in development (conditional Q4 2027 release target, not currently commercially available). Sovereign Enterprise Edge AI (Phase III) is future R&D whose 30% indicator reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no operational product or announced release date.",
     "web_zone_title": "Zone 2: Public Website & Inbound Enquiry Services",
-    "web_zone_desc": "Separated from client engineering project environments. In source code, the public site is structured for Cloudflare Workers edge hosting and integrates Cloudflare Turnstile verification and Resend transactional email dispatch for voluntary inbound submissions (Contact, ROI Eligibility, and Early Access); production operation remains subject to deployment configuration and verification."
+    "web_zone_desc": "Separated from client engineering project environments. The public site is structured for Cloudflare Workers edge hosting and integrates Cloudflare Turnstile verification for voluntary inbound enquiries (Contact, ROI Eligibility, and Early Access) alongside outbound transactional email notifications (Resend HTTPS API or SMTP, depending on deployment configuration); live operation remains subject to pre-release verification."
   },
   "block1": {
     "title": "1. Conceptual Network Isolation Topology (Phase III Future R&D)",
-    "diagram_caption": "Conceptual Target Architecture (Not Operational / Not Commercially Available): Illustrates a proposed Phase III R&D design for post-Phase II validation, where restricting outbound public AI API traffic is a target architectural requirement rather than a verified operational or physical air-gapping guarantee.",
+    "diagram_caption": "Conceptual Target Architecture (Not Operational / Not Commercially Available): Illustrates a proposed Phase III R&D design for after Phase II completion and validation, where restricting outbound public AI API traffic is a target architectural requirement rather than a verified operational or physical air-gapping guarantee.",
     "diagram_aria": "Conceptual Phase III target architecture diagram illustrating a proposed client LAN perimeter without outbound public AI API connections (not operational)"
   },
   "diagram_text": {
@@ -48,7 +48,7 @@
       {
         "mandate": "GDPR — Regulation (EU) 2016/679 (Statutory Regulation)",
         "requirement": "Purpose limitation, data minimization, storage limitation, integrity and confidentiality, and risk-appropriate security measures",
-        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via TLS, Turnstile, and email dispatch). Statutory obligations apply regardless of certification; no GDPR certification is claimed and operational verification is part of Technical Review."
+        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via TLS, Turnstile, and outbound email dispatch). Statutory obligations apply regardless of certification; no GDPR certification is claimed and live operational verification is completed prior to release."
       },
       {
         "mandate": "Contractual Confidentiality & NDAs (Project Agreements)",
@@ -60,7 +60,7 @@
   "block3": {
     "title": "3. Engineering Data Handling, Retention & Future Edge AI Objectives",
     "notice_title": "CURRENT PROJECT DATA, PUBLIC WEBSITE & PHASE III R&D OBJECTIVES",
-    "notice_text": "In Phase I, specialist BIM engineering data is handled within agreed client-authorized environments, project-specific CDEs, agreed exchange channels, and applicable contractual confidentiality and retention terms. Public website submissions (Cloudflare/Turnstile, Contact, Early Access, ROI requests, transactional email, and operational logs) are handled separately under website privacy practices. Sovereign Enterprise Edge AI (Phase III) is future R&D—dedicated development starts only after Phase II validation, with no announced release date—and aims to avoid external AI-related telemetry while preserving necessary local security and audit logging.",
+    "notice_text": "In Phase I, specialist BIM engineering data is handled within agreed client-authorized environments, project-specific CDEs, agreed exchange channels, and applicable contractual confidentiality and retention terms. Public website submissions (Cloudflare/Turnstile, Contact, Early Access, ROI requests, transactional email, and operational logs) are handled separately under website privacy practices. Sovereign Enterprise Edge AI (Phase III) is future R&D—dedicated development starts only after Phase II completion and validation, with no announced release date—and aims to avoid external AI-related telemetry while preserving necessary local security and audit logging.",
     "purge_title": "PROPOSED IN-MEMORY PROCESSING & ARTIFACT LIFECYCLE OBJECTIVES (PHASE III R&D)",
     "purge_text": "In the conceptual Phase III R&D architecture, temporary processing artifacts and intermediate vectors are intended as design objectives to be handled transiently in memory and disposed of after task completion—distinct from source BIM models in the client CDE, authorized deliverables, persistent indexes where configured, and local audit logs. These memory-lifecycle controls are future engineering goals, not currently implemented or verified sanitization guarantees."
   },
@@ -88,15 +88,15 @@
         "text": "Future R&D objective exploring isolated on-premise headless processing after Phase II completion and validation (30% reflects only shared Phase II foundations)—not an operational prototype, physical air-gap guarantee, or accredited hardware."
       }
     ],
-    "sector3_title": "Public Website Infrastructure (Source-Level Architecture)",
+    "sector3_title": "Public Website Infrastructure (Web & Inbound Services)",
     "sector3_items": [
       {
         "title": "Cloudflare Workers, Turnstile & Endpoint Checks",
-        "text": "In source code, the site targets Cloudflare Workers (OpenNext) and applies input validation, per-isolate rate limiting, and Cloudflare Turnstile on Contact, Early Access, and ROI eligibility endpoints without advertising tracking cookies. Live production operation remains subject to deployment verification."
+        "text": "The public site targets Cloudflare Workers (OpenNext) and applies input validation, in-memory per-isolate rate limiting (not distributed cross-isolate WAF throttling), and Cloudflare Turnstile bot verification on Contact, Early Access, and ROI eligibility endpoints. Live deployment remains subject to pre-release verification."
       },
       {
-        "title": "Inbound Email Transport (Resend / SMTP) & TLS",
-        "text": "Configured inbound routes support Resend or SMTP over TLS (mock transport is blocked in production) for Contact, Early Access, and ROI notifications. Transport encryption is not end-to-end email encryption; live keys and delivery remain subject to Technical Review."
+        "title": "Outbound Transactional Email (Resend / SMTP)",
+        "text": "Inbound enquiries trigger outbound notifications via Resend HTTPS API or Nodemailer SMTP (mock transport is blocked in production); SMTP uses implicit TLS on port 465 without enforced STARTTLS (requireTLS) on other ports, and transport encryption is not end-to-end email encryption."
       }
     ]
   }

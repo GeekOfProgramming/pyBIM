@@ -11,11 +11,11 @@
     "client_zone_title": "Zona 1: Ambienti di progetto e ricerca futura",
     "client_zone_desc": "Oggi (Fase I), pyBIM eroga ingegneria BIM specialistica, coordinamento multidisciplinare, QA/QC dei modelli e automazione Revit specifica per commessa all'interno di ambienti e ACDat/CDE concordati e autorizzati dal cliente, secondo accordi di riservatezza definiti per singolo incarico. pyBIM Cloud Connect (Fase II) è al 70% circa di sviluppo (obiettivo commerciale condizionato al Q4 2027, non ancora disponibile). Sovereign Enterprise Edge AI (Fase III) è ricerca futura R&S: l'indicatore del 30% riflette esclusivamente basi tecnologiche condivise con la Fase II; lo sviluppo dedicato inizierà solo dopo completamento e validazione della Fase II, senza alcun prodotto operativo né data di rilascio annunciata.",
     "web_zone_title": "Zona 2: Sito web pubblico e servizi di contatto",
-    "web_zone_desc": "Separata dagli ambienti di progetto dei clienti. Nel codice sorgente il sito pubblico è predisposto per l'hosting edge su Cloudflare Workers e integra la verifica Cloudflare Turnstile e l'invio email transazionale tramite Resend per le richieste volontarie (Contatto, idoneità ROI e Accesso anticipato); l'operatività in produzione è subordinata alla configurazione e alla verifica del rilascio."
+    "web_zone_desc": "Separata dagli ambienti di progetto dei clienti. Il sito pubblico è predisposto per l'hosting edge su Cloudflare Workers e integra la verifica Cloudflare Turnstile per le richieste volontarie in ingresso (Contatto, idoneità ROI e Accesso anticipato), insieme all'invio di notifiche email transazionali in uscita (API HTTPS Resend o SMTP, in base alla configurazione di rilascio); l'operatività live è soggetta a verifica pre-rilascio."
   },
   "block1": {
     "title": "1. Topologia concettuale di isolamento di rete (R&S futura Fase III)",
-    "diagram_caption": "Architettura concettuale obiettivo (Non operativa / Non disponibile commercialmente): illustra un modello futuro di Fase III successivo alla validazione della Fase II, in cui l'assenza di traffico verso API AI pubbliche rappresenta un requisito architetturale proposto e non una garanzia operativa o fisica già verificata.",
+    "diagram_caption": "Architettura concettuale obiettivo (Non operativa / Non disponibile commercialmente): illustra un modello futuro di Fase III successivo al completamento e alla validazione della Fase II, in cui l'assenza di traffico verso API AI pubbliche rappresenta un requisito architetturale proposto e non una garanzia operativa o fisica già verificata.",
     "diagram_aria": "Diagramma concettuale dell'architettura obiettivo di Fase III che illustra un perimetro LAN cliente proposto senza connessioni in uscita verso API AI pubbliche (non operativo)"
   },
   "diagram_text": {
@@ -48,7 +48,7 @@
       {
         "mandate": "GDPR / RGPD — Regolamento (UE) 2016/679 (Normativa di legge)",
         "requirement": "Limitazione delle finalità, minimizzazione dei dati, limitazione della conservazione, integrità e riservatezza e misure adeguate al rischio",
-        "execution": "Distingue gli ambienti di progetto dei clienti (regolati da accordi di commessa) dai moduli pubblici del sito (Contatto, Accesso anticipato, idoneità ROI via TLS, Turnstile e invio email). Gli obblighi di legge si applicano a prescindere da certificazioni; nessuna certificazione GDPR è dichiarata e la verifica operativa rientra nella Technical Review."
+        "execution": "Distingue gli ambienti di progetto dei clienti (regolati da accordi di commessa) dai moduli pubblici del sito (Contatto, Accesso anticipato, idoneità ROI via TLS, Turnstile e invio email in uscita). Gli obblighi di legge si applicano a prescindere da certificazioni; nessuna certificazione GDPR è dichiarata e la verifica operativa viene completata prima del rilascio."
       },
       {
         "mandate": "Riservatezza contrattuale e NDA (Accordi di commessa)",
@@ -60,7 +60,7 @@
   "block3": {
     "title": "3. Gestione dei dati di progetto, conservazione e obiettivi R&S",
     "notice_title": "DATI DI PROGETTO ATTUALI, SITO WEB E OBIETTIVI R&S FASE III",
-    "notice_text": "In Fase I i dati dei progetti BIM sono gestiti negli ambienti autorizzati dal cliente, negli ACDat/CDE concordati, attraverso canali di scambio definiti e secondo i termini contrattuali di riservatezza e conservazione applicabili. I dati del sito pubblico (infrastruttura Cloudflare/Turnstile, moduli Contatto, Accesso anticipato e ROI, email transazionali e log operativi) sono trattati separatamente. Sovereign Enterprise Edge AI (Fase III) è ricerca futura R&S — il cui sviluppo dedicato inizierà solo dopo la validazione della Fase II, senza data annunciata — con l'obiettivo progettuale di evitare telemetria AI esterna mantenendo i necessari log locali di sicurezza e audit.",
+    "notice_text": "In Fase I i dati dei progetti BIM sono gestiti negli ambienti autorizzati dal cliente, negli ACDat/CDE concordati, attraverso canali di scambio definiti e secondo i termini contrattuali di riservatezza e conservazione applicabili. I dati del sito pubblico (infrastruttura Cloudflare/Turnstile, moduli Contatto, Accesso anticipato e ROI, email transazionali e log operativi) sono trattati separatamente. Sovereign Enterprise Edge AI (Fase III) è ricerca futura R&S — il cui sviluppo dedicato inizierà solo dopo il completamento e la validazione della Fase II, senza data annunciata — con l'obiettivo progettuale di evitare telemetria AI esterna mantenendo i necessari log locali di sicurezza e audit.",
     "purge_title": "OBIETTIVI DI ELABORAZIONE IN MEMORIA E CICLO DI VITA (R&S FASE III)",
     "purge_text": "Nell'architettura concettuale R&S di Fase III, eventuali vettori intermedi e artefatti temporanei di elaborazione sono concepiti come obiettivi progettuali da gestire in memoria e rimuovere al termine dell'operazione, distinguendoli dai modelli BIM sorgente nell'ACDat/CDE, dagli elaborati autorizzati, da eventuali indici persistenti e dai log locali di audit. Tali controlli non costituiscono funzionalità attualmente implementate né garanzie di cancellazione certificata."
   },
@@ -88,15 +88,15 @@
         "text": "Obiettivo futuro R&S per l'elaborazione locale headless dopo completamento e validazione della Fase II (il 30% riflette solo basi condivise con la Fase II): non è un prototipo operativo, una garanzia di air-gap fisico né hardware accreditato."
       }
     ],
-    "sector3_title": "Infrastruttura sito web pubblico (Architettura sorgente)",
+    "sector3_title": "Infrastruttura sito web pubblico (Servizi web e invio)",
     "sector3_items": [
       {
         "title": "Cloudflare Workers, Turnstile e controlli endpoint",
-        "text": "Nel codice sorgente il sito è predisposto per Cloudflare Workers (OpenNext) e applica validazione input, rate limiting e Cloudflare Turnstile su Contatto, Accesso anticipato e idoneità ROI senza cookie di tracciamento pubblicitario. L'operatività live è soggetta a verifica di rilascio."
+        "text": "Il sito pubblico è predisposto per Cloudflare Workers (OpenNext) e applica validazione input, rate limiting in memoria per singolo isolate (non throttling distribuito WAF tra isolate) e verifica anti-bot Cloudflare Turnstile su Contatto, Accesso anticipato e idoneità ROI. Il rilascio live è soggetto a verifica pre-rilascio."
       },
       {
-        "title": "Trasporto email (Resend / SMTP) e TLS",
-        "text": "Gli endpoint di invio supportano Resend o SMTP su TLS (il trasporto mock è bloccato in produzione) per notifiche di Contatto, Accesso anticipato e ROI. La cifratura di trasporto non equivale a crittografia end-to-end; chiavi e recapito in produzione rientrano nella Technical Review."
+        "title": "Email transazionali in uscita (Resend / SMTP)",
+        "text": "Le richieste in ingresso attivano notifiche in uscita tramite API HTTPS Resend o SMTP Nodemailer (il trasporto mock è bloccato in produzione); SMTP usa TLS implicito su porta 465 senza STARTTLS forzato (requireTLS) sulle altre porte e la cifratura di trasporto non equivale a crittografia end-to-end."
       }
     ]
   }
