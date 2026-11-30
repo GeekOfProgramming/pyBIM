@@ -483,7 +483,7 @@ export default function ContactPageLayout() {
                       </div>
                       {privacyError && (
                         <p id="privacy-error-msg" role="alert" aria-live="polite" className="text-xs text-rose-500 font-medium pl-7">
-                          {t("forms.error.privacy_required") || "You must accept the Privacy Policy and Terms to proceed."}
+                          {t("contact.form.privacy_required") || "You must accept the Privacy Policy and Terms & Conditions to proceed."}
                         </p>
                       )}
                     </div>
