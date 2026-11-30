@@ -195,7 +195,13 @@ export default function ContactPageLayout() {
             {/* LEFT COLUMN (5 Columns) */}
             <div className="lg:col-span-5 flex flex-col justify-center text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-brand-primary/5 px-4 py-1.5 text-caption font-mono font-bold tracking-wider text-brand-primary mb-6 shadow-xs self-start uppercase">
-                <span>CONTACT <span className="normal-case">pyBIM</span> · PROJECT ENQUIRIES</span>
+                <span>
+                  {(t("contact.hero.eyebrow") || "CONTACT pyBIM").split("pyBIM").flatMap((part, idx, arr) =>
+                    idx < arr.length - 1
+                      ? [part, <span key={idx} className="normal-case">pyBIM</span>]
+                      : [part]
+                  )}
+                </span>
               </div>
 
               <h1 id="contact-hero-heading" className="text-4xl sm:text-[44px] lg:text-display font-extrabold text-brand-textPrimary tracking-tight mb-6 leading-[1.12] lg:leading-[1.14]">
