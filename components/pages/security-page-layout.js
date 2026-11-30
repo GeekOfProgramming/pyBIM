@@ -20,7 +20,7 @@ export default function SecurityPageLayout() {
           ========================================================================= */}
       <LegalPageSection family="a" maxWidthClass="max-w-6xl" as="header" className="pt-8 sm:pt-12">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="mb-6">
+        <nav aria-label={data.breadcrumb_aria || "Breadcrumb"} className="mb-6">
           <ol className="flex items-center gap-2 text-xs font-mono text-brand-textSecondary">
             <li>
               <Link href="/" className="hover:text-brand-primary transition-colors">
@@ -29,7 +29,7 @@ export default function SecurityPageLayout() {
             </li>
             <li aria-hidden="true" className="text-brand-border">/</li>
             <li className="text-brand-textPrimary font-semibold" aria-current="page">
-              Security Architecture
+              {data.breadcrumb_current || "Security Architecture"}
             </li>
           </ol>
         </nav>
@@ -42,7 +42,7 @@ export default function SecurityPageLayout() {
             </div>
             <div>
               <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                pyBIM Security Whitepaper & Architecture Protocol
+                {data.eyebrow || "pyBIM Technical Security Overview"}
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-display font-bold tracking-tight text-brand-textPrimary">
                 {data.title}

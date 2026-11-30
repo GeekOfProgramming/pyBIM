@@ -1,6 +1,9 @@
 {
-  "title": "Engineering-Datensicherheit & F&E-Architektur",
-  "subtitle": "Technische Übersicht zur klaren Abgrenzung der aktuellen BIM-Engineering-Datenverwaltung in Phase I (kundeneigene CDEs und bilaterale NDAs) von unserer für 2027 geplanten Cloud-Plattform (Phase II, Ziel Q4 2027) sowie nachgelagerten Edge-AI-F&E-Konzepten (ohne Release-Datum).",
+  "breadcrumb_aria": "Brotkrümelnavigation",
+  "breadcrumb_current": "Sicherheitsarchitektur",
+  "eyebrow": "Technische Sicherheitsübersicht von pyBIM",
+  "title": "Engineering-Datensicherheit & Architekturübersicht",
+  "subtitle": "Technische Übersicht zur klaren Abgrenzung der aktuellen spezialisierten BIM-Ingenieurleistungen der Phase I — bei denen Projektdaten in vereinbarten, vom Kunden autorisierten CDE-Umgebungen unter Vertraulichkeitsvereinbarungen und mit projektspezifischer Automatisierung verarbeitet werden — von pyBIM Cloud Connect (Phase II, ca. 70 % Entwicklungsstand, bedingtes kommerzielles Ziel Q4 2027, derzeit nicht kommerziell verfügbar) sowie Sovereign Enterprise Edge AI (künftige F&E der Phase III, bei der sich 30 % ausschließlich auf gemeinsame technologische Grundlagen mit Phase II beziehen; die dedizierte Entwicklung beginnt erst nach Abschluss und Validierung von Phase II, ohne angekündigtes Release-Datum).",
   "scope_clarification": {
     "title": "Architektur-Geltungsbereich & Zwei-Zonen-Modell",
     "badge": "Betriebsgrenze",

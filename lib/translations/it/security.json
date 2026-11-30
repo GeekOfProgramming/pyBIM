@@ -1,6 +1,9 @@
 {
-  "title": "Sicurezza Dati Ingegneristici & Architettura R&S",
-  "subtitle": "Panoramica tecnica che distingue l'attuale custodia dati dei servizi BIM di Fase I (ACDat/CDE forniti dal cliente e NDA bilaterali) dalla piattaforma cloud pianificata per il 2027 (Fase II, target Q4 2027) e dai concept R&S di Edge AI post-Fase II (senza data di rilascio).",
+  "breadcrumb_aria": "Percorso di navigazione",
+  "breadcrumb_current": "Architettura di sicurezza",
+  "eyebrow": "Panoramica tecnica sulla sicurezza pyBIM",
+  "title": "Sicurezza dei dati ingegneristici e panoramica architetturale",
+  "subtitle": "Panoramica tecnica che distingue gli attuali servizi specialistici di ingegneria BIM di Fase I — con gestione dei dati di progetto in ambienti ACDat/CDE autorizzati dal cliente, accordi di riservatezza e automazione specifica per commessa — da pyBIM Cloud Connect (Fase II, circa il 70% di avanzamento, obiettivo commerciale condizionato al Q4 2027, non ancora disponibile commercialmente) e da Sovereign Enterprise Edge AI (ricerca futura R&S di Fase III, in cui il 30% riguarda solo basi tecnologiche condivise con la Fase II; lo sviluppo dedicato inizierà solo dopo il completamento e la validazione della Fase II, senza data di rilascio annunciata).",
   "scope_clarification": {
     "title": "Perimetro di Architettura e Modello a Due Zone",
     "badge": "Confine Operativo",

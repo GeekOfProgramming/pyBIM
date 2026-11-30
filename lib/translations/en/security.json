@@ -1,6 +1,9 @@
 {
-  "title": "Engineering Data Security & R&D Architecture",
-  "subtitle": "Technical overview distinguishing current Phase I BIM engineering data custody (client-provided CDEs and bilateral NDAs) from our planned Phase II cloud automation (target Q4 2027) and post-Phase II Edge AI R&D concepts (no announced release date).",
+  "breadcrumb_aria": "Breadcrumb",
+  "breadcrumb_current": "Security Architecture",
+  "eyebrow": "pyBIM Technical Security Overview",
+  "title": "Engineering Data Security & Architecture Overview",
+  "subtitle": "Technical overview distinguishing current Phase I specialist BIM engineering services—where project data is handled within agreed client-authorized CDE environments under confidentiality arrangements and project-specific automation—from pyBIM Cloud Connect (Phase II, approximately 70% in development, conditional Q4 2027 release target, not yet commercially available) and Sovereign Enterprise Edge AI (Phase III future R&D, where 30% reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no announced release date).",
   "scope_clarification": {
     "title": "Architecture Scope & Dual-Zone Model",
     "badge": "Operational Boundary",
