@@ -8,13 +8,13 @@
   "education.secondaryNote": "Weiterbildungsinhalte und Lernressourcen befinden sich derzeit in Vorbereitung; Verfügbarkeit, Themen und Formate richten sich nach der jeweiligen Ausarbeitung und Veröffentlichung.",
   "education.primaryCta": "Unsere BIM-Leistungen entdecken",
   "education.secondaryCta": "pyBIM kontaktieren",
-  "education.previewEyebrow": "THEMENBEREICHE",
-  "education.moduleCount": "3 THEMENBEREICHE",
-  "education.previewFooter": "pyBIM · Wissensübersicht",
-  "education.area1.title": "BIM-Tutorials und Leitfäden",
-  "education.area1.desc": "Praxisnahe Lerninhalte für BIM-Workflows und Engineering-Software.",
-  "education.area2.title": "Technische Einblicke und Notizen",
-  "education.area2.desc": "Fachartikel und Aktualisierungen zu relevanten Engineering-Themen.",
-  "education.area3.title": "Workflow- und Tool-Leitfäden",
-  "education.area3.desc": "Praxisanleitungen zu Engineering-Workflows und ausgewählten Werkzeugen, sobald diese verfügbar sind."
+  "education.previewEyebrow": "GEPLANTE LERNBEREICHE",
+  "education.moduleCount": "3 LERNBEREICHE",
+  "education.previewFooter": "pyBIM · Lerninhalte in Vorbereitung",
+  "education.area1.title": "BIM-Fachmodellierung und Koordination",
+  "education.area1.desc": "Fachmodellierung für Architektur, Tragwerk und TGA, Scan-to-BIM, CAD-to-BIM und fachübergreifende BIM-Koordination.",
+  "education.area2.title": "Informationsmanagement und Modellprüfung",
+  "education.area2.desc": "Informationsanforderungen, Qualitätssicherung der Modelle (QA/QC), openBIM, IFC, BCF und projektbezogener Informationsaustausch.",
+  "education.area3.title": "Computational Design und BIM-Automatisierung",
+  "education.area3.desc": "Dynamo, Python, C#/.NET, Revit API und projektspezifische Automatisierungsabläufe."
 }

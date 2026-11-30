@@ -8,13 +8,13 @@
   "education.secondaryNote": "Educational resources and training materials are currently in preparation; availability, topics and formats remain subject to scope and publication.",
   "education.primaryCta": "Explore BIM Services",
   "education.secondaryCta": "Contact pyBIM",
-  "education.previewEyebrow": "KNOWLEDGE AREAS",
-  "education.moduleCount": "3 CONTENT AREAS",
-  "education.previewFooter": "pyBIM · Knowledge Preview",
-  "education.area1.title": "BIM Tutorials & Guides",
-  "education.area1.desc": "Practical learning material for BIM workflows and engineering software.",
-  "education.area2.title": "Engineering Notes & Updates",
-  "education.area2.desc": "Technical articles and updates focused on relevant engineering topics.",
-  "education.area3.title": "Workflow & Tool Guides",
-  "education.area3.desc": "Guidance on engineering workflows and selected tools as material becomes available."
+  "education.previewEyebrow": "PLANNED LEARNING AREAS",
+  "education.moduleCount": "3 LEARNING AREAS",
+  "education.previewFooter": "pyBIM · Educational content in preparation",
+  "education.area1.title": "BIM Modeling & Coordination",
+  "education.area1.desc": "Architectural, structural and MEP modeling, Scan-to-BIM, CAD-to-BIM and multidisciplinary BIM coordination.",
+  "education.area2.title": "Information Management & Model Verification",
+  "education.area2.desc": "Information requirements, model QA/QC, openBIM, IFC, BCF and project information exchange.",
+  "education.area3.title": "Computational Design & BIM Automation",
+  "education.area3.desc": "Dynamo, Python, C#/.NET, Revit API and project-specific automation workflows."
 }
