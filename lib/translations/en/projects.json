@@ -73,6 +73,10 @@
   "projects.dev.disclaimer": "Notice: The areas above represent exploratory and conceptual R&D topics building on technological foundations shared with Phase II Cloud Connect (70% in development, conditional Q4 2027 target). Dedicated Phase III Sovereign Enterprise Edge AI development has not started, and these items are neither completed prototypes nor commercial software products or automated guarantees.",
   "projects.testimonials.eyebrow": "pyBIM / PERSPECTIVES",
   "projects.testimonials.title": "Client Testimonials",
-  "projects.testimonials.empty_desc": "We are preparing authentic client perspectives. Verified feedback and collaboration reviews will be published here as projects conclude and formal authorization is received.",
-  "projects.testimonials.badge": "AUTHENTICATION // PENDING RELEASE APPROVAL"
+  "projects.testimonials.empty_desc": "No approved client testimonials are currently published. Any future testimonial will be published here only after authentic feedback has been verified and explicit client authorization has been obtained.",
+  "projects.testimonials.badge": "NO TESTIMONIALS PUBLISHED · AUTHORIZATION REQUIRED",
+  "projects.testimonials.motif_ref": "EDITORIAL REF",
+  "projects.testimonials.motif_brand": "pyBIM · VOICES",
+  "projects.testimonials.motif_label": "PERSPECTIVES",
+  "projects.testimonials.motif_status": "[IN PREP]"
 }

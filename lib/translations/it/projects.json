@@ -10,7 +10,7 @@
   "projects.nav.completed": "Progetti completati",
   "projects.nav.development": "Sviluppo AI e LLM",
   "projects.nav.workstreams": "Aree di ricerca esplorativa",
-  "projects.nav.testimonials": "Testimonianze dei Clienti",
+  "projects.nav.testimonials": "Testimonianze dei clienti",
   "projects.completed.eyebrow": "CASI STUDIO DI PROGETTO",
   "projects.completed.title": "Progetti completati",
   "projects.completed.subtitle": "I casi studio autorizzati su coordinamento BIM, modellazione specialistica, verifica dei modelli e automazione Revit saranno pubblicati qui una volta verificata l'approvazione formale al rilascio.",
@@ -72,7 +72,11 @@
   "projects.dev.ws3_desc": "Concetto di R&S futura per il controllo incrociato strutturato tra requisiti di capitolato e parametri estratti dal modello, sempre soggetto a verifica ingegneristica umana e distinto da Phase II Cloud Connect (70% in sviluppo, obiettivo condizionato Q4 2027).",
   "projects.dev.disclaimer": "Nota: Le aree sopra indicate rappresentano ambiti di ricerca esplorativa e concettuale basati su fondamenta tecnologiche condivise con Phase II Cloud Connect (70% in sviluppo, obiettivo condizionato Q4 2027). Lo sviluppo dedicato di Phase III Sovereign Enterprise Edge AI non è ancora iniziato; tali elementi non costituiscono prototipi completati, prodotti software commercializzati né garanzie automatiche.",
   "projects.testimonials.eyebrow": "pyBIM / PROSPETTIVE",
-  "projects.testimonials.title": "Testimonianze dei Clienti",
-  "projects.testimonials.empty_desc": "Stiamo preparando prospettive autentiche dei clienti. I feedback verificati e le recensioni di collaborazione saranno pubblicati qui al termine dei progetti e previa formale autorizzazione.",
-  "projects.testimonials.badge": "AUTENTICAZIONE // IN ATTESA DI APPROVAZIONE"
+  "projects.testimonials.title": "Testimonianze dei clienti",
+  "projects.testimonials.empty_desc": "Nessuna testimonianza dei clienti è attualmente pubblicata. Eventuali testimonianze future potranno essere pubblicate in questa sezione solo dopo la verifica di un riscontro autentico e l'ottenimento di un'esplicita autorizzazione del cliente.",
+  "projects.testimonials.badge": "NESSUNA TESTIMONIANZA PUBBLICATA · AUTORIZZAZIONE RICHIESTA",
+  "projects.testimonials.motif_ref": "RIF. EDITORIALE",
+  "projects.testimonials.motif_brand": "pyBIM · VOCI",
+  "projects.testimonials.motif_label": "PROSPETTIVE",
+  "projects.testimonials.motif_status": "[IN PREP.]"
 }

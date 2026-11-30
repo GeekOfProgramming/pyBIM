@@ -768,8 +768,8 @@ export default function SuccessStoriesPageLayout() {
             <div className="lg:col-span-4 flex items-center justify-center lg:justify-end" aria-hidden="true">
               <div className="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-brand-card/80 dark:bg-slate-900/80 border border-brand-border/80 p-6 flex flex-col justify-between shadow-sm relative overflow-hidden text-brand-primary">
                 <div className="flex items-center justify-between text-technical font-mono text-brand-textSecondary/60">
-                  <span>EDITORIAL REF</span>
-                  <span>pyBIM · VOICES</span>
+                  <span>{t("projects.testimonials.motif_ref") || "EDITORIAL REF"}</span>
+                  <span>{t("projects.testimonials.motif_brand") || "pyBIM · VOICES"}</span>
                 </div>
 
                 <div className="my-auto flex items-center justify-center">
@@ -779,8 +779,8 @@ export default function SuccessStoriesPageLayout() {
                 </div>
 
                 <div className="flex items-center justify-between text-technical font-mono text-brand-textSecondary/70 border-t border-brand-border/60 pt-2">
-                  <span>PERSPECTIVES</span>
-                  <span className="text-amber-600 dark:text-amber-400 font-semibold">[IN PREP]</span>
+                  <span>{t("projects.testimonials.motif_label") || "PERSPECTIVES"}</span>
+                  <span className="text-amber-600 dark:text-amber-400 font-semibold">{t("projects.testimonials.motif_status") || "[IN PREP]"}</span>
                 </div>
               </div>
             </div>

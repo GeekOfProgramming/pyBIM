@@ -73,6 +73,10 @@
   "projects.dev.disclaimer": "Hinweis: Die oben genannten Bereiche stellen explorative und konzeptionelle F&E-Themen dar, die auf gemeinsamen technologischen Grundlagen mit Phase II Cloud Connect (70 % in Entwicklung, bedingtes Ziel Q4 2027) aufbauen. Die dedizierte Entwicklung von Phase III Sovereign Enterprise Edge AI hat noch nicht begonnen; diese Punkte sind weder fertiggestellte Prototypen noch kommerzielle Softwareprodukte oder automatisierte Garantien.",
   "projects.testimonials.eyebrow": "pyBIM / PERSPEKTIVEN",
   "projects.testimonials.title": "Kundenstimmen",
-  "projects.testimonials.empty_desc": "Wir bereiten authentische Kundenstimmen vor. Verifiziertes Feedback wird hier nach Projektabschluss und formeller Freigabe veröffentlicht.",
-  "projects.testimonials.badge": "AUTHENTIFIZIERUNG // FREIGABE AUSSTEHEND"
+  "projects.testimonials.empty_desc": "Derzeit sind keine freigegebenen Kundenstimmen veröffentlicht. Zukünftige Kundenstimmen werden hier erst dann veröffentlicht, wenn authentisches Feedback verifiziert wurde und eine ausdrückliche Kundenfreigabe vorliegt.",
+  "projects.testimonials.badge": "KEINE KUNDENSTIMMEN VERÖFFENTLICHT · FREIGABE ERFORDERLICH",
+  "projects.testimonials.motif_ref": "REDAKTIONS-REF",
+  "projects.testimonials.motif_brand": "pyBIM · STIMMEN",
+  "projects.testimonials.motif_label": "PERSPEKTIVEN",
+  "projects.testimonials.motif_status": "[IN VORB.]"
 }
