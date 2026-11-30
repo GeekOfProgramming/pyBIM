@@ -3,10 +3,12 @@ import Link from "@/components/layout/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { Linkedin, Github, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { getBusinessEmail } from "@/lib/site-copy";
 
 export default function Footer() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const businessEmail = getBusinessEmail(language);
 
   const isExcluded =
     pathname?.startsWith("/admin") ||
@@ -189,10 +191,10 @@ export default function Footer() {
                       {t("footer.contact_info.email_label")}
                     </div>
                     <a
-                      href="mailto:info@pybim.com"
+                      href={`mailto:${businessEmail}`}
                       className="font-mono text-[#E2E8F0] hover:text-white transition"
                     >
-                      {t("footer.contact_info.email_val")}
+                      {businessEmail}
                     </a>
                   </div>
                 </li>

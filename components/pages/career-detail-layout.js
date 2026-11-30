@@ -76,11 +76,11 @@ export default function CareerDetailLayout({ job }) {
               </>
             </div>
 
-            <a 
-              href={`mailto:job@pybim.com?subject=Candidatura: ${language === "it" ? job.titleIt : job.titleEn}`} 
+            <a
+              href={`mailto:careers@pybim.com?subject=Candidatura: ${language === "it" ? job.titleIt : job.titleEn}`}
               className="inline-flex items-center gap-3 bg-brand-primary hover:bg-brand-primaryHover text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-md hover:-translate-y-1 mb-16"
             >
-              job@pybim.com
+              careers@pybim.com
               <ChevronRight className="w-5 h-5" />
             </a>
 

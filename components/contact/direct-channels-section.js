@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { getBusinessEmail } from "@/lib/site-copy";
 import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 
 /**
@@ -27,7 +28,7 @@ import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 export default function DirectChannelsSection() {
   const { t, language } = useLanguage();
   const headingId = useId();
-  const businessEmail = language === "it" ? "info@pybim.it" : "info@pybim.com";
+  const businessEmail = getBusinessEmail(language);
 
   const channels = [
     {
