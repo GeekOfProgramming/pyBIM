@@ -58,11 +58,11 @@
     ]
   },
   "block3": {
-    "title": "3. Engineering Data Custody & Future Edge AI Principles",
-    "notice_title": "PHASE I DELIVERY VS. PHASE III R&D BOUNDARY",
-    "notice_text": "\"Today, client BIM data remains inside customer-provided CDEs and bilateral NDA environments while local Revit/Python tools run without sending geometry to public AI APIs. Sovereign Enterprise Edge AI is a future post-Phase II R&D architecture—not currently commercially available—designed around the principle of zero background telemetry.\"",
-    "purge_title": "CONCEPTUAL EPHEMERAL MEMORY DESIGN (PHASE III R&D)",
-    "purge_text": "In our planned Phase III R&D architecture (dedicated work begins after Phase II validation, with no announced release date), intermediate vectors are designed to stay in volatile memory and clear upon completion while models remain in the client's CDE."
+    "title": "3. Engineering Data Handling, Retention & Future Edge AI Objectives",
+    "notice_title": "CURRENT PROJECT DATA, PUBLIC WEBSITE & PHASE III R&D OBJECTIVES",
+    "notice_text": "In Phase I, specialist BIM engineering data is handled within agreed client-authorized environments, project-specific CDEs, agreed exchange channels, and applicable contractual confidentiality and retention terms. Public website submissions (Cloudflare/Turnstile, Contact, Early Access, ROI requests, transactional email, and operational logs) are handled separately under website privacy practices. Sovereign Enterprise Edge AI (Phase III) is future R&D—dedicated development starts only after Phase II validation, with no announced release date—and aims to avoid external AI-related telemetry while preserving necessary local security and audit logging.",
+    "purge_title": "PROPOSED IN-MEMORY PROCESSING & ARTIFACT LIFECYCLE OBJECTIVES (PHASE III R&D)",
+    "purge_text": "In the conceptual Phase III R&D architecture, temporary processing artifacts and intermediate vectors are intended as design objectives to be handled transiently in memory and disposed of after task completion—distinct from source BIM models in the client CDE, authorized deliverables, persistent indexes where configured, and local audit logs. These memory-lifecycle controls are future engineering goals, not currently implemented or verified sanitization guarantees."
   },
   "block4": {
     "title": "4. Security Engineering & Infrastructure Protocols",

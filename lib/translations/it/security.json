@@ -58,11 +58,11 @@
     ]
   },
   "block3": {
-    "title": "3. Custodia Dati Ingegneristici & Principi Edge AI Futuri",
-    "notice_title": "DISTINZIONE TRA DELIVERY FASE I E RICERCA FASE III",
-    "notice_text": "\"Oggi i dati BIM dei progetti restano negli ambienti ACDat/CDE del cliente sotto NDA bilaterali e gli strumenti locali Revit/Python operano senza inviare geometrie ad API AI pubbliche. Sovereign Enterprise Edge AI è un'architettura R&S post-Fase II — non ancora disponibile sul mercato — progettata per eliminare la telemetria esterna.\"",
-    "purge_title": "DESIGN CONCETTUALE MEMORIA EFFIMERA (R&S FASE III)",
-    "purge_text": "Nell'architettura R&S futura di Fase III (il cui sviluppo dedicato inizierà dopo la validazione della Fase II, senza data annunciata), eventuali vettori temporanei sono pensati per risiedere in memoria volatile e azzerarsi a fine elaborazione."
+    "title": "3. Gestione dei dati di progetto, conservazione e obiettivi R&S",
+    "notice_title": "DATI DI PROGETTO ATTUALI, SITO WEB E OBIETTIVI R&S FASE III",
+    "notice_text": "In Fase I i dati dei progetti BIM sono gestiti negli ambienti autorizzati dal cliente, negli ACDat/CDE concordati, attraverso canali di scambio definiti e secondo i termini contrattuali di riservatezza e conservazione applicabili. I dati del sito pubblico (infrastruttura Cloudflare/Turnstile, moduli Contatto, Accesso anticipato e ROI, email transazionali e log operativi) sono trattati separatamente. Sovereign Enterprise Edge AI (Fase III) è ricerca futura R&S — il cui sviluppo dedicato inizierà solo dopo la validazione della Fase II, senza data annunciata — con l'obiettivo progettuale di evitare telemetria AI esterna mantenendo i necessari log locali di sicurezza e audit.",
+    "purge_title": "OBIETTIVI DI ELABORAZIONE IN MEMORIA E CICLO DI VITA (R&S FASE III)",
+    "purge_text": "Nell'architettura concettuale R&S di Fase III, eventuali vettori intermedi e artefatti temporanei di elaborazione sono concepiti come obiettivi progettuali da gestire in memoria e rimuovere al termine dell'operazione, distinguendoli dai modelli BIM sorgente nell'ACDat/CDE, dagli elaborati autorizzati, da eventuali indici persistenti e dai log locali di audit. Tali controlli non costituiscono funzionalità attualmente implementate né garanzie di cancellazione certificata."
   },
   "block4": {
     "title": "4. Ingegneria della Sicurezza e Protocolli di Infrastruttura",

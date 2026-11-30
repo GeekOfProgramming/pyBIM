@@ -58,11 +58,11 @@
     ]
   },
   "block3": {
-    "title": "3. Engineering-Datenverwahrung & Künftige Edge-AI-Prinzipien",
-    "notice_title": "ABGRENZUNG PHASE-I-LIEFERUNG VS. PHASE-III-F&E",
-    "notice_text": "\"Heute verbleiben Projekt-BIM-Daten in kundeneigenen CDE-Umgebungen unter bilateralen NDAs, während lokale Revit-/Python-Werkzeuge ohne Geometrie-Transfer an öffentliche KI-APIs arbeiten. Sovereign Enterprise Edge AI ist eine künftige Phase-III-F&E-Architektur nach Phase II — derzeit nicht kommerziell verfügbar — mit dem Designziel ohne ausgehende Telemetrie.\"",
-    "purge_title": "KONZEPTIONELLES DESIGN FLÜCHTIGER SPEICHER (PHASE-III-F&E)",
-    "purge_text": "Im konzeptionellen Phase-III-F&E-Modell (dedizierter Start nach Phase-II-Validierung, kein Release-Datum) werden Zwischenvektoren im flüchtigen Arbeitsspeicher gehalten und nach Abschluss verworfen, während Modelldateien im Kunden-CDE verbleiben."
+    "title": "3. Projektdatenverwaltung, Aufbewahrung & Künftige F&E-Ziele",
+    "notice_title": "AKTUELLE PROJEKTDATEN, ÖFFENTLICHE WEBSITE & PHASE-III-F&E-ZIELE",
+    "notice_text": "In Phase I werden BIM-Projektdaten in vereinbarten, vom Kunden autorisierten Umgebungen, projektspezifischen CDEs, definierten Austauschkanälen sowie nach den jeweiligen vertraglichen Vertraulichkeits- und Aufbewahrungsregelungen verarbeitet. Öffentliche Website-Anfragen (Cloudflare/Turnstile, Kontakt, Early Access, ROI-Anfragen, transaktionale E-Mails und Betriebsprotokolle) werden getrennt davon behandelt. Sovereign Enterprise Edge AI (Phase III) ist künftige F&E — deren dedizierte Entwicklung erst nach Validierung von Phase II ohne angekündigtes Release-Datum beginnt — mit dem Entwurfsziel, externe KI-Telemetrie zu vermeiden und gleichzeitig erforderliche lokale Sicherheits- und Audit-Logs beizubehalten.",
+    "purge_title": "ENTWURFSZIELE FÜR FLÜCHTIGE VERARBEITUNG & ARTEFAKT-LEBENSZYKLUS (PHASE-III-F&E)",
+    "purge_text": "In der konzeptionellen Phase-III-F&E-Architektur sollen temporäre Verarbeitungsartefakte und Zwischenvektoren als Entwurfsziel flüchtig im Arbeitsspeicher verarbeitet und nach Abschluss verworfen werden — getrennt von Quell-BIM-Modellen im Kunden-CDE, freigegebenen Lieferobjekten, etwaigen persistenten Indizes und lokalen Audit-Logs. Diese Speicher-Lebenszyklusziele sind künftige Entwicklungsziele und keine aktuell implementierten oder verifizierten Löschgarantien."
   },
   "block4": {
     "title": "4. Sicherheitstechnik & Infrastrukturprotokolle",
