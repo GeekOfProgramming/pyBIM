@@ -164,7 +164,7 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
   const origTurnstileSecret = process.env.TURNSTILE_SECRET_KEY;
 
   try {
-    // 9a. summarizeError strips message/stack/PII and retains allowlisted metadata
+    // 9a. summarizeError strict exact-match allowlisting & malformed input safety
     const err = new Error('Leak user@synthetic-domain.invalid and sk_test_secret_999');
     err.name = 'EmailDeliveryError';
     err.code = 'RESEND_DISPATCH_ERROR';
@@ -173,6 +173,26 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
     assert.strictEqual(summary, 'EmailDeliveryError(code=RESEND_DISPATCH_ERROR,status=502)');
     assert.ok(!summary.includes('synthetic-domain.invalid'));
     assert.ok(!summary.includes('sk_test_secret_999'));
+
+    // Arbitrary values matching old regexes must be rejected
+    const regexBypassAttempt = {
+      name: 'SyntheticPrivateName',
+      code: 'SYNTHETIC_SECRET_TOKEN',
+      statusCode: 502,
+      message: 'ShouldNeverAppear',
+    };
+    assert.strictEqual(summarizeError(regexBypassAttempt), 'Error(status=502)');
+
+    // Unknown names/codes, invalid statuses, and non-object inputs
+    assert.strictEqual(summarizeError({ name: 'CustomAppError', code: 'UNKNOWN_UPPER_CODE', statusCode: 99 }), 'Error');
+    assert.strictEqual(summarizeError({ name: 'FetchError', code: 'ECONNRESET', status: 600 }), 'FetchError(code=ECONNRESET)');
+    assert.strictEqual(summarizeError({ name: 'TypeError', statusCode: 404.5 }), 'TypeError');
+    assert.strictEqual(summarizeError({ name: 'Error', status: '500' }), 'Error');
+    assert.strictEqual(summarizeError(null), 'UnknownError');
+    assert.strictEqual(summarizeError(undefined), 'UnknownError');
+    assert.strictEqual(summarizeError('secret-string'), 'UnknownError');
+    assert.strictEqual(summarizeError(42), 'UnknownError');
+    assert.strictEqual(summarizeError(['secret-array']), 'UnknownError');
 
     // 9b. Contact, Early Access, ROI rate limits omit IP
     const rateLimitedRoutes = [
@@ -191,7 +211,7 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
       }
     }
 
-    // 9c. Turnstile mismatch & fetch error logs omit external hostname/action/error.message
+    // 9c. Turnstile hostname mismatch, action mismatch & fetch error logs
     process.env.TURNSTILE_SECRET_KEY = 'synthetic-turnstile-secret-123';
     global.fetch = async () => new Response(
       JSON.stringify({ success: true, hostname: 'synthetic-evil-host.invalid', action: 'synthetic-evil-action' }),
@@ -200,6 +220,14 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
     const tsHostRes = await verifyTurnstileToken('synthetic-ts-token-123', '203.0.113.48', 'contact', { isProduction: true });
     assert.strictEqual(tsHostRes.ok, false);
     assert.strictEqual(tsHostRes.code, 'TURNSTILE_HOSTNAME_MISMATCH');
+
+    global.fetch = async () => new Response(
+      JSON.stringify({ success: true, hostname: 'www.pybim.com', action: 'synthetic-unexpected-action-999' }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+    const tsActionRes = await verifyTurnstileToken('synthetic-ts-token-123', '203.0.113.48', 'contact', { isProduction: true });
+    assert.strictEqual(tsActionRes.ok, false);
+    assert.strictEqual(tsActionRes.code, 'TURNSTILE_ACTION_MISMATCH');
 
     global.fetch = async () => {
       const e = new Error('Synthetic network failure for token=synthetic-ts-token-123');
@@ -211,19 +239,38 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
     assert.strictEqual(tsErrRes.ok, false);
     assert.strictEqual(tsErrRes.code, 'TURNSTILE_SERVICE_UNAVAILABLE');
 
-    // 9d. Resend provider error body does not leak into logs
+    // 9d. Resend provider error metadata allowlisting & raw message isolation
     delete process.env.MOCK_EMAIL_DELIVERY;
     process.env.EMAIL_TRANSPORT = 'resend';
     process.env.RESEND_API_KEY = 're_synthetic_test_key_12345';
     process.env.CONTACT_TO = 'support@pybim.com';
     process.env.EMAIL_FROM = 'pyBIM Support <support@pybim.com>';
+
+    // Allowlisted provider name + sensitive message must not leak message
     global.fetch = async () => new Response(
       JSON.stringify({ name: 'validation_error', message: 'Sensitive provider leak synthetic-user@example-corp.invalid sk_test_secret_999' }),
       { status: 422, headers: { 'Content-Type': 'application/json' } }
     );
     await assert.rejects(
       async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
-      /Email delivery failed/
+      (thrown) => thrown.code === 'RESEND_DISPATCH_ERROR' && !thrown.message.includes('synthetic-user@example-corp.invalid')
+    );
+
+    // Unknown provider name matching old regex must map to generic category
+    global.fetch = async () => new Response(
+      JSON.stringify({ name: 'syntheticPrivateIdentifier', message: 'Raw provider details' }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } }
+    );
+    await assert.rejects(
+      async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
+      (thrown) => thrown.code === 'RESEND_DISPATCH_ERROR' && thrown.statusCode === 502 && !thrown.message.includes('Raw provider details')
+    );
+
+    // Malformed non-JSON provider response
+    global.fetch = async () => new Response('not-json-provider-body', { status: 502 });
+    await assert.rejects(
+      async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
+      (thrown) => thrown.code === 'RESEND_DISPATCH_ERROR' && thrown.statusCode === 502
     );
 
     const joined = capturedLogs.join('\n');
@@ -235,6 +282,10 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
       'synthetic-user@example-corp.invalid',
       'synthetic-evil-host.invalid',
       'synthetic-evil-action',
+      'synthetic-unexpected-action-999',
+      'syntheticPrivateIdentifier',
+      'Raw provider details',
+      'not-json-provider-body',
       'synthetic-ts-token-123',
       'synthetic-turnstile-secret-123',
       'sk_test_secret_999',
@@ -243,7 +294,14 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
     for (const val of forbiddenValues) {
       assert.ok(!joined.includes(val), `Sensitive synthetic value leaked in logs: ${val}`);
     }
-    for (const expectedEvent of ['[SECURITY_RATE_LIMIT]', '[SECURITY_TURNSTILE_HOSTNAME_MISMATCH]', '[SECURITY_TURNSTILE_ERROR]', '[DELIVERY_ERROR_RESEND]']) {
+    for (const expectedEvent of [
+      '[SECURITY_RATE_LIMIT]',
+      '[SECURITY_TURNSTILE_HOSTNAME_MISMATCH]',
+      '[SECURITY_TURNSTILE_ACTION_MISMATCH]',
+      '[SECURITY_TURNSTILE_ERROR]',
+      '[DELIVERY_ERROR_RESEND]',
+      'unknown_provider_error',
+    ]) {
       assert.ok(joined.includes(expectedEvent), `Expected operational event missing from logs: ${expectedEvent}`);
     }
 
