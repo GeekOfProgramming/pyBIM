@@ -1,4 +1,5 @@
 import { checkRateLimit, getClientIp } from "../../../../lib/rateLimit.js";
+import { summarizeError } from "../../../../lib/security.js";
 import {
   parseBoundedJson,
   validateTextField,
@@ -48,7 +49,7 @@ export async function POST(req) {
     // 1. IP Rate Limiting
     const rateCheck = checkRateLimit(clientIp, "roi-eligibility", 5, 60 * 1000);
     if (!rateCheck.allowed) {
-      console.warn(`[SECURITY ALERT - RATE LIMIT] IP ${clientIp} exceeded ROI eligibility rate limit.`);
+      console.warn("[SECURITY_RATE_LIMIT] ROI eligibility request rejected.");
       return Response.json(
         {
           ok: false,
@@ -343,7 +344,7 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
         await sendEmail(emailPayload, { idempotencyKey: stableIdempotencyKey });
         notificationDispatched = true;
       } catch (dispatchErr) {
-        console.error("[ROI NOTIFICATION ERROR]:", dispatchErr);
+        console.error("[DELIVERY_ERROR] ROI notification dispatch failed:", summarizeError(dispatchErr));
         return Response.json(
           { ok: false, error: "Failed to dispatch lead notification to support. Please try again." },
           { status: dispatchErr.statusCode || 502 }
@@ -368,7 +369,7 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
         });
         await sendEmail(customerPayload, { idempotencyKey: customerIdempotencyKey });
       } catch (autoErr) {
-        console.error("ROI customer confirmation dispatch error (non-fatal):", autoErr.message || autoErr);
+        console.error("[DELIVERY_ERROR] ROI customer confirmation dispatch failed (non-fatal):", summarizeError(autoErr));
       }
     } else {
       console.warn("[ROI NOTICE] Outbound email service unconfigured in development. Proceeding with export.");
@@ -433,7 +434,7 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
       }
     });
   } catch (error) {
-    console.error("[ROI ELIGIBILITY ERROR]:", error);
+    console.error("[API_ERROR] ROI eligibility request failed:", summarizeError(error));
     return Response.json(
       { ok: false, error: "An unexpected error occurred during eligibility verification." },
       { status: 500 }

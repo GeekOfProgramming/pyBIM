@@ -1,5 +1,5 @@
 import { checkRateLimit, getClientIp } from "../../../lib/rateLimit.js";
-import { escapeHtml } from "../../../lib/security.js";
+import { escapeHtml, summarizeError } from "../../../lib/security.js";
 import {
   parseBoundedJson,
   validateTextField,
@@ -19,7 +19,7 @@ export async function POST(req) {
     // Rate Limiting: Max 5 submissions per 60 seconds per IP
     const rateCheck = checkRateLimit(clientIp, 'contact', 5, 60 * 1000);
     if (!rateCheck.allowed) {
-      console.warn(`[SECURITY ALERT - RATE LIMIT EXCEEDED] IP: ${clientIp} exceeded contact form limit.`);
+      console.warn("[SECURITY_RATE_LIMIT] Contact request rejected.");
       return Response.json(
         { ok: false, error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
@@ -169,7 +169,7 @@ export async function POST(req) {
     // 8. Check Outbound Delivery Configuration (Fail-Closed)
     const configCheck = checkEmailConfiguration();
     if (!configCheck.ok) {
-      console.warn(`[FORM NOTICE] Outbound email service unconfigured. Inquiry from ${emailPolicy.domain} rejected fail-closed.`);
+      console.warn("[FORM_CONFIG_ERROR] Contact outbound email service unconfigured; request rejected fail-closed.");
       return Response.json({ ok: false, error: configCheck.error }, { status: configCheck.statusCode });
     }
 
@@ -227,19 +227,19 @@ export async function POST(req) {
         });
         await sendEmail(customerPayload);
       } catch (autoErr) {
-        console.error("Contact customer confirmation dispatch error (non-fatal):", autoErr.message || autoErr);
+        console.error("[DELIVERY_ERROR] Contact customer confirmation dispatch failed (non-fatal):", summarizeError(autoErr));
       }
 
       return Response.json({ ok: true });
     } catch (emailError) {
-      console.error("Failed to dispatch email:", emailError.message || emailError);
+      console.error("[DELIVERY_ERROR] Contact notification dispatch failed:", summarizeError(emailError));
       return Response.json(
         { ok: false, error: "Failed to dispatch email. Please try again later." },
         { status: emailError.statusCode || 502 }
       );
     }
   } catch (error) {
-    console.error("API Error:", error);
+    console.error("[API_ERROR] Contact request failed:", summarizeError(error));
     return Response.json({ ok: false, error: "Failed to process request" }, { status: 500 });
   }
 }

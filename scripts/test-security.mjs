@@ -138,5 +138,154 @@ await import('./test-form-validation.mjs');
 console.log('8. Integrating FORM-01 Full Connection Chain Integration Suite...');
 await import('./test-form-e2e.mjs');
 
+// 9. TECH-PRIVACY-LOGGING-01 Privacy-Safe Application Logging Regression Suite
+console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-01)...');
+{
+  const fs = await import('node:fs');
+  const { summarizeError } = await import('../lib/security.js');
+  const { sendEmail } = await import('../lib/emailDelivery.js');
+  const { verifyTurnstileToken } = await import('../lib/formValidation.js');
+  const { POST: contactPost } = await import('../app/api/contact/route.js');
+  const { POST: earlyAccessPost } = await import('../app/api/early-access/route.js');
+  const { POST: roiPost } = await import('../app/api/roi-matrix/eligibility/route.js');
+
+  const capturedLogs = [];
+  const origWarn = console.warn;
+  const origError = console.error;
+  console.warn = (...args) => capturedLogs.push(args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' '));
+  console.error = (...args) => capturedLogs.push(args.map(a => (typeof a === 'string' ? a : JSON.stringify(a))).join(' '));
+
+  const origFetch = global.fetch;
+  const origMockDelivery = process.env.MOCK_EMAIL_DELIVERY;
+  const origEmailTransport = process.env.EMAIL_TRANSPORT;
+  const origResendKey = process.env.RESEND_API_KEY;
+  const origContactTo = process.env.CONTACT_TO;
+  const origEmailFrom = process.env.EMAIL_FROM;
+  const origTurnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+
+  try {
+    // 9a. summarizeError strips message/stack/PII and retains allowlisted metadata
+    const err = new Error('Leak user@synthetic-domain.invalid and sk_test_secret_999');
+    err.name = 'EmailDeliveryError';
+    err.code = 'RESEND_DISPATCH_ERROR';
+    err.statusCode = 502;
+    const summary = summarizeError(err);
+    assert.strictEqual(summary, 'EmailDeliveryError(code=RESEND_DISPATCH_ERROR,status=502)');
+    assert.ok(!summary.includes('synthetic-domain.invalid'));
+    assert.ok(!summary.includes('sk_test_secret_999'));
+
+    // 9b. Contact, Early Access, ROI rate limits omit IP
+    const rateLimitedRoutes = [
+      [contactPost, 'http://localhost/api/contact', '203.0.113.45'],
+      [earlyAccessPost, 'http://localhost/api/early-access', '203.0.113.46'],
+      [roiPost, 'http://localhost/api/roi-matrix/eligibility', '203.0.113.47'],
+    ];
+    for (const [handler, url, ip] of rateLimitedRoutes) {
+      for (let i = 0; i < 6; i++) {
+        const res = await handler(new Request(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'cf-connecting-ip': ip },
+          body: JSON.stringify({}),
+        }));
+        if (i === 5) assert.strictEqual(res.status, 429);
+      }
+    }
+
+    // 9c. Turnstile mismatch & fetch error logs omit external hostname/action/error.message
+    process.env.TURNSTILE_SECRET_KEY = 'synthetic-turnstile-secret-123';
+    global.fetch = async () => new Response(
+      JSON.stringify({ success: true, hostname: 'synthetic-evil-host.invalid', action: 'synthetic-evil-action' }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+    const tsHostRes = await verifyTurnstileToken('synthetic-ts-token-123', '203.0.113.48', 'contact', { isProduction: true });
+    assert.strictEqual(tsHostRes.ok, false);
+    assert.strictEqual(tsHostRes.code, 'TURNSTILE_HOSTNAME_MISMATCH');
+
+    global.fetch = async () => {
+      const e = new Error('Synthetic network failure for token=synthetic-ts-token-123');
+      e.name = 'FetchError';
+      e.code = 'ECONNRESET';
+      throw e;
+    };
+    const tsErrRes = await verifyTurnstileToken('synthetic-ts-token-123', '203.0.113.48', 'contact', { isProduction: true });
+    assert.strictEqual(tsErrRes.ok, false);
+    assert.strictEqual(tsErrRes.code, 'TURNSTILE_SERVICE_UNAVAILABLE');
+
+    // 9d. Resend provider error body does not leak into logs
+    delete process.env.MOCK_EMAIL_DELIVERY;
+    process.env.EMAIL_TRANSPORT = 'resend';
+    process.env.RESEND_API_KEY = 're_synthetic_test_key_12345';
+    process.env.CONTACT_TO = 'support@pybim.com';
+    process.env.EMAIL_FROM = 'pyBIM Support <support@pybim.com>';
+    global.fetch = async () => new Response(
+      JSON.stringify({ name: 'validation_error', message: 'Sensitive provider leak synthetic-user@example-corp.invalid sk_test_secret_999' }),
+      { status: 422, headers: { 'Content-Type': 'application/json' } }
+    );
+    await assert.rejects(
+      async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
+      /Email delivery failed/
+    );
+
+    const joined = capturedLogs.join('\n');
+    const forbiddenValues = [
+      '203.0.113.45',
+      '203.0.113.46',
+      '203.0.113.47',
+      '203.0.113.48',
+      'synthetic-user@example-corp.invalid',
+      'synthetic-evil-host.invalid',
+      'synthetic-evil-action',
+      'synthetic-ts-token-123',
+      'synthetic-turnstile-secret-123',
+      'sk_test_secret_999',
+      're_synthetic_test_key_12345',
+    ];
+    for (const val of forbiddenValues) {
+      assert.ok(!joined.includes(val), `Sensitive synthetic value leaked in logs: ${val}`);
+    }
+    for (const expectedEvent of ['[SECURITY_RATE_LIMIT]', '[SECURITY_TURNSTILE_HOSTNAME_MISMATCH]', '[SECURITY_TURNSTILE_ERROR]', '[DELIVERY_ERROR_RESEND]']) {
+      assert.ok(joined.includes(expectedEvent), `Expected operational event missing from logs: ${expectedEvent}`);
+    }
+
+    // 9e. Source-level guard across all route/helper files (including Next.js-bundled routes)
+    const guardedFiles = [
+      '../app/api/auth/login/route.js',
+      '../app/api/careers/spontaneous/route.js',
+      '../app/api/contact/route.js',
+      '../app/api/early-access/route.js',
+      '../app/api/roi-matrix/eligibility/route.js',
+      '../lib/emailDelivery.js',
+      '../lib/formValidation.js',
+    ];
+    const unsafePatterns = [
+      /console\.\w+\([^;]*clientIp/,
+      /console\.\w+\([^;]*emailPolicy\.domain/,
+      /console\.\w+\([^;]*\$\{email\}/,
+      /console\.\w+\([^;]*company_website_url/,
+      /console\.\w+\([^;]*\.message\b/,
+      /console\.\w+\([^;]*safeErrorMsg/,
+      /console\.\w+\([^;]*result\.hostname/,
+      /console\.\w+\([^;]*result\.action/,
+    ];
+    for (const rel of guardedFiles) {
+      const src = fs.readFileSync(new URL(rel, import.meta.url), 'utf8');
+      for (const pat of unsafePatterns) {
+        assert.ok(!pat.test(src), `Unsafe logging pattern ${pat} found in ${rel}`);
+      }
+    }
+    console.log('   ✓ All synthetic PII/secrets absent from logs and operational events preserved');
+  } finally {
+    console.warn = origWarn;
+    console.error = origError;
+    global.fetch = origFetch;
+    if (origMockDelivery === undefined) delete process.env.MOCK_EMAIL_DELIVERY; else process.env.MOCK_EMAIL_DELIVERY = origMockDelivery;
+    if (origEmailTransport === undefined) delete process.env.EMAIL_TRANSPORT; else process.env.EMAIL_TRANSPORT = origEmailTransport;
+    if (origResendKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = origResendKey;
+    if (origContactTo === undefined) delete process.env.CONTACT_TO; else process.env.CONTACT_TO = origContactTo;
+    if (origEmailFrom === undefined) delete process.env.EMAIL_FROM; else process.env.EMAIL_FROM = origEmailFrom;
+    if (origTurnstileSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY; else process.env.TURNSTILE_SECRET_KEY = origTurnstileSecret;
+  }
+}
+
 console.log('\n=== ALL TARGETED SECURITY & FORM-01 TESTS PASSED SUCCESSFULLY ===\n');
 

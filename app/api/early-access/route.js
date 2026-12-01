@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { checkRateLimit, getClientIp } from "../../../lib/rateLimit.js";
-import { escapeHtml } from "../../../lib/security.js";
+import { escapeHtml, summarizeError } from "../../../lib/security.js";
 import {
   parseBoundedJson,
   validateTextField,
@@ -19,7 +19,7 @@ export async function POST(req) {
     // Rate Limiting: Max 5 submissions per 60 seconds per IP
     const rateCheck = checkRateLimit(clientIp, 'early-access', 5, 60 * 1000);
     if (!rateCheck.allowed) {
-      console.warn(`[SECURITY ALERT - RATE LIMIT EXCEEDED] IP: ${clientIp} exceeded early-access limit.`);
+      console.warn("[SECURITY_RATE_LIMIT] Early access request rejected.");
       return Response.json(
         { ok: false, error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
@@ -122,7 +122,7 @@ export async function POST(req) {
     // 6. Check Outbound Delivery Configuration (Fail-Closed)
     const configCheck = checkEmailConfiguration();
     if (!configCheck.ok) {
-      console.warn(`[FORM NOTICE] Outbound email service unconfigured. Early access registration from ${emailPolicy.domain} rejected fail-closed.`);
+      console.warn("[FORM_CONFIG_ERROR] Early access outbound email service unconfigured; request rejected fail-closed.");
       return Response.json({ ok: false, error: configCheck.error }, { status: configCheck.statusCode });
     }
 
@@ -217,19 +217,19 @@ export async function POST(req) {
         });
         await sendEmail(autoPayload);
       } catch (autoErr) {
-        console.error("Auto-responder dispatch error (non-fatal):", autoErr.message || autoErr);
+        console.error("[DELIVERY_ERROR] Early access confirmation dispatch failed (non-fatal):", summarizeError(autoErr));
       }
 
       return Response.json({ ok: true, applicationReference, queueReference });
     } catch (emailError) {
-      console.error("Failed to dispatch early access notification:", emailError.message || emailError);
+      console.error("[DELIVERY_ERROR] Early access notification dispatch failed:", summarizeError(emailError));
       return Response.json(
         { ok: false, error: "Failed to dispatch application. Please try again later." },
         { status: emailError.statusCode || 502 }
       );
     }
   } catch (error) {
-    console.error("Early Access API Error:", error);
+    console.error("[API_ERROR] Early access request failed:", summarizeError(error));
     return Response.json({ ok: false, error: "Failed to process application" }, { status: 500 });
   }
 }

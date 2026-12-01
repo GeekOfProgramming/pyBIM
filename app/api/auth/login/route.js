@@ -9,7 +9,7 @@ export async function POST(request) {
     // Rate Limiting: Max 5 attempts per 60 seconds
     const rateCheck = checkRateLimit(clientIp, 'login', 5, 60 * 1000);
     if (!rateCheck.allowed) {
-      console.warn(`[SECURITY ALERT - RATE LIMIT EXCEEDED] IP: ${clientIp} exceeded login rate limit.`);
+      console.warn("[SECURITY_RATE_LIMIT] Login request rejected.");
       return NextResponse.json(
         { error: `Too many login attempts. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
@@ -28,7 +28,7 @@ export async function POST(request) {
 
     // Honeypot Trap Validation
     if (company_website_url && typeof company_website_url === 'string' && company_website_url.trim() !== '') {
-      console.warn(`[SECURITY ALERT - BOT TRAPPED IN LOGIN] IP: ${clientIp} filled honeypot field with: "${company_website_url}"`);
+      console.warn("[SECURITY_BOT_HONEYPOT] Login honeypot triggered; request trapped.");
       // Artificial delay to simulate processing and deceive the bot
       await new Promise((resolve) => setTimeout(resolve, 600));
       return NextResponse.json({ success: true, message: 'Authentication completed.' }, { status: 200 });
