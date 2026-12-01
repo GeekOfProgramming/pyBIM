@@ -345,5 +345,145 @@ console.log('9. Testing Privacy-Safe Application Logging (TECH-PRIVACY-LOGGING-0
   }
 }
 
+// 10. TECH-SMTP-TLS-01 Email Transport Policy & Mandatory SMTP TLS Suite
+console.log('10. Testing Email Transport Policy & Mandatory SMTP TLS (TECH-SMTP-TLS-01)...');
+{
+  const net = await import('node:net');
+  const {
+    getEmailConfig,
+    isEmailConfigured,
+    checkEmailConfiguration,
+    parseSmtpPort,
+    buildSmtpTransportConfig,
+    sendEmail,
+  } = await import('../lib/emailDelivery.js');
+
+  const envBackup = {
+    NODE_ENV: process.env.NODE_ENV,
+    EMAIL_TRANSPORT: process.env.EMAIL_TRANSPORT,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    MOCK_EMAIL_DELIVERY: process.env.MOCK_EMAIL_DELIVERY,
+    SMTP_HOST: process.env.SMTP_HOST,
+    SMTP_PORT: process.env.SMTP_PORT,
+    SMTP_USER: process.env.SMTP_USER,
+    SMTP_PASS: process.env.SMTP_PASS,
+    CONTACT_TO: process.env.CONTACT_TO,
+    EMAIL_FROM: process.env.EMAIL_FROM,
+  };
+
+  const origFetch = global.fetch;
+
+  try {
+    delete process.env.MOCK_EMAIL_DELIVERY;
+    process.env.CONTACT_TO = 'support@pybim.com';
+    process.env.EMAIL_FROM = 'pyBIM Support <support@pybim.com>';
+
+    // 10a. Valid production Resend config
+    process.env.EMAIL_TRANSPORT = 'resend';
+    process.env.RESEND_API_KEY = 're_synthetic_prod_key_12345';
+    assert.strictEqual(getEmailConfig({ isProduction: true }).transport, 'resend');
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).ok, true);
+
+    // 10b. Missing production Resend credentials fails closed
+    delete process.env.RESEND_API_KEY;
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).ok, false);
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).statusCode, 503);
+
+    // 10c. Missing or invalid transport in production fails closed
+    process.env.RESEND_API_KEY = 're_synthetic_prod_key_12345';
+    delete process.env.EMAIL_TRANSPORT;
+    assert.strictEqual(getEmailConfig({ isProduction: true }).transport, 'unconfigured');
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).ok, false);
+
+    process.env.EMAIL_TRANSPORT = 'sendmail';
+    assert.strictEqual(getEmailConfig({ isProduction: true }).transport, 'unconfigured');
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).ok, false);
+
+    // 10d. Production SMTP & mock rejection (including NODE_ENV=production bypass attempt)
+    process.env.EMAIL_TRANSPORT = 'smtp';
+    process.env.SMTP_HOST = 'smtp.example.invalid';
+    process.env.SMTP_PORT = '587';
+    process.env.SMTP_USER = 'synthetic-user';
+    process.env.SMTP_PASS = 'synthetic-pass';
+    assert.strictEqual(getEmailConfig({ isProduction: true }).transport, 'unconfigured');
+    assert.strictEqual(checkEmailConfiguration({ isProduction: true }).ok, false);
+    await assert.rejects(
+      async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
+      (e) => e.statusCode === 503
+    );
+
+    process.env.NODE_ENV = 'production';
+    process.env.MOCK_EMAIL_DELIVERY = 'true';
+    assert.strictEqual(getEmailConfig({ isProduction: false }).transport, 'unconfigured');
+    assert.strictEqual(checkEmailConfiguration({ isProduction: false }).ok, false);
+    delete process.env.MOCK_EMAIL_DELIVERY;
+    process.env.NODE_ENV = envBackup.NODE_ENV;
+
+    // 10e. No fallback from failed Resend delivery to SMTP
+    process.env.EMAIL_TRANSPORT = 'resend';
+    process.env.RESEND_API_KEY = 're_synthetic_prod_key_12345';
+    global.fetch = async () => new Response(JSON.stringify({ name: 'internal_server_error' }), { status: 500 });
+    await assert.rejects(
+      async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'Test', text: 'Test' }, { isProduction: true }),
+      (e) => e.code === 'RESEND_DISPATCH_ERROR'
+    );
+
+    // 10f. Non-production SMTP TLS config: port 465 implicit TLS & port 587 mandatory STARTTLS
+    process.env.EMAIL_TRANSPORT = 'smtp';
+    process.env.SMTP_PORT = '465';
+    const cfg465 = buildSmtpTransportConfig();
+    assert.strictEqual(cfg465.port, 465);
+    assert.strictEqual(cfg465.secure, true);
+    assert.strictEqual(cfg465.tls.rejectUnauthorized, true);
+
+    process.env.SMTP_PORT = '587';
+    const cfg587 = buildSmtpTransportConfig();
+    assert.strictEqual(cfg587.port, 587);
+    assert.strictEqual(cfg587.secure, false);
+    assert.strictEqual(cfg587.requireTLS, true);
+    assert.strictEqual(cfg587.tls.rejectUnauthorized, true);
+
+    // 10g. Invalid SMTP port rejection
+    for (const badPort of ['abc', '0', '70000', '-1', '587.5']) {
+      process.env.SMTP_PORT = badPort;
+      assert.strictEqual(parseSmtpPort(badPort), null);
+      assert.strictEqual(isEmailConfigured({ isProduction: false }), false);
+      assert.throws(() => buildSmtpTransportConfig(), (e) => e.code === 'SMTP_NOT_CONFIGURED');
+    }
+
+    // 10h. STARTTLS failure without plaintext fallback against isolated local TCP socket
+    const fakePlainSmtp = net.createServer((socket) => {
+      socket.write('220 localhost ESMTP FakePlaintext\r\n');
+      socket.on('data', (chunk) => {
+        const line = chunk.toString('utf8');
+        if (line.startsWith('EHLO') || line.startsWith('HELO')) {
+          socket.write('250-localhost\r\n250 AUTH PLAIN LOGIN\r\n');
+        } else {
+          socket.end('500 Plaintext refused\r\n');
+        }
+      });
+    });
+    await new Promise((resolve) => fakePlainSmtp.listen(0, '127.0.0.1', resolve));
+    const addr = fakePlainSmtp.address();
+    try {
+      process.env.SMTP_HOST = '127.0.0.1';
+      process.env.SMTP_PORT = String(addr.port);
+      await assert.rejects(
+        async () => sendEmail({ to: 'support@pybim.com', from: 'support@pybim.com', subject: 'TLS Check', text: 'TLS Check' }, { isProduction: false })
+      );
+    } finally {
+      await new Promise((resolve) => fakePlainSmtp.close(resolve));
+    }
+
+    console.log('   ✓ Production Resend-only policy and mandatory SMTP TLS verified');
+  } finally {
+    global.fetch = origFetch;
+    for (const [k, v] of Object.entries(envBackup)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  }
+}
+
 console.log('\n=== ALL TARGETED SECURITY & FORM-01 TESTS PASSED SUCCESSFULLY ===\n');
 
