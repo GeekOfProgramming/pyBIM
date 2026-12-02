@@ -11,7 +11,7 @@
     "client_zone_title": "Zone 1: Projektumgebungen & künftige F&E",
     "client_zone_desc": "Heute (Phase I) erbringt pyBIM spezialisiertes BIM-Engineering, fachübergreifende Koordination, Modell-QA/QC sowie projektspezifische Revit-Automatisierung innerhalb vereinbarter, vom Kunden autorisierter Umgebungen, CDEs und jeweils passender Vertraulichkeitsvereinbarungen. pyBIM Cloud Connect (Phase II) befindet sich zu ca. 70 % in Entwicklung (bedingtes kommerzielles Ziel Q4 2027, derzeit nicht kommerziell verfügbar). Sovereign Enterprise Edge AI (Phase III) ist künftige F&E, bei der sich die 30-%-Angabe ausschließlich auf gemeinsame technologische Grundlagen mit Phase II bezieht; die dedizierte Entwicklung beginnt erst nach Abschluss und Validierung von Phase II — ohne operatives Produkt oder angekündigtes Release-Datum.",
     "web_zone_title": "Zone 2: Öffentliche Website & Anfragedienste",
-    "web_zone_desc": "Getrennt von den Engineering-Projektumgebungen der Kunden. Die öffentliche Website ist für Edge-Hosting auf Cloudflare Workers ausgelegt und bindet Cloudflare Turnstile für freiwillige eingehende Anfragen (Kontakt, ROI-Prüfung und Early Access) sowie den ausgehenden transaktionalen E-Mail-Versand ausschließlich über die Resend-HTTPS-API als einzig zulässigen Produktivtransport ein; der produktive Betrieb unterliegt der Prüfung vor dem Release."
+    "web_zone_desc": "Getrennt von den Engineering-Projektumgebungen der Kunden. Die öffentliche Website läuft auf Cloudflare Workers über HTTPS/TLS mit von Cloudflare verwalteten Sicherheitskontrollen, serverseitiger Eingabevalidierung, anwendungsseitigem Rate-Limiting und Cloudflare-Turnstile-Prüfung für freiwillige eingehende Anfragen (Kontakt, ROI-Prüfung und Early Access) sowie transaktionalem E-Mail-Versand über die Resend-HTTPS-API und datenschutzfreundlichem Anwendungs-Logging."
   },
   "block1": {
     "title": "1. Konzeptionelle Netzwerk-Isolationstopologie (Künftige Phase-III-F&E)",
@@ -48,7 +48,7 @@
       {
         "mandate": "DSGVO — Verordnung (EU) 2016/679 (Gesetzliche Verordnung)",
         "requirement": "Zweckbindung, Datenminimierung, Speicherbegrenzung, Integrität und Vertraulichkeit sowie risikoadäquate Sicherheitsmaßnahmen",
-        "execution": "Unterscheidet zwischen Kundenprojektumgebungen (durch Projektverträge geregelt) und öffentlichen Website-Anfragen (Kontakt, Early Access, ROI-Prüfung über TLS, Turnstile und ausgehenden E-Mail-Versand). Gesetzliche Pflichten gelten unabhängig von Zertifizierungen; eine DSGVO-Zertifizierung wird nicht beansprucht, und die betriebliche Prüfung erfolgt vor der Freigabe."
+        "execution": "Unterscheidet zwischen Kundenprojektumgebungen (durch Projektverträge geregelt) und öffentlichen Website-Anfragen (Kontakt, Early Access, ROI-Prüfung über HTTPS/TLS, Turnstile und transaktionalen E-Mail-Versand via Resend). Gesetzliche Pflichten gelten unabhängig von Zertifizierungen; es wird weder eine DSGVO-Zertifizierung noch ein umfassendes Compliance-Audit beansprucht."
       },
       {
         "mandate": "Vertragliche Vertraulichkeit & NDAs (Projektvereinbarungen)",
@@ -92,11 +92,11 @@
     "sector3_items": [
       {
         "title": "Cloudflare Workers, Turnstile & Endpunktprüfungen",
-        "text": "Die Website ist für Cloudflare Workers (OpenNext) ausgelegt und nutzt Eingabevalidierung, speicherbasiertes Rate-Limiting pro Isolate (kein verteiltes WAF-Throttling über Isolates hinweg) sowie Cloudflare Turnstile auf Kontakt-, Early-Access- und ROI-Endpunkten. Der produktive Betrieb unterliegt der Prüfung vor dem Release."
+        "text": "Die öffentliche Website läuft auf Cloudflare Workers über HTTPS/TLS mit von Cloudflare verwalteten Sicherheitskontrollen, serverseitiger Eingabevalidierung, anwendungsseitigem Rate-Limiting, datenschutzfreundlichem Betriebs-Logging und Cloudflare-Turnstile-Prüfung auf den Kontakt-, Early-Access- und ROI-Endpunkten. Edge-Rate-Limiting-Regeln sind in Cloudflare konfiguriert, ihre Live-Durchsetzung wurde jedoch noch nicht unabhängig nachgewiesen, und es wird kein umfassender Angriffsschutz beansprucht."
       },
       {
         "title": "Ausgehende transaktionale E-Mails (Resend)",
-        "text": "Eingehende Anfragen lösen in Produktion ausgehende Benachrichtigungen ausschließlich über die Resend-HTTPS-API aus (kein automatisches SMTP-Fallback; Mock-Transport ist in Produktion untersagt). Optionales Nicht-Produktiv-SMTP erzwingt implizites TLS (Port 465) oder STARTTLS (requireTLS) ohne Klartext-Fallback, und Transportverschlüsselung ist keine Ende-zu-Ende-Verschlüsselung."
+        "text": "Eingehende Anfragen lösen in Produktion transaktionale E-Mail-Benachrichtigungen über die Resend-HTTPS-API mit TLS-geschütztem Transport aus. Die Transportverschlüsselung schützt die Übertragung zwischen Servern, sofern unterstützt, stellt jedoch keine Ende-zu-Ende-Verschlüsselung über den gesamten E-Mail-Lebenszyklus dar."
       }
     ]
   }

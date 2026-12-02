@@ -11,7 +11,7 @@
     "client_zone_title": "Zone 1: Engineering Project Environments & Future R&D",
     "client_zone_desc": "Today (Phase I), pyBIM delivers specialist BIM engineering, multidisciplinary coordination, model QA/QC, and project-specific Revit automation within agreed client-authorized environments, CDEs, and applicable confidentiality arrangements—with infrastructure and NDA terms tailored per engagement. pyBIM Cloud Connect (Phase II) is approximately 70% in development (conditional Q4 2027 release target, not currently commercially available). Sovereign Enterprise Edge AI (Phase III) is future R&D whose 30% indicator reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no operational product or announced release date.",
     "web_zone_title": "Zone 2: Public Website & Inbound Enquiry Services",
-    "web_zone_desc": "Separated from client engineering project environments. The public site is structured for Cloudflare Workers edge hosting and integrates Cloudflare Turnstile verification for voluntary inbound enquiries (Contact, ROI Eligibility, and Early Access) alongside Resend HTTPS API outbound transactional email notifications as the sole permitted production transport; live operation remains subject to pre-release verification."
+    "web_zone_desc": "Separated from client engineering project environments. The public site operates on Cloudflare Workers over HTTPS/TLS with Cloudflare-managed security controls, server-side input validation, application-level rate limiting, and Cloudflare Turnstile verification for voluntary inbound enquiries (Contact, ROI Eligibility, and Early Access), alongside Resend HTTPS API transactional email delivery and privacy-safe application logging."
   },
   "block1": {
     "title": "1. Conceptual Network Isolation Topology (Phase III Future R&D)",
@@ -48,7 +48,7 @@
       {
         "mandate": "GDPR — Regulation (EU) 2016/679 (Statutory Regulation)",
         "requirement": "Purpose limitation, data minimization, storage limitation, integrity and confidentiality, and risk-appropriate security measures",
-        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via TLS, Turnstile, and outbound email dispatch). Statutory obligations apply regardless of certification; no GDPR certification is claimed and live operational verification is completed prior to release."
+        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via HTTPS/TLS, Turnstile, and Resend transactional email dispatch). Statutory obligations apply regardless of certification; no GDPR certification or comprehensive compliance audit is claimed."
       },
       {
         "mandate": "Contractual Confidentiality & NDAs (Project Agreements)",
@@ -92,11 +92,11 @@
     "sector3_items": [
       {
         "title": "Cloudflare Workers, Turnstile & Endpoint Checks",
-        "text": "The public site targets Cloudflare Workers (OpenNext) and applies input validation, in-memory per-isolate rate limiting (not distributed cross-isolate WAF throttling), and Cloudflare Turnstile bot verification on Contact, Early Access, and ROI eligibility endpoints. Live deployment remains subject to pre-release verification."
+        "text": "The public site runs on Cloudflare Workers over HTTPS/TLS with Cloudflare-managed security controls, server-side input validation, application-level rate limiting, privacy-safe operational logging, and Cloudflare Turnstile verification on Contact, Early Access, and ROI eligibility endpoints. Edge rate-limiting rules are configured on Cloudflare, though live enforcement has not been independently demonstrated and no comprehensive attack resistance is claimed."
       },
       {
         "title": "Outbound Transactional Email (Resend)",
-        "text": "Production inbound enquiries trigger outbound notifications solely via the Resend HTTPS API (no automatic SMTP fallback; mock delivery is forbidden in production). Non-production SMTP optionally supports implicit TLS (port 465) or mandatory STARTTLS (requireTLS) without plaintext fallback, and transport encryption is not end-to-end email encryption."
+        "text": "Production inbound enquiries trigger transactional email notifications through the Resend HTTPS API over TLS-protected transport. Transport encryption protects delivery in transit between mail servers where supported, which is not end-to-end email encryption across the entire email lifecycle."
       }
     ]
   }

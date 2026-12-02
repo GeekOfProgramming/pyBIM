@@ -11,7 +11,7 @@
     "client_zone_title": "Zona 1: Ambienti di progetto e ricerca futura",
     "client_zone_desc": "Oggi (Fase I), pyBIM eroga ingegneria BIM specialistica, coordinamento multidisciplinare, QA/QC dei modelli e automazione Revit specifica per commessa all'interno di ambienti e ACDat/CDE concordati e autorizzati dal cliente, secondo accordi di riservatezza definiti per singolo incarico. pyBIM Cloud Connect (Fase II) è al 70% circa di sviluppo (obiettivo commerciale condizionato al Q4 2027, non ancora disponibile). Sovereign Enterprise Edge AI (Fase III) è ricerca futura R&S: l'indicatore del 30% riflette esclusivamente basi tecnologiche condivise con la Fase II; lo sviluppo dedicato inizierà solo dopo completamento e validazione della Fase II, senza alcun prodotto operativo né data di rilascio annunciata.",
     "web_zone_title": "Zona 2: Sito web pubblico e servizi di contatto",
-    "web_zone_desc": "Separata dagli ambienti di progetto dei clienti. Il sito pubblico è predisposto per l'hosting edge su Cloudflare Workers e integra la verifica Cloudflare Turnstile per le richieste volontarie in ingresso (Contatto, idoneità ROI e Accesso anticipato), insieme all'invio di notifiche email transazionali in uscita tramite API HTTPS Resend come unico trasporto consentito in produzione; l'operatività live è soggetta a verifica pre-rilascio."
+    "web_zone_desc": "Separata dagli ambienti di progetto dei clienti. Il sito pubblico opera su Cloudflare Workers su HTTPS/TLS con controlli di sicurezza gestiti da Cloudflare, validazione lato server degli input, rate limiting a livello applicativo e verifica Cloudflare Turnstile per le richieste volontarie in ingresso (Contatto, idoneità ROI e Accesso anticipato), insieme all'invio di email transazionali tramite API HTTPS Resend e a log applicativi rispettosi della privacy."
   },
   "block1": {
     "title": "1. Topologia concettuale di isolamento di rete (R&S futura Fase III)",
@@ -48,7 +48,7 @@
       {
         "mandate": "GDPR / RGPD — Regolamento (UE) 2016/679 (Normativa di legge)",
         "requirement": "Limitazione delle finalità, minimizzazione dei dati, limitazione della conservazione, integrità e riservatezza e misure adeguate al rischio",
-        "execution": "Distingue gli ambienti di progetto dei clienti (regolati da accordi di commessa) dai moduli pubblici del sito (Contatto, Accesso anticipato, idoneità ROI via TLS, Turnstile e invio email in uscita). Gli obblighi di legge si applicano a prescindere da certificazioni; nessuna certificazione GDPR è dichiarata e la verifica operativa viene completata prima del rilascio."
+        "execution": "Distingue gli ambienti di progetto dei clienti (regolati da accordi di commessa) dai moduli pubblici del sito (Contatto, Accesso anticipato, idoneità ROI tramite HTTPS/TLS, Turnstile e invio email transazionali via Resend). Gli obblighi di legge si applicano a prescindere da certificazioni; non si dichiara alcuna certificazione GDPR né un audit completo di conformità."
       },
       {
         "mandate": "Riservatezza contrattuale e NDA (Accordi di commessa)",
@@ -92,11 +92,11 @@
     "sector3_items": [
       {
         "title": "Cloudflare Workers, Turnstile e controlli endpoint",
-        "text": "Il sito pubblico è predisposto per Cloudflare Workers (OpenNext) e applica validazione input, rate limiting in memoria per singolo isolate (non throttling distribuito WAF tra isolate) e verifica anti-bot Cloudflare Turnstile su Contatto, Accesso anticipato e idoneità ROI. Il rilascio live è soggetto a verifica pre-rilascio."
+        "text": "Il sito pubblico opera su Cloudflare Workers su HTTPS/TLS con controlli di sicurezza gestiti da Cloudflare, validazione lato server degli input, rate limiting a livello applicativo, log operativi rispettosi della privacy e verifica Cloudflare Turnstile sugli endpoint Contatto, Accesso anticipato e idoneità ROI. Le regole edge di rate limiting sono configurate su Cloudflare, sebbene l'applicazione live non sia stata ancora dimostrata in modo indipendente e non si dichiari una resistenza completa agli attacchi."
       },
       {
         "title": "Email transazionali in uscita (Resend)",
-        "text": "In produzione le richieste in ingresso attivano notifiche in uscita esclusivamente tramite API HTTPS Resend (nessun fallback SMTP automatico; il trasporto mock è vietato in produzione). L'SMTP opzionale non produttivo applica TLS implicito (porta 465) o STARTTLS obbligatorio (requireTLS) senza ripiego in chiaro, e la cifratura di trasporto non equivale a crittografia end-to-end."
+        "text": "In produzione le richieste in ingresso attivano notifiche email transazionali tramite l'API HTTPS di Resend su trasporto protetto da TLS. La cifratura di trasporto protegge la trasmissione in transito tra server ove supportato e non costituisce crittografia end-to-end lungo l'intero ciclo di vita dell'email."
       }
     ]
   }
