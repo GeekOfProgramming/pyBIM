@@ -58,6 +58,9 @@ const pyBimRightMenu = {
   ],
 };
 
+const SCROLL_SHRINK_Y = 56;
+const SCROLL_EXPAND_Y = 12;
+
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -69,12 +72,19 @@ export default function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const syncScrollState = () => {
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        if (!prev && y > SCROLL_SHRINK_Y) return true;
+        if (prev && y < SCROLL_EXPAND_Y) return false;
+        return prev;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    syncScrollState();
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", syncScrollState);
+  }, [pathname]);
 
   // Synchronize active mega-menu group with current route (e.g. Success Stories when on /success-stories)
   useEffect(() => {
@@ -110,8 +120,8 @@ export default function Header() {
     : "/images/shared/brand/logo_black_transparent.png";
 
   return (
-    <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-all duration-300 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8 transition-all duration-300">
+    <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-[padding,box-shadow,background-color] duration-200 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href={`/${language}`} className="flex items-center gap-4 text-left" aria-label={t("header.brand.aria_label")}>
           <div className="flex items-center">
             <Image 
@@ -119,7 +129,7 @@ export default function Header() {
               alt={t("header.brand.logo_alt")}
               width={180} 
               height={80} 
-              className={`w-auto object-contain transition-all duration-300 ${isScrolled ? "h-10" : "h-14"}`} 
+              className={`w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
               priority
             />
           </div>
