@@ -9,14 +9,14 @@ import { useLanguage } from "@/lib/LanguageContext";
 const mainNavItems = [
   { href: "/", tKey: "nav.home", icon: Home },
   { href: "/services", tKey: "nav.services", icon: Wrench },
-  { href: "/education", tKey: "nav.education", icon: GraduationCap },
 ];
 
 const moreNavItems = [
   { href: "/about", tKey: "header.mega.who_we_are", icon: Info },
   { href: "/success-stories", tKey: "header.mega.success_stories", icon: Briefcase },
+  { href: "/education", tKey: "header.nav.education", icon: GraduationCap },
   { href: "/careers", tKey: "header.mega.work_with_us", icon: Users },
-  { href: "/contact", tKey: "header.mega.contact_us", icon: Phone }
+  { href: "/contact", tKey: "header.mega.contact_us", icon: Phone },
 ];
 
 export default function MobileBottomNav() {
@@ -89,7 +89,7 @@ export default function MobileBottomNav() {
             <Link 
               key={item.href} 
               href={item.href}
-              className={`flex flex-col items-center justify-center w-14 gap-0.5 transition-colors ${isActive ? "text-brand-accent" : "text-white/50 hover:text-white"}`}
+              className={`flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors ${isActive ? "text-brand-accent" : "text-white/50 hover:text-white"}`}
             >
               <div className={`flex h-7 w-7 items-center justify-center rounded-full transition-all ${isActive ? "bg-brand-accent/20" : "bg-transparent"}`}>
                 <Icon className={`h-4 w-4 ${isActive ? "scale-110" : ""}`} />
@@ -102,7 +102,7 @@ export default function MobileBottomNav() {
         {/* More Menu Toggle Button */}
         <button 
           onClick={() => setIsOpen(!isOpen)}
-          className={`flex flex-col items-center justify-center w-14 gap-0.5 transition-colors ${
+          className={`flex flex-1 flex-col items-center justify-center gap-0.5 transition-colors ${
             isMoreActive 
               ? "text-brand-accent" 
               : "text-white/50 hover:text-white"
