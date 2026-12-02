@@ -1,0 +1,13 @@
+{
+  "solutions.meta.eyebrow": "Base Strutturale Soluzioni",
+  "solutions.meta.title": "Soluzioni per Destinatari Specifici",
+  "solutions.meta.subtitle": "Base strutturale interna per organizzare i servizi approvati di ingegneria BIM specialistica di Fase I in base a destinatari verificati. Non pubblicata.",
+  "solutions.status.unpublished_notice": "Questa sezione è in preparazione e non è disponibile pubblicamente fino all'approvazione della ricerca sui destinatari e della mappatura dei servizi.",
+  "solutions.sections.needs_title": "Esigenze e Sfide",
+  "solutions.sections.capabilities_title": "Capacità Ingegneristiche",
+  "solutions.sections.workflows_title": "Servizi e Flussi di Lavoro Applicabili",
+  "solutions.sections.deliverables_title": "Deliverable Attesi",
+  "solutions.sections.evidence_title": "Riferimenti Approvati",
+  "solutions.sections.contact_title": "Canale di Contatto",
+  "solutions.cta.contact": "Contatta pyBIM"
+}
