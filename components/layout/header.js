@@ -17,9 +17,9 @@ const navItems = [
 const pyBimLeftMenu = [
   { id: "who_we_are", labelKey: "header.mega.who_we_are", href: "/about" },
   { id: "success_stories", labelKey: "header.mega.success_stories", href: "/success-stories" },
+  { id: "education", labelKey: "header.nav.education", href: "/education" },
   { id: "work_with_us", labelKey: "header.mega.work_with_us", href: "/careers" },
   { id: "contact_us", labelKey: "header.mega.contact_us", href: "/contact" },
-  { id: "education", labelKey: "header.nav.education", href: "/education" },
 ];
 
 const pyBimRightMenu = {
