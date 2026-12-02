@@ -137,23 +137,23 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={handleRejectOptional}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors text-center cursor-pointer min-h-[38px]"
+                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all text-center cursor-pointer shadow-xs min-h-[38px] focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2"
               >
                 {t("cookie.banner.btn_reject_optional")}
               </button>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors text-center cursor-pointer min-h-[38px]"
+                onClick={handleAcceptAll}
+                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all text-center cursor-pointer shadow-xs min-h-[38px] focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2"
               >
-                {t("cookie.banner.btn_customize")}
+                {t("cookie.banner.btn_accept_all")}
               </button>
               <button
                 type="button"
-                onClick={handleAcceptAll}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all text-center cursor-pointer shadow-xs min-h-[38px]"
+                onClick={() => setIsModalOpen(true)}
+                className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors text-center cursor-pointer min-h-[38px] focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2"
               >
-                {t("cookie.banner.btn_accept_all")}
+                {t("cookie.banner.btn_customize")}
               </button>
             </div>
           </div>
@@ -229,6 +229,7 @@ export default function CookieConsent() {
                     type="button"
                     role="switch"
                     aria-checked={analyticsEnabled}
+                    aria-label={t("cookie.category.analytics.title")}
                     onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 ${
                       analyticsEnabled ? "bg-brand-actionPrimary" : "bg-slate-300 dark:bg-slate-700"

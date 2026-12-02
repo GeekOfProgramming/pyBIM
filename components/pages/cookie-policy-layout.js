@@ -170,6 +170,10 @@ export default function CookiePolicyLayout() {
                   <span className="text-brand-primary font-bold shrink-0">›</span>
                   <span>{t("cookie_policy.sec2.item1.bullet3")}</span>
                 </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-brand-primary font-bold shrink-0">›</span>
+                  <span>{t("cookie_policy.sec2.item1.bullet4")}</span>
+                </li>
               </ul>
             </div>
 
@@ -225,6 +229,14 @@ export default function CookiePolicyLayout() {
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("cookie_policy.sec3.item3")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("cookie_policy.sec3.item4")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("cookie_policy.sec3.item5")}</span>
               </li>
             </ul>
           </div>

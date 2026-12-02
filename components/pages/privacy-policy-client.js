@@ -167,6 +167,14 @@ export default function PrivacyPolicyClient() {
                   {t("privacy.sec2.item2.desc")}
                 </p>
               </div>
+              <div className="rounded-xl border border-brand-border bg-brand-surface p-4 sm:p-5 space-y-1.5">
+                <strong className="text-sm font-semibold text-brand-textPrimary block">
+                  {t("privacy.sec2.item3.title")}
+                </strong>
+                <p className="text-[15px] text-brand-textSecondary leading-[1.7]">
+                  {t("privacy.sec2.item3.desc")}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -211,6 +219,10 @@ export default function PrivacyPolicyClient() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec3.item4")}</span>
               </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec3.item5")}</span>
+              </li>
             </ul>
           </div>
 
@@ -242,6 +254,10 @@ export default function PrivacyPolicyClient() {
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec4.item3")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec4.item4")}</span>
               </li>
             </ul>
           </div>
@@ -283,6 +299,10 @@ export default function PrivacyPolicyClient() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec5.item3")}</span>
               </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec5.item4")}</span>
+              </li>
             </ul>
           </div>
 
@@ -314,6 +334,14 @@ export default function PrivacyPolicyClient() {
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec6.item3")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec6.item4")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec6.item5")}</span>
               </li>
             </ul>
           </div>
