@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen } from "lucide-react";
+import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useTheme } from "@/lib/ThemeContext";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -49,6 +49,7 @@ const pyBimRightMenu = {
     { labelKey: "header.mega.audit", icon: Briefcase, href: "/contact#audit" },
     { labelKey: "header.mega.direct_channels", icon: Building, href: "/contact#direct-channels" },
     { labelKey: "header.mega.roi_matrix", icon: Calculator, href: "/contact#calculator" },
+    { labelKey: "header.mega.early_access", icon: Sparkles, href: "/contact#priority-queue" },
     { labelKey: "header.mega.faq", icon: Cog, href: "/contact#support" },
   ],
   education: [
