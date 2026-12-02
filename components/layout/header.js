@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2 } from "lucide-react";
+import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useTheme } from "@/lib/ThemeContext";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -12,7 +12,6 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const navItems = [
   { href: "/", tKey: "header.nav.home" },
   { href: "/services", tKey: "header.nav.services" },
-  { href: "/education", tKey: "header.nav.education" },
 ];
 
 const pyBimLeftMenu = [
@@ -20,6 +19,7 @@ const pyBimLeftMenu = [
   { id: "success_stories", labelKey: "header.mega.success_stories", href: "/success-stories" },
   { id: "work_with_us", labelKey: "header.mega.work_with_us", href: "/careers" },
   { id: "contact_us", labelKey: "header.mega.contact_us", href: "/contact" },
+  { id: "education", labelKey: "header.nav.education", href: "/education" },
 ];
 
 const pyBimRightMenu = {
@@ -50,6 +50,10 @@ const pyBimRightMenu = {
     { labelKey: "header.mega.direct_channels", icon: Building, href: "/contact#direct-channels" },
     { labelKey: "header.mega.roi_matrix", icon: Calculator, href: "/contact#calculator" },
     { labelKey: "header.mega.faq", icon: Cog, href: "/contact#support" },
+  ],
+  education: [
+    { labelKey: "header.mega.education_overview", icon: GraduationCap, href: "/education#education-intro" },
+    { labelKey: "header.mega.education_areas", icon: BookOpen, href: "/education#knowledge-areas" },
   ],
 };
 
@@ -82,6 +86,8 @@ export default function Header() {
       setActiveMegaMenuItem("work_with_us");
     } else if (pathname.includes("/contact")) {
       setActiveMegaMenuItem("contact_us");
+    } else if (pathname.includes("/education")) {
+      setActiveMegaMenuItem("education");
     }
   }, [pathname]);
 
