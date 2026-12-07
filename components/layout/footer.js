@@ -127,11 +127,6 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/success-stories" className="text-[#E2E8F0] hover:text-white transition">
-                    {t("footer.quick_links.projects")}
-                  </Link>
-                </li>
-                <li>
                   <Link href="/services" className="text-[#E2E8F0] hover:text-white transition">
                     {t("footer.quick_links.services")}
                   </Link>
@@ -139,6 +134,16 @@ export default function Footer() {
                 <li>
                   <Link href="/about" className="text-[#E2E8F0] hover:text-white transition">
                     {t("footer.quick_links.who_we_are")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/success-stories" className="text-[#E2E8F0] hover:text-white transition">
+                    {t("footer.quick_links.projects")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/education" className="text-[#E2E8F0] hover:text-white transition">
+                    {t("header.nav.education")}
                   </Link>
                 </li>
                 <li>
