@@ -53,6 +53,7 @@ export async function POST(req) {
       return Response.json(
         {
           ok: false,
+          code: "RATE_LIMIT_EXCEEDED",
           error: `Too many eligibility verification requests. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.`
         },
         {
@@ -70,7 +71,11 @@ export async function POST(req) {
     const parseResult = await parseBoundedJson(req, 32 * 1024);
     if (!parseResult.ok) {
       return Response.json(
-        { ok: false, error: parseResult.error || "Malformed request payload." },
+        {
+          ok: false,
+          code: parseResult.status === 413 ? "PAYLOAD_TOO_LARGE" : "INVALID_PAYLOAD",
+          error: parseResult.error || "Malformed request payload."
+        },
         { status: parseResult.status || 400 }
       );
     }
@@ -121,25 +126,36 @@ export async function POST(req) {
     // 4. Validate Business Identity Fields
     const nameCheck = validateTextField(name, "Full Name", 120, true);
     if (!nameCheck.valid) {
-      return Response.json({ ok: false, error: nameCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "NAME_INVALID", error: nameCheck.error }, { status: 400 });
     }
 
     const companyCheck = validateTextField(companyName, "Company Name", 120, true);
     if (!companyCheck.valid) {
-      return Response.json({ ok: false, error: companyCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "COMPANY_INVALID", error: companyCheck.error }, { status: 400 });
     }
 
     // 5. Corporate Email Policy
     const emailCheck = validateCorporateEmail(email);
     if (!emailCheck.valid) {
-      return Response.json({ ok: false, error: emailCheck.error }, { status: 400 });
+      return Response.json(
+        {
+          ok: false,
+          code: emailCheck.domain ? "CORPORATE_EMAIL_REQUIRED" : "INVALID_EMAIL_FORMAT",
+          error: emailCheck.error
+        },
+        { status: 400 }
+      );
     }
 
     // 6. DNS MX Verification
     const mxCheck = await verifyDomainMx(emailCheck.domain, isDev);
     if (!mxCheck.valid) {
       return Response.json(
-        { ok: false, error: mxCheck.error },
+        {
+          ok: false,
+          code: mxCheck.status === 503 ? "DNS_UNAVAILABLE" : "DNS_MX_INVALID",
+          error: mxCheck.error
+        },
         { status: mxCheck.status || 400 }
       );
     }
@@ -147,7 +163,7 @@ export async function POST(req) {
     // 7. Privacy Policy Acknowledgment
     const privacyCheck = validatePrivacyAcknowledgment(privacyAccepted);
     if (!privacyCheck.valid) {
-      return Response.json({ ok: false, error: privacyCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "PRIVACY_REQUIRED", error: privacyCheck.error }, { status: 400 });
     }
 
     // 8. Validate ROI Calculation Schema Inputs
@@ -156,6 +172,8 @@ export async function POST(req) {
       return Response.json(
         {
           ok: false,
+          code: "QUICK_ESTIMATE_INVALID",
+          errorCode: Object.values(quickEstimateResult.errorCodes || {})[0],
           error: "Invalid Quick Estimate parameters.",
           details: quickEstimateResult.errors
         },
@@ -170,6 +188,8 @@ export async function POST(req) {
         return Response.json(
           {
             ok: false,
+            code: "ADVANCED_ASSESSMENT_INVALID",
+            errorCode: Object.values(advancedResult.errorCodes || {})[0],
             error: "Invalid Advanced Workflow Assessment parameters.",
             details: advancedResult.errors
           },
@@ -221,7 +241,7 @@ export async function POST(req) {
     if (process.env.NODE_ENV === "production" && !emailConfigCheck.ok) {
       console.error("[ROI ELIGIBILITY ERROR] Outbound email service unconfigured in production. Failing closed.");
       return Response.json(
-        { ok: false, error: "Outbound notification service is not configured. Export cannot proceed." },
+        { ok: false, code: "EMAIL_SERVICE_UNCONFIGURED", error: "Outbound notification service is not configured. Export cannot proceed." },
         { status: 503 }
       );
     }
@@ -345,9 +365,14 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
         notificationDispatched = true;
       } catch (dispatchErr) {
         console.error("[DELIVERY_ERROR] ROI notification dispatch failed:", summarizeError(dispatchErr));
+        const status = dispatchErr.statusCode || 502;
         return Response.json(
-          { ok: false, error: "Failed to dispatch lead notification to support. Please try again." },
-          { status: dispatchErr.statusCode || 502 }
+          {
+            ok: false,
+            code: status === 409 ? "EMAIL_CONFLICT" : "EMAIL_DELIVERY_FAILED",
+            error: "Failed to dispatch lead notification to support. Please try again."
+          },
+          { status }
         );
       }
 
@@ -436,7 +461,7 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
   } catch (error) {
     console.error("[API_ERROR] ROI eligibility request failed:", summarizeError(error));
     return Response.json(
-      { ok: false, error: "An unexpected error occurred during eligibility verification." },
+      { ok: false, code: "INTERNAL_SERVER_ERROR", error: "An unexpected error occurred during eligibility verification." },
       { status: 500 }
     );
   }

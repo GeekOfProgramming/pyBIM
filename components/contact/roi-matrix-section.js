@@ -75,6 +75,33 @@ export default function RoiMatrixSection() {
     }
     return Object.values(validation?.errors || {})[0] || t("roi.validation.required_fields");
   };
+  const resolveRoiApiError = (parsed, status) => {
+    const data = parsed?.data;
+    if (data?.errorCode) {
+      const valKey = `roi.validation.code_${data.errorCode}`;
+      const valMsg = t(valKey);
+      if (valMsg && valMsg !== valKey) return valMsg;
+    }
+    if (data?.code) {
+      const normalizedCode =
+        data.code === "TURNSTILE_CONFIGURATION_ERROR" || data.code === "TURNSTILE_TEST_KEY_IN_PRODUCTION"
+          ? "TURNSTILE_SERVICE_UNAVAILABLE"
+          : data.code.startsWith("TURNSTILE_") &&
+              data.code !== "TURNSTILE_TOKEN_REQUIRED" &&
+              data.code !== "TURNSTILE_EXPIRED_OR_DUPLICATE" &&
+              data.code !== "TURNSTILE_SERVICE_UNAVAILABLE"
+            ? "TURNSTILE_VERIFICATION_FAILED"
+            : data.code;
+      const apiKey = `roi.api_err.${normalizedCode}`;
+      const apiMsg = t(apiKey);
+      if (apiMsg && apiMsg !== apiKey) return apiMsg;
+    }
+    if (status === 429) return t("roi.api_err.RATE_LIMIT_EXCEEDED");
+    if (status === 409) return t("roi.api_err.EMAIL_CONFLICT");
+    if (status === 403) return t("roi.api_err.TURNSTILE_VERIFICATION_FAILED");
+    if (status >= 500) return t("roi.api_err.INTERNAL_SERVER_ERROR");
+    return t("roi.access.err_default");
+  };
 
   // Group 01: Quick Estimate Operational Inputs
   const [modelerCount, setModelerCount] = useState(String(BENCHMARK_DEFAULTS.MODELER_COUNT));
@@ -375,7 +402,7 @@ export default function RoiMatrixSection() {
       if (!parsed.ok) {
         setVerificationResult({
           ok: false,
-          error: parsed.error || t("roi.access.err_default"),
+          error: resolveRoiApiError(parsed, response.status),
         });
         if (turnstileRef.current?.reset) turnstileRef.current.reset();
         setTurnstileToken("");

@@ -284,4 +284,51 @@ console.log("6. Testing Workbook Binary Buffer Serialization & Round-Trip Reload
 }
 console.log("   ✓ Serialized XLSX binary reloaded cleanly; formulas, outputs, and protections verified");
 
+// 7. TECH-ROI-WORKBOOK-PARITY-01: Workbook Initialization Rate Boundary Parity
+console.log("7. Testing Workbook Initialization Rate Boundary Parity (TECH-ROI-WORKBOOK-PARITY-01)...");
+{
+  const invalidRates = [0, -5, 0.001, 0.005, 0.009, 2000.01, NaN, Infinity];
+  for (const rateType of ["consulting", "internal_labor"]) {
+    for (const rate of invalidRates) {
+      await assert.rejects(
+        () => buildRoiWorkbook(ExcelJS, { userName: "A", companyName: "B", modelerCount: 1, workingWeeks: 48, rateType, hourlyRate: rate }),
+        /Hourly|Internal|0\.01|2,000/i,
+        `buildRoiWorkbook (${rateType}) must reject invalid hourlyRate=${rate}`
+      );
+    }
+  }
+
+  // Blank internal_labor must reject (never silently default to 85)
+  await assert.rejects(
+    () => buildRoiWorkbook(ExcelJS, { userName: "A", companyName: "B", modelerCount: 1, workingWeeks: 48, rateType: "internal_labor", hourlyRate: "" }),
+    /internal loaded labor cost/i,
+    "buildRoiWorkbook must reject blank internal_labor rate"
+  );
+
+  // Blank consulting falls back to 85 (isRateCustom = false)
+  const blankConsultingWb = await buildRoiWorkbook(ExcelJS, {
+    userName: "A",
+    companyName: "B",
+    modelerCount: 1,
+    workingWeeks: 48,
+    rateType: "consulting",
+    hourlyRate: ""
+  });
+  assert.strictEqual(blankConsultingWb.getWorksheet("Workflow Inputs").getCell("C7").value, 85);
+
+  // Valid custom rates accepted with 2-decimal normalization
+  for (const r of [0.01, 0.50, 85, 2000]) {
+    const wb = await buildRoiWorkbook(ExcelJS, {
+      userName: "A",
+      companyName: "B",
+      modelerCount: 1,
+      workingWeeks: 48,
+      rateType: "consulting",
+      hourlyRate: r
+    });
+    assert.strictEqual(wb.getWorksheet("Workflow Inputs").getCell("C7").value, r);
+  }
+}
+console.log("   ✓ Workbook initialization strictly matches canonical rate validation policy");
+
 console.log("\n=== ALL ROI-02 WORKBOOK GENERATOR TESTS PASSED SUCCESSFULLY ===\n");
