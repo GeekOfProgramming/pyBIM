@@ -230,7 +230,7 @@ console.log("6. Testing Support Lead Notification to support@pybim.com (14 field
   assert.ok(email.text.includes("Customer-Supplied Custom Rate"), "6. Rate Origin");
   assert.ok(email.text.includes("8"), "7. BIM Professionals");
   assert.ok(email.text.includes("46"), "8. Effective Working Weeks");
-  assert.ok(email.text.includes("Regional Market Context: UK / International Practice (Informational)"), "8b. Regional Context");
+  assert.ok(email.text.includes("Regional Market Context: UK / International (Informational)"), "8b. Regional Context");
   assert.ok(email.text.includes("13 hrs/week/person"), "9. Autodesk Benchmark");
   assert.ok(email.text.includes("10%"), "10. Verification Allowance");
   assert.ok(email.text.includes("20% Adoption"), "11a. Scenario 20");
