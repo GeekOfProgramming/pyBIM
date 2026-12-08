@@ -115,21 +115,25 @@ export default function Header() {
 
   if (pathname?.startsWith("/admin")) return null;
 
-  const logoSrc = (mounted && theme === "dark")
-    ? "/images/shared/brand/logo_white_transparent.png"
-    : "/images/shared/brand/logo_black_transparent.png";
-
   return (
     <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-[padding,box-shadow,background-color] duration-200 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href={`/${language}`} className="flex items-center gap-4 text-left" aria-label={t("header.brand.aria_label")}>
           <div className="flex items-center">
-            <Image 
-              src={logoSrc} 
+            <Image
+              src="/images/shared/brand/logo_black_transparent.png"
               alt={t("header.brand.logo_alt")}
-              width={180} 
-              height={80} 
-              className={`w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
+              width={180}
+              height={80}
+              className={`block dark:hidden w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
+              priority
+            />
+            <Image
+              src="/images/shared/brand/logo_white_transparent.png"
+              alt={t("header.brand.logo_alt")}
+              width={180}
+              height={80}
+              className={`hidden dark:block w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
               priority
             />
           </div>

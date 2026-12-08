@@ -189,20 +189,20 @@ export default function ExecutionPipeline() {
                 {/* L03 Datum (+7.20m) */}
                 <path d="M 120 150 L 250 150 L 280 150" fill="none" stroke="currentColor" className="text-blue-500 dark:text-sky-400" strokeWidth="1" strokeDasharray="3 3" />
                 <circle cx="120" cy="150" r="3.5" fill="currentColor" className="text-blue-500 dark:text-sky-400" />
-                <text x="75" y="146" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="11" fontFamily="monospace" fontWeight="600">L03 // +7.20m</text>
-                <text x="75" y="159" fill="currentColor" className="text-slate-500 dark:text-slate-500" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_roof || "ROOF LEVEL"}</text>
+                <text x="75" y="146" fill="currentColor" className="text-slate-700 dark:text-slate-300" fontSize="11" fontFamily="monospace" fontWeight="600">L03 // +7.20m</text>
+                <text x="75" y="159" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_roof || "ROOF LEVEL"}</text>
 
                 {/* L02 Datum (+3.60m) */}
                 <path d="M 120 260 L 250 260 L 280 260" fill="none" stroke="currentColor" className="text-blue-500 dark:text-sky-400" strokeWidth="1" strokeDasharray="3 3" />
                 <circle cx="120" cy="260" r="3.5" fill="currentColor" className="text-blue-500 dark:text-sky-400" />
-                <text x="75" y="256" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="11" fontFamily="monospace" fontWeight="600">L02 // +3.60m</text>
-                <text x="75" y="269" fill="currentColor" className="text-slate-500 dark:text-slate-500" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_mid || "MID LEVEL"}</text>
+                <text x="75" y="256" fill="currentColor" className="text-slate-700 dark:text-slate-300" fontSize="11" fontFamily="monospace" fontWeight="600">L02 // +3.60m</text>
+                <text x="75" y="269" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_mid || "MID LEVEL"}</text>
 
                 {/* L01 Datum (+0.00m) */}
                 <path d="M 120 370 L 250 370 L 280 370" fill="none" stroke="currentColor" className="text-blue-500 dark:text-sky-400" strokeWidth="1" strokeDasharray="3 3" />
                 <circle cx="120" cy="370" r="3.5" fill="currentColor" className="text-blue-500 dark:text-sky-400" />
-                <text x="75" y="366" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="11" fontFamily="monospace" fontWeight="600">L01 // +0.00m</text>
-                <text x="75" y="379" fill="currentColor" className="text-slate-500 dark:text-slate-500" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_base || "BASE LEVEL"}</text>
+                <text x="75" y="366" fill="currentColor" className="text-slate-700 dark:text-slate-300" fontSize="11" fontFamily="monospace" fontWeight="600">L01 // +0.00m</text>
+                <text x="75" y="379" fill="currentColor" className="text-slate-600 dark:text-slate-400" fontSize="9" fontFamily="monospace">{data.viewer.annotations?.level_base || "BASE LEVEL"}</text>
               </g>
 
               {/* -------------------------------------------------------------
@@ -344,10 +344,10 @@ export default function ExecutionPipeline() {
 
                 {/* Interface Callout Badge & Leader Line */}
                 <g className={`transition-all duration-300 ${activeTopicId === "coordination" ? "opacity-100" : "opacity-30"}`}>
-                  <polyline points="476,270 410,295 340,295" fill="none" stroke="#D97706" strokeWidth="1.2" />
-                  <rect x="218" y="282" width="117" height="26" rx="5" className="fill-white dark:fill-[#0B132B] stroke-amber-500 shadow-sm" strokeWidth="1" />
-                  <text x="228" y="295" fill="#D97706" fontSize="9" fontFamily="monospace" fontWeight="bold">{data.viewer.annotations?.interface_tag || "INTERFACE 01"}</text>
-                  <text x="228" y="304" className="fill-slate-600 dark:fill-slate-400" fontSize="7.5" fontFamily="monospace">{data.viewer.annotations?.clearance_check || "CLEARANCE CHECK"}</text>
+                  <polyline points="476,270 410,295 340,295" fill="none" className="stroke-brand-warning" strokeWidth="1.2" />
+                  <rect x="218" y="282" width="117" height="26" rx="5" className="fill-white dark:fill-[#0B132B] stroke-brand-warning shadow-sm" strokeWidth="1" />
+                  <text x="228" y="295" className="fill-brand-warning" fontSize="9" fontFamily="monospace" fontWeight="bold">{data.viewer.annotations?.interface_tag || "INTERFACE 01"}</text>
+                  <text x="228" y="304" className="fill-slate-700 dark:fill-slate-300" fontSize="7.5" fontFamily="monospace">{data.viewer.annotations?.clearance_check || "CLEARANCE CHECK"}</text>
                 </g>
               </g>
 
@@ -415,9 +415,9 @@ export default function ExecutionPipeline() {
                   <line x1="12" y1="28" x2="216" y2="28" className="stroke-slate-200 dark:stroke-slate-800" strokeWidth="1" />
 
                   {/* Attributes */}
-                  <text x="12" y="43" className="fill-slate-600 dark:fill-slate-400" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.dimension_label || "Dim."}: 400 × 400 mm`}</text>
-                  <text x="12" y="57" className="fill-slate-600 dark:fill-slate-400" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.material_label || "Material"}: ${language === "it" ? "Calcestruzzo C30/37" : language === "de" ? "Beton C30/37" : "Concrete C30/37"}`}</text>
-                  <text x="12" y="71" className="fill-slate-600 dark:fill-slate-400" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.fire_rating_label || "Fire resistance"}: REI 120`}</text>
+                  <text x="12" y="43" className="fill-slate-700 dark:fill-slate-300" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.dimension_label || "Dim."}: 400 × 400 mm`}</text>
+                  <text x="12" y="57" className="fill-slate-700 dark:fill-slate-300" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.material_label || "Material"}: ${language === "it" ? "Calcestruzzo C30/37" : language === "de" ? "Beton C30/37" : "Concrete C30/37"}`}</text>
+                  <text x="12" y="71" className="fill-slate-700 dark:fill-slate-300" fontSize="9" fontFamily="monospace">{`${data.viewer.annotations?.fire_rating_label || "Fire resistance"}: REI 120`}</text>
 
                   {/* Neutral Data QA Pill (dedicated row to avoid overlap) */}
                   <rect x="12" y="80" width="96" height="18" rx="4" className="fill-cyan-50 dark:fill-cyan-950/80 stroke-cyan-600/60 dark:stroke-cyan-500/60" strokeWidth="0.8" />

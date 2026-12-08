@@ -12,7 +12,7 @@ export default function HeroSection() {
   const schematic = data.schematic || (homeData.en).hero.schematic;
 
   return (
-    <section id="hero" className="relative pt-14 sm:pt-16 pb-20 md:pt-36 md:pb-28 lg:pt-40 lg:pb-32 px-6 lg:px-8 w-full bg-brand-base text-brand-textPrimary overflow-hidden border-b border-brand-border">
+    <section id="hero" className="relative pt-14 sm:pt-16 pb-20 md:pt-36 md:pb-28 lg:pt-40 [@media(min-width:1024px)_and_(max-height:800px)]:pt-24 lg:pb-32 px-6 lg:px-8 w-full bg-brand-base text-brand-textPrimary overflow-hidden border-b border-brand-border">
       {/* Custom Home Hero — Parametric BIM × Digital Intelligence */}
       <EngineeringBackdrop variant="home-hero" />
 
