@@ -11,6 +11,7 @@ import {
   validateSubmissionId
 } from "../../../lib/formValidation.js";
 import { getEmailConfig, checkEmailConfiguration, buildEmailPayload, sendEmail } from "../../../lib/emailDelivery.js";
+import { buildEarlyAccessConfirmationEmail } from "../../../lib/customerConfirmationEmails.js";
 
 export async function POST(req) {
   try {
@@ -52,7 +53,9 @@ export async function POST(req) {
       securityLevel, 
       notes,
       privacyAccepted,
-      turnstileToken
+      turnstileToken,
+      locale,
+      language
     } = body;
 
     // 1. Validate Required Text Fields and Bounds
@@ -177,43 +180,18 @@ export async function POST(req) {
 
       // B. Auto-Responder Email to Applicant (separate delivery outcome)
       try {
+        const confirmation = buildEarlyAccessConfirmationEmail({
+          name: nameCheck.sanitized,
+          referenceId: applicationReference,
+          locale: locale || language,
+        });
         const autoPayload = buildEmailPayload({
           type: "applicant_autoresponder",
           customerEmail: safeEmail,
-          subject: `Receipt: Your pyBIM Early Access Application (${applicationReference})`,
-          text: `Thank you for your interest in pyBIM AI infrastructure. Application Reference: ${applicationReference}. Submissions are evaluated individually and do not guarantee acceptance.`,
+          subject: confirmation.subject,
+          text: confirmation.text,
+          html: confirmation.html,
           idempotencyKey: `early-${safeSubmissionId}-applicant`,
-          html: `
-            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; max-width: 600px; margin: 0 auto; padding: 32px 24px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;">
-              <div style="margin-bottom: 24px;">
-                <span style="display: inline-block; font-family: monospace; font-size: 11px; font-weight: 700; color: #059669; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px; letter-spacing: 1px; text-transform: uppercase;">
-                  // APPLICATION RECEIPT RECORDED
-                </span>
-                <p style="margin: 8px 0 0 0; font-size: 12px; color: #64748b; font-family: monospace;">Receipt Reference: ${applicationReference}</p>
-              </div>
-
-              <h2 style="font-size: 22px; font-weight: 800; color: #0f172a; margin: 0 0 16px 0; letter-spacing: -0.5px;">
-                Application Receipt Confirmed
-              </h2>
-
-              <div style="font-size: 15px; line-height: 1.7; color: #334155; margin-bottom: 24px;">
-                <p style="margin: 0 0 16px 0;">
-                  Thank you for your interest in deploying pyBIM sovereign AI infrastructure.
-                </p>
-                <p style="margin: 0 0 16px 0;">
-                  We have successfully received your organization's technical evaluation application. Candidate submissions are reviewed individually based on architecture fit, security profile, and pilot cohort capacity.
-                </p>
-                <p style="margin: 0; font-size: 13px; color: #64748b;">
-                  *Submission of this application constitutes a request for private access evaluation and does not guarantee participation or fixed timeline availability.
-                </p>
-              </div>
-
-              <div style="border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 14px; color: #475569;">
-                <p style="margin: 0 0 4px 0; font-weight: 700; color: #0f172a;">The pyBIM Engineering Team</p>
-                <p style="margin: 0; font-size: 12px; color: #94a3b8;">pyBIM Algorithmic R&D Lab • Padua, Veneto, Italy</p>
-              </div>
-            </div>
-          `
         });
         await sendEmail(autoPayload);
       } catch (autoErr) {

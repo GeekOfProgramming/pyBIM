@@ -285,9 +285,10 @@ console.log("4. Testing Early Access Application Receipt Semantics...");
 
   // Verify applicant auto-responder copy
   const auto = sent.find(m => m.to === "e.bianchi@hyperion-eng.it");
-  assert.ok(auto.subject.includes("Receipt:"));
-  assert.ok(auto.html.includes("Application Receipt Confirmed"));
-  assert.ok(auto.html.includes("reviewed individually"));
+  assert.strictEqual(auto.subject, "Confirmation of Your pyBIM Early Access Request");
+  assert.ok(auto.html.includes("Your Request Has Been Received"));
+  assert.ok(auto.html.includes("review your submission individually"));
+  assert.ok(auto.html.includes(data.applicationReference));
   console.log("   ✓ Early Access generates collision-resistant reference and truthful receipt copy");
 }
 

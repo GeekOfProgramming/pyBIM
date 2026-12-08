@@ -303,7 +303,7 @@ DIAGNOSTIC WORKFLOW BREAKDOWN:
 - Repetitive Total: ${sanitizedAdvanced.repetitiveWeeklyHours} hrs/wk
 - Total Assessed: ${sanitizedAdvanced.totalAssessedHours} hrs/wk` : ""}
 
-Notice: Browser download initiated by client. Does not guarantee file saved to local disk.
+Notice: Export request received and eligibility verified. The browser download is attempted after a successful API response. Download initiation, completion and local file saving are not verified by the server.
 `;
 
       const htmlBody = `
@@ -346,7 +346,7 @@ Notice: Browser download initiated by client. Does not guarantee file saved to l
           </table>
 
           <p style="font-size: 11px; color: #64748b; margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
-            This email was sent via pyBIM Resend server integration. Browser download triggered client-side; delivery does not verify local filesystem save.
+            This email was sent via pyBIM Resend server integration. Export request received and eligibility verified. The browser download is attempted after a successful API response. Download initiation, completion and local file saving are not verified by the server.
           </p>
         </div>
       `;

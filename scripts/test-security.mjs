@@ -485,5 +485,144 @@ console.log('10. Testing Email Transport Policy & Mandatory SMTP TLS (TECH-SMTP-
   }
 }
 
+// 11. TEST-EMAIL-LOCALIZATION-01: Transactional Email Localization & Positioning Regression Suite
+console.log('11. Testing Transactional Email Localization & Positioning (TEST-EMAIL-LOCALIZATION-01)...');
+{
+  const {
+    resolveEmailLocale,
+    buildContactConfirmationEmail,
+    buildRoiConfirmationEmail,
+    buildEarlyAccessConfirmationEmail,
+  } = await import('../lib/customerConfirmationEmails.js');
+  const { _getMockSentEmails, _clearMockSentEmails } = await import('../lib/emailDelivery.js');
+  const { POST: earlyAccessPost } = await import('../app/api/early-access/route.js');
+
+  // 11a. Locale resolution & normalization
+  assert.strictEqual(resolveEmailLocale('en'), 'en');
+  assert.strictEqual(resolveEmailLocale('it'), 'it');
+  assert.strictEqual(resolveEmailLocale('de'), 'de');
+  assert.strictEqual(resolveEmailLocale(' IT '), 'it');
+  assert.strictEqual(resolveEmailLocale('DE'), 'de');
+  assert.strictEqual(resolveEmailLocale(undefined), 'en');
+  assert.strictEqual(resolveEmailLocale(null), 'en');
+  assert.strictEqual(resolveEmailLocale('fr'), 'en');
+  assert.strictEqual(resolveEmailLocale(123), 'en');
+  assert.strictEqual(resolveEmailLocale({}), 'en');
+
+  // 11b. Early Access template builder across EN/IT/DE + XSS escaping + positioning
+  const eaEn = buildEarlyAccessConfirmationEmail({ name: 'Alice <script>alert(1)</script>', referenceId: 'PYBIM-APP-123<b>', locale: 'en' });
+  assert.strictEqual(eaEn.subject, 'Confirmation of Your pyBIM Early Access Request');
+  assert.ok(eaEn.html.includes('// EXPRESSION OF INTEREST RECEIVED'));
+  assert.ok(eaEn.html.includes('Your Request Has Been Received'));
+  assert.ok(eaEn.html.includes('Application Reference: PYBIM-APP-123&lt;b&gt;'));
+  assert.ok(eaEn.html.includes('Alice &lt;script&gt;alert(1)&lt;'));
+  assert.ok(!eaEn.html.includes('<script>'));
+  assert.ok(!eaEn.html.includes('deploying pyBIM sovereign AI infrastructure'));
+  assert.ok(eaEn.text.includes('Application Reference: PYBIM-APP-123<b>'));
+  assert.ok(eaEn.text.includes('The pyBIM Engineering Team'));
+
+  const eaIt = buildEarlyAccessConfirmationEmail({ name: 'Marco', referenceId: 'PYBIM-APP-456', locale: 'it' });
+  assert.strictEqual(eaIt.subject, 'Conferma di ricezione della richiesta Early Access | pyBIM');
+  assert.ok(eaIt.html.includes('// MANIFESTAZIONE DI INTERESSE RICEVUTA'));
+  assert.ok(eaIt.html.includes('Abbiamo ricevuto la tua richiesta'));
+  assert.ok(eaIt.html.includes('Codice di riferimento: PYBIM-APP-456'));
+  assert.ok(eaIt.text.includes('Gentile Marco,'));
+  assert.ok(eaIt.text.includes('Il Team di Ingegneria pyBIM'));
+
+  const eaDe = buildEarlyAccessConfirmationEmail({ name: 'Markus', referenceId: 'PYBIM-APP-789', locale: 'de' });
+  assert.strictEqual(eaDe.subject, 'Bestätigung Ihrer Early-Access-Anfrage | pyBIM');
+  assert.ok(eaDe.html.includes('// INTERESSENBEKUNDUNG EINGEGANGEN'));
+  assert.ok(eaDe.html.includes('Ihre Anfrage ist eingegangen'));
+  assert.ok(eaDe.html.includes('Referenznummer: PYBIM-APP-789'));
+  assert.ok(eaDe.text.includes('Guten Tag Markus,'));
+  assert.ok(eaDe.text.includes('Ihr pyBIM Engineering-Team'));
+
+  // Fallback to EN on unsupported locale
+  const eaFallback = buildEarlyAccessConfirmationEmail({ name: 'Claire', referenceId: 'PYBIM-APP-000', locale: 'es' });
+  assert.strictEqual(eaFallback.subject, 'Confirmation of Your pyBIM Early Access Request');
+
+  // 11c. ROI confirmation accuracy across EN/IT/DE (no pre-response download-initiated claim)
+  const roiEn = buildRoiConfirmationEmail({ name: 'Alice', referenceId: 'ROI-SESS-2026-ABCD', locale: 'en' });
+  assert.ok(roiEn.text.includes('generated directly in your browser and is not attached to this email'));
+  assert.ok(!roiEn.text.includes('download was initiated'));
+  assert.ok(roiEn.html.includes('support@pybim.com'));
+
+  const roiIt = buildRoiConfirmationEmail({ name: 'Marco', referenceId: 'ROI-SESS-2026-ABCD', locale: 'it' });
+  assert.ok(roiIt.text.includes('viene generato direttamente nel tuo browser e non è allegato'));
+  assert.ok(!roiIt.text.includes('è stato avviato'));
+
+  const roiDe = buildRoiConfirmationEmail({ name: 'Markus', referenceId: 'ROI-SESS-2026-ABCD', locale: 'de' });
+  assert.ok(roiDe.text.includes('wird direkt in Ihrem Browser erstellt und ist dieser E-Mail nicht angehängt'));
+  assert.ok(!roiDe.text.includes('wurde direkt in Ihrem Browser gestartet'));
+
+  // 11d. Contact confirmation regression preservation
+  const cDe = buildContactConfirmationEmail({ name: '<b>Hans</b>', locale: 'de' });
+  assert.strictEqual(cDe.subject, 'Wir haben Ihre Projektanfrage erhalten | pyBIM');
+  assert.ok(cDe.html.includes('&lt;b&gt;Hans&lt;') && !cDe.html.includes('<b>Hans</b>'));
+
+  // 11e. Early Access route mocked integration (locale propagation + English internal notification + Reply-To)
+  const prevMock = process.env.MOCK_EMAIL_DELIVERY;
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevTurnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const origFetchEa = global.fetch;
+  try {
+    process.env.NODE_ENV = 'development';
+    process.env.MOCK_EMAIL_DELIVERY = 'true';
+    process.env.TURNSTILE_SECRET_KEY = '1x0000000000000000000000000000000AA';
+    global.fetch = async (url) => {
+      if (String(url).includes('siteverify')) {
+        return new Response(JSON.stringify({ success: true, hostname: 'www.pybim.com', action: 'early-access' }), { status: 200 });
+      }
+      return origFetchEa(url);
+    };
+    _clearMockSentEmails();
+    const subId = '11111111-2222-4333-8444-555555555555';
+    const req = new Request('http://localhost/api/early-access', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.77' },
+      body: JSON.stringify({
+        submissionId: subId,
+        name: 'Elena Rostagno',
+        companyName: 'Studio BIM Srl',
+        email: 'elena@pybim.com',
+        phone: '+39 049 000000',
+        architecture: 'pyBIM Cloud Connect',
+        teamScale: '11-50',
+        ecosystem: 'Autodesk Revit',
+        securityLevel: 'Standard NDA',
+        notes: 'Technical evaluation interest',
+        privacyAccepted: true,
+        turnstileToken: 'mock-valid-token',
+        locale: 'it',
+      }),
+    });
+    const res = await earlyAccessPost(req);
+    assert.strictEqual(res.status, 200);
+    const json = await res.json();
+    assert.strictEqual(json.ok, true);
+    assert.ok(json.applicationReference.startsWith('PYBIM-APP-'));
+
+    const sent = _getMockSentEmails();
+    assert.strictEqual(sent.length, 2);
+    const internal = sent[0];
+    const applicant = sent[1];
+    assert.ok(internal.subject.includes('[Early Access Application]'), 'Internal notification remains English');
+    assert.strictEqual(internal.replyTo, 'elena@pybim.com');
+    assert.strictEqual(internal.idempotencyKey, `early-${subId}-staff`);
+    assert.strictEqual(applicant.to, 'elena@pybim.com');
+    assert.strictEqual(applicant.replyTo, 'support@pybim.com');
+    assert.strictEqual(applicant.idempotencyKey, `early-${subId}-applicant`);
+    assert.strictEqual(applicant.subject, 'Conferma di ricezione della richiesta Early Access | pyBIM');
+    assert.ok(applicant.html.includes('Codice di riferimento:'));
+  } finally {
+    global.fetch = origFetchEa;
+    if (prevMock === undefined) delete process.env.MOCK_EMAIL_DELIVERY; else process.env.MOCK_EMAIL_DELIVERY = prevMock;
+    if (prevNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = prevNodeEnv;
+    if (prevTurnstileSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY; else process.env.TURNSTILE_SECRET_KEY = prevTurnstileSecret;
+  }
+
+  console.log('   ✓ Locale resolution, Early Access EN/IT/DE templates, ROI accuracy, and route integration verified');
+}
+
 console.log('\n=== ALL TARGETED SECURITY & FORM-01 TESTS PASSED SUCCESSFULLY ===\n');
 

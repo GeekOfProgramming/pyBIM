@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "@/components/layout/LocalizedLink";
 import { ArrowRight, CheckCircle2, AlertCircle, ShieldAlert, Cpu, Lock, Sparkles, Server } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -11,8 +11,16 @@ import { parseApiResponse, getNetworkErrorMessage } from "@/lib/apiResponse";
 export default function PriorityQueueSection() {
   const { t, language } = useLanguage();
   const turnstileRef = useRef(null);
+  const prevLanguageRef = useRef(language);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [submissionId, setSubmissionId] = useState(() => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : ""));
+
+  useEffect(() => {
+    if (prevLanguageRef.current !== language) {
+      prevLanguageRef.current = language;
+      setSubmissionId(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
+    }
+  }, [language]);
   const [form, setForm] = useState({
     name: "",
     companyName: "",
@@ -59,6 +67,7 @@ export default function PriorityQueueSection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          locale: language,
           submissionId: activeSubmissionId,
           turnstileToken
         })
