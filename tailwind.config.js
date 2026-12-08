@@ -44,6 +44,10 @@ module.exports = {
           textPrimary: 'rgb(var(--brand-textPrimary) / <alpha-value>)',
           textSecondary: 'rgb(var(--brand-textSecondary) / <alpha-value>)',
           border: 'rgb(var(--brand-border) / <alpha-value>)',
+          success: 'rgb(var(--brand-success) / <alpha-value>)',
+          warning: 'rgb(var(--brand-warning) / <alpha-value>)',
+          error: 'rgb(var(--brand-error) / <alpha-value>)',
+          info: 'rgb(var(--brand-info) / <alpha-value>)',
         }
       }
     }

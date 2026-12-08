@@ -20,6 +20,10 @@
   --brand-textPrimary: 15 23 42;      /* #0F172A */
   --brand-textSecondary: 71 85 105;   /* #475569 */
   --brand-border: 226 232 240;        /* #E2E8F0 */
+  --brand-success: 6 95 70;           /* #065F46 - WCAG AA on white/surface/10% tint */
+  --brand-warning: 146 64 14;         /* #92400E - WCAG AA on white/surface/10% tint */
+  --brand-error: 185 28 28;           /* #B91C1C - WCAG AA on white/surface/10% tint */
+  --brand-info: 29 78 216;            /* #1D4ED8 - WCAG AA on white/surface/10% tint */
 }
 
 .dark {
@@ -40,6 +44,10 @@
   --brand-textPrimary: 248 250 252;   /* #F8FAFC Ice White */
   --brand-textSecondary: 148 163 184; /* #94A3B8 Silver Gray */
   --brand-border: 30 41 59;           /* #1E293B Slate 800 */
+  --brand-success: 52 211 153;        /* #34D399 */
+  --brand-warning: 251 191 36;        /* #FBBF24 */
+  --brand-error: 248 113 113;         /* #F87171 */
+  --brand-info: 96 165 250;           /* #60A5FA */
 }
 
 html {
