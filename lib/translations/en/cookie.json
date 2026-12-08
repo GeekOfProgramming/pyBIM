@@ -17,6 +17,7 @@
   "cookie_policy.sec2.item1.bullet3": "'cookie_consent' (localStorage): Stores your consent choice (version, necessary flag, analytics flag, and timestamp) with no automatic expiry until updated or cleared.",
   "cookie_policy.sec2.item1.bullet4": "Cloudflare security storage ('cf_clearance' cookie, browser expiry up to ~1 year, distinct from shorter effective challenge validity; third-party 'cf.turnstile.u' under challenges.cloudflare.com; and short-lived Turnstile verification tokens): Used for bot mitigation and endpoint security.",
   "cookie_policy.sec2.item2.title": "Optional Analytics Storage (Requires Explicit Consent):",
+  "cookie_policy.sec2.item2.badge": "User Configurable",
   "cookie_policy.sec2.item2.desc": "Optional website analytics via Google Analytics 4 (GA4) in Basic Consent Mode. Analytics scripts and cookies ('_ga' and container-specific '_ga_<id>') remain disabled by default and are activated only when GA4 is configured and you explicitly click Accept All or enable Analytics in Cookie Preferences. Cookie durations follow the active GA4 property configuration and browser limits (rather than a guaranteed fixed period). Withdrawing consent disables future analytics collection and attempts to remove first-party GA cookies in your browser, but does not retroactively delete data already collected by Google.",
   "cookie_policy.sec3.title": "3. Third-Party Infrastructure and Service Providers",
   "cookie_policy.sec3.desc": "Our public site interacts with the following technical service providers:",

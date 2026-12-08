@@ -9,7 +9,7 @@ import RoiMatrixSection from "@/components/contact/roi-matrix-section";
 import PriorityQueueSection from "@/components/sections/priority-queue-section";
 import TurnstileWidget from "@/components/common/turnstile-widget";
 import { trackContactSuccess } from "@/lib/analytics";
-import { parseApiResponse, getNetworkErrorMessage } from "@/lib/apiResponse";
+import { parseApiResponse, resolvePublicFormApiError, resolvePublicFormCaughtError } from "@/lib/apiResponse";
 
 import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 
@@ -154,7 +154,12 @@ export default function ContactPageLayout() {
       });
       const parsed = await parseApiResponse(res, language);
       if (!parsed.ok) {
-        throw new Error(parsed.error || t("contact.form.error"));
+        setPopup({
+          type: "error",
+          message: resolvePublicFormApiError(parsed, t, "contact.form.error", language)
+        });
+        if (turnstileRef.current) turnstileRef.current.reset();
+        return;
       }
       trackContactSuccess(selectedServiceId);
       setPopup({ type: "success", message: t("contact.form.success") });
@@ -170,7 +175,7 @@ export default function ContactPageLayout() {
       setSubmissionId(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
       if (turnstileRef.current) turnstileRef.current.reset();
     } catch (err) {
-      const userMessage = getNetworkErrorMessage(err, language);
+      const userMessage = resolvePublicFormCaughtError(err, language, t, "contact.form.error");
       setPopup({ type: "error", message: userMessage });
       if (turnstileRef.current) turnstileRef.current.reset();
     } finally {

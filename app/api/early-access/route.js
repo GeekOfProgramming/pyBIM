@@ -22,7 +22,7 @@ export async function POST(req) {
     if (!rateCheck.allowed) {
       console.warn("[SECURITY_RATE_LIMIT] Early access request rejected.");
       return Response.json(
-        { ok: false, error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
+        { ok: false, code: "RATE_LIMIT_EXCEEDED", error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
           status: 429, 
           headers: { 
@@ -37,7 +37,10 @@ export async function POST(req) {
     // Safely parse bounded JSON payload (64KB stream limit)
     const jsonResult = await parseBoundedJson(req, 64 * 1024);
     if (!jsonResult.ok) {
-      return Response.json({ ok: false, error: jsonResult.error }, { status: jsonResult.status });
+      return Response.json(
+        { ok: false, code: jsonResult.status === 413 ? "PAYLOAD_TOO_LARGE" : "INVALID_PAYLOAD", error: jsonResult.error },
+        { status: jsonResult.status }
+      );
     }
     const body = jsonResult.body || {};
 
@@ -60,33 +63,33 @@ export async function POST(req) {
 
     // 1. Validate Required Text Fields and Bounds
     const nameCheck = validateTextField(name, "Applicant Name", 100, true);
-    if (!nameCheck.valid) return Response.json({ ok: false, error: nameCheck.error }, { status: 400 });
+    if (!nameCheck.valid) return Response.json({ ok: false, code: "NAME_INVALID", error: nameCheck.error }, { status: 400 });
 
     const companyCheck = validateTextField(companyName, "Company Name", 120, true);
-    if (!companyCheck.valid) return Response.json({ ok: false, error: companyCheck.error }, { status: 400 });
+    if (!companyCheck.valid) return Response.json({ ok: false, code: "COMPANY_INVALID", error: companyCheck.error }, { status: 400 });
 
     const phoneCheck = validateTextField(phone, "Phone Number", 40, false);
-    if (!phoneCheck.valid) return Response.json({ ok: false, error: phoneCheck.error }, { status: 400 });
+    if (!phoneCheck.valid) return Response.json({ ok: false, code: "PHONE_INVALID", error: phoneCheck.error }, { status: 400 });
 
     const archCheck = validateTextField(architecture, "Target Architecture", 100, true);
-    if (!archCheck.valid) return Response.json({ ok: false, error: archCheck.error }, { status: 400 });
+    if (!archCheck.valid) return Response.json({ ok: false, code: "ARCHITECTURE_INVALID", error: archCheck.error }, { status: 400 });
 
     const scaleCheck = validateTextField(teamScale, "Practice Scale", 80, true);
-    if (!scaleCheck.valid) return Response.json({ ok: false, error: scaleCheck.error }, { status: 400 });
+    if (!scaleCheck.valid) return Response.json({ ok: false, code: "TEAM_SCALE_INVALID", error: scaleCheck.error }, { status: 400 });
 
     const ecoCheck = validateTextField(ecosystem, "Software Ecosystem", 120, true);
-    if (!ecoCheck.valid) return Response.json({ ok: false, error: ecoCheck.error }, { status: 400 });
+    if (!ecoCheck.valid) return Response.json({ ok: false, code: "ECOSYSTEM_INVALID", error: ecoCheck.error }, { status: 400 });
 
     const secCheck = validateTextField(securityLevel, "Security Level", 120, true);
-    if (!secCheck.valid) return Response.json({ ok: false, error: secCheck.error }, { status: 400 });
+    if (!secCheck.valid) return Response.json({ ok: false, code: "SECURITY_LEVEL_INVALID", error: secCheck.error }, { status: 400 });
 
     const notesCheck = validateTextField(notes, "Workflow Bottlenecks", 3000, false);
-    if (!notesCheck.valid) return Response.json({ ok: false, error: notesCheck.error }, { status: 400 });
+    if (!notesCheck.valid) return Response.json({ ok: false, code: "NOTES_INVALID", error: notesCheck.error }, { status: 400 });
 
     // 2. Mandatory Explicit Privacy Acknowledgment
     const privacyCheck = validatePrivacyAcknowledgment(privacyAccepted);
     if (!privacyCheck.valid) {
-      return Response.json({ ok: false, error: privacyCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "PRIVACY_REQUIRED", error: privacyCheck.error }, { status: 400 });
     }
 
     // 3. Anti-Bot Turnstile Verification
@@ -101,20 +104,26 @@ export async function POST(req) {
     // 4. Corporate Email Eligibility
     const emailPolicy = validateCorporateEmail(email);
     if (!emailPolicy.valid) {
-      return Response.json({ ok: false, error: emailPolicy.error }, { status: 400 });
+      return Response.json(
+        { ok: false, code: emailPolicy.domain ? "CORPORATE_EMAIL_REQUIRED" : "INVALID_EMAIL_FORMAT", error: emailPolicy.error },
+        { status: 400 }
+      );
     }
 
     // 5. Server-Side DNS/MX Capability Verification
     const isDev = process.env.NODE_ENV !== "production";
     const mxCheck = await verifyDomainMx(emailPolicy.domain, isDev);
     if (!mxCheck.valid) {
-      return Response.json({ ok: false, error: mxCheck.error }, { status: mxCheck.status });
+      return Response.json(
+        { ok: false, code: mxCheck.isTransient ? "DNS_UNAVAILABLE" : "DNS_MX_INVALID", error: mxCheck.error },
+        { status: mxCheck.status }
+      );
     }
 
     // 6. Validate Client Submission Identifier (UUID v4)
     const submissionIdCheck = validateSubmissionId(submissionId);
     if (!submissionIdCheck.valid) {
-      return Response.json({ ok: false, error: submissionIdCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "INVALID_SUBMISSION_ID", error: submissionIdCheck.error }, { status: 400 });
     }
     const safeSubmissionId = submissionIdCheck.sanitized;
 
@@ -126,7 +135,7 @@ export async function POST(req) {
     const configCheck = checkEmailConfiguration();
     if (!configCheck.ok) {
       console.warn("[FORM_CONFIG_ERROR] Early access outbound email service unconfigured; request rejected fail-closed.");
-      return Response.json({ ok: false, error: configCheck.error }, { status: configCheck.statusCode });
+      return Response.json({ ok: false, code: "EMAIL_SERVICE_UNCONFIGURED", error: configCheck.error }, { status: configCheck.statusCode });
     }
 
     // 7. Dispatch Emails via Configured Delivery Transport
@@ -202,13 +211,13 @@ export async function POST(req) {
     } catch (emailError) {
       console.error("[DELIVERY_ERROR] Early access notification dispatch failed:", summarizeError(emailError));
       return Response.json(
-        { ok: false, error: "Failed to dispatch application. Please try again later." },
+        { ok: false, code: emailError.statusCode === 409 ? "EMAIL_CONFLICT" : "EMAIL_DELIVERY_FAILED", error: "Failed to dispatch application. Please try again later." },
         { status: emailError.statusCode || 502 }
       );
     }
   } catch (error) {
     console.error("[API_ERROR] Early access request failed:", summarizeError(error));
-    return Response.json({ ok: false, error: "Failed to process application" }, { status: 500 });
+    return Response.json({ ok: false, code: "INTERNAL_SERVER_ERROR", error: "Failed to process application" }, { status: 500 });
   }
 }
 

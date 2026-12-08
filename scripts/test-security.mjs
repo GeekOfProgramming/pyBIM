@@ -624,5 +624,268 @@ console.log('11. Testing Transactional Email Localization & Positioning (TEST-EM
   console.log('   ✓ Locale resolution, Early Access EN/IT/DE templates, ROI accuracy, and route integration verified');
 }
 
+// 14. Cookie Policy badge & Public Form Error Localization (CONTENT-GLOBAL-CONSISTENCY-02)
+console.log('14. Testing Cookie Policy badge & Public Form Error Localization...');
+{
+  const fs = await import('node:fs');
+  const {
+    parseApiResponse,
+    resolvePublicFormApiError,
+    resolvePublicFormCaughtError,
+  } = await import('../lib/apiResponse.js');
+  const { POST: contactPost } = await import('../app/api/contact/route.js');
+  const { POST: earlyAccessPost } = await import('../app/api/early-access/route.js');
+
+  // 14a. Cookie Policy badge EN/IT/DE parity and no hardcoded English label
+  const cookieLayoutSrc = fs.readFileSync('components/pages/cookie-policy-layout.js', 'utf8');
+  assert.ok(cookieLayoutSrc.includes('t("cookie_policy.sec2.item2.badge")'), 'Cookie policy layout must use translation key');
+  assert.ok(!cookieLayoutSrc.includes('User Configurable'), 'Cookie policy layout must not hardcode User Configurable');
+
+  const cookieEn = JSON.parse(fs.readFileSync('lib/translations/en/cookie.json', 'utf8'));
+  const cookieIt = JSON.parse(fs.readFileSync('lib/translations/it/cookie.json', 'utf8'));
+  const cookieDe = JSON.parse(fs.readFileSync('lib/translations/de/cookie.json', 'utf8'));
+  assert.strictEqual(cookieEn['cookie_policy.sec2.item2.badge'], 'User Configurable');
+  assert.strictEqual(cookieIt['cookie_policy.sec2.item2.badge'], "Configurabile dall'utente");
+  assert.strictEqual(cookieDe['cookie_policy.sec2.item2.badge'], 'Vom Nutzer konfigurierbar');
+
+  // 14b. EN/IT/DE contact.json form_err.* and queue.form.error parity
+  const contactDicts = {
+    en: JSON.parse(fs.readFileSync('lib/translations/en/contact.json', 'utf8')),
+    it: JSON.parse(fs.readFileSync('lib/translations/it/contact.json', 'utf8')),
+    de: JSON.parse(fs.readFileSync('lib/translations/de/contact.json', 'utf8')),
+  };
+  const enFormErrKeys = Object.keys(contactDicts.en).filter((k) => k.startsWith('form_err.') || k === 'queue.form.error').sort();
+  assert.ok(enFormErrKeys.length >= 30, 'Expected full set of form_err.* keys in en/contact.json');
+  for (const loc of ['it', 'de']) {
+    const locKeys = Object.keys(contactDicts[loc]).filter((k) => k.startsWith('form_err.') || k === 'queue.form.error').sort();
+    assert.deepStrictEqual(locKeys, enFormErrKeys, `form_err.* / queue.form.error parity mismatch for ${loc}`);
+    for (const k of locKeys) {
+      assert.ok(typeof contactDicts[loc][k] === 'string' && contactDicts[loc][k].trim().length > 0, `Empty translation ${loc}:${k}`);
+    }
+  }
+
+  // 14c. Client-side resolver across EN, IT, DE, and unsupported locale ('fr' -> 'en' fallback)
+  const makeT = (loc) => {
+    const dict = contactDicts[loc] || contactDicts.en;
+    return (key) => dict[key] ?? key;
+  };
+
+  for (const loc of ['en', 'it', 'de', 'fr']) {
+    const t = makeT(loc);
+    const expectedDict = contactDicts[loc] || contactDicts.en;
+
+    // Known codes
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 429, code: 'RATE_LIMIT_EXCEEDED' }, t, 'contact.form.error', loc),
+      expectedDict['form_err.RATE_LIMIT_EXCEEDED']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 400, code: 'CORPORATE_EMAIL_REQUIRED' }, t, 'queue.form.error', loc),
+      expectedDict['form_err.CORPORATE_EMAIL_REQUIRED']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 403, code: 'TURNSTILE_VERIFICATION_FAILED' }, t, 'contact.form.error', loc),
+      expectedDict['form_err.TURNSTILE_VERIFICATION_FAILED']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 409, code: 'EMAIL_CONFLICT' }, t, 'contact.form.error', loc),
+      expectedDict['form_err.EMAIL_CONFLICT']
+    );
+
+    // Unknown or missing code -> HTTP status fallbacks
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 400, code: 'UNKNOWN_CODE' }, t, 'contact.form.error', loc),
+      expectedDict['form_err.HTTP_400']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 403 }, t, 'contact.form.error', loc),
+      expectedDict['form_err.HTTP_403']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 409 }, t, 'queue.form.error', loc),
+      expectedDict['form_err.EMAIL_CONFLICT']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 413 }, t, 'contact.form.error', loc),
+      expectedDict['form_err.PAYLOAD_TOO_LARGE']
+    );
+    assert.strictEqual(
+      resolvePublicFormApiError({ status: 429 }, t, 'contact.form.error', loc),
+      expectedDict['form_err.RATE_LIMIT_EXCEEDED']
+    );
+    for (const s of [500, 502, 503]) {
+      assert.strictEqual(
+        resolvePublicFormApiError({ status: s }, t, 'contact.form.error', loc),
+        expectedDict['form_err.HTTP_5XX']
+      );
+    }
+
+    // Non-JSON Cloudflare HTML error response via parseApiResponse
+    const htmlRes = new Response('<html><body>502 Bad Gateway</body></html>', {
+      status: 502,
+      headers: { 'content-type': 'text/html' },
+    });
+    const parsedHtml = await parseApiResponse(htmlRes, loc);
+    assert.strictEqual(parsedHtml.ok, false);
+    assert.strictEqual(
+      resolvePublicFormApiError(parsedHtml, t, 'queue.form.error', loc),
+      expectedDict['form_err.HTTP_5XX']
+    );
+
+    // Network, timeout/abort, and arbitrary untranslated Error.message
+    assert.strictEqual(
+      resolvePublicFormCaughtError(new TypeError('Failed to fetch'), loc, t, 'contact.form.error'),
+      expectedDict['form_err.NETWORK_ERROR']
+    );
+    const abortErr = new Error('The operation was aborted');
+    abortErr.name = 'AbortError';
+    assert.strictEqual(
+      resolvePublicFormCaughtError(abortErr, loc, t, 'queue.form.error'),
+      expectedDict['form_err.TIMEOUT_ERROR']
+    );
+    const rawErr = new Error('Internal SQLite failure');
+    const resolvedGeneric = resolvePublicFormCaughtError(rawErr, loc, t, 'contact.form.error');
+    assert.strictEqual(resolvedGeneric, expectedDict['contact.form.error']);
+    assert.ok(!resolvedGeneric.includes('SQLite'), 'Raw internal Error.message must never leak to UI');
+  }
+
+  // 14d. Mocked POST /api/contact and POST /api/early-access error code responses
+  _clearRateLimitMap();
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevMockEmail = process.env.MOCK_EMAIL_DELIVERY;
+  const prevTurnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const prevResendKey = process.env.RESEND_API_KEY;
+  const origFetch = global.fetch;
+
+  try {
+    process.env.NODE_ENV = 'production';
+    process.env.MOCK_EMAIL_DELIVERY = 'false';
+    delete process.env.RESEND_API_KEY;
+    process.env.TURNSTILE_SECRET_KEY = 'test-turnstile-secret';
+    global.fetch = async (url) => {
+      if (String(url).includes('turnstile')) {
+        return new Response(JSON.stringify({ success: false, 'error-codes': ['invalid-input-response'] }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      throw new Error(`Unexpected fetch URL in test: ${url}`);
+    };
+
+    // 413 PAYLOAD_TOO_LARGE on /api/contact
+    const res413 = await contactPost(new Request('http://localhost/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'content-length': '70000', 'cf-connecting-ip': '203.0.113.10' },
+      body: '{}',
+    }));
+    assert.strictEqual(res413.status, 413);
+    assert.strictEqual((await res413.json()).code, 'PAYLOAD_TOO_LARGE');
+
+    // 400 SERVICE_REQUIRED on /api/contact
+    const resService = await contactPost(new Request('http://localhost/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.11' },
+      body: JSON.stringify({ name: 'Test User' }),
+    }));
+    assert.strictEqual(resService.status, 400);
+    assert.strictEqual((await resService.json()).code, 'SERVICE_REQUIRED');
+
+    // 403 TURNSTILE_VERIFICATION_FAILED on /api/contact
+    const resTurnstileContact = await contactPost(new Request('http://localhost/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.12' },
+      body: JSON.stringify({
+        serviceId: 'bim_coordination',
+        name: 'Elena Rostagno',
+        companyName: 'Studio BIM Srl',
+        phone: '+39 049 123 4567',
+        teamScale: '11-50',
+        message: 'Coordination scope',
+        privacyAccepted: true,
+        turnstileToken: 'bad-token',
+      }),
+    }));
+    assert.strictEqual(resTurnstileContact.status, 403);
+    assert.strictEqual((await resTurnstileContact.json()).code, 'TURNSTILE_EXPIRED_OR_DUPLICATE');
+
+    // 400 ARCHITECTURE_INVALID on /api/early-access
+    const resArch = await earlyAccessPost(new Request('http://localhost/api/early-access', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.13' },
+      body: JSON.stringify({ name: 'Elena Rostagno', companyName: 'Studio BIM Srl' }),
+    }));
+    assert.strictEqual(resArch.status, 400);
+    assert.strictEqual((await resArch.json()).code, 'ARCHITECTURE_INVALID');
+
+    // 400 CORPORATE_EMAIL_REQUIRED & 503 EMAIL_SERVICE_UNCONFIGURED on /api/early-access
+    global.fetch = async (url) => {
+      if (String(url).includes('turnstile')) {
+        return new Response(JSON.stringify({ success: true, hostname: 'pybim.com', action: 'early-access' }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      throw new Error(`Unexpected fetch URL in test: ${url}`);
+    };
+    const resFreemail = await earlyAccessPost(new Request('http://localhost/api/early-access', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.14' },
+      body: JSON.stringify({
+        name: 'Elena Rostagno',
+        companyName: 'Studio BIM Srl',
+        email: 'user@gmail.com',
+        architecture: 'pyBIM Cloud Connect',
+        teamScale: '11-50',
+        ecosystem: 'Autodesk Revit',
+        securityLevel: 'Standard NDA',
+        privacyAccepted: true,
+        turnstileToken: 'ok-token',
+      }),
+    }));
+    assert.strictEqual(resFreemail.status, 400);
+    assert.strictEqual((await resFreemail.json()).code, 'CORPORATE_EMAIL_REQUIRED');
+
+    const resUnconfigured = await earlyAccessPost(new Request('http://localhost/api/early-access', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.15' },
+      body: JSON.stringify({
+        submissionId: '550e8400-e29b-41d4-a716-446655440099',
+        name: 'Elena Rostagno',
+        companyName: 'Studio BIM Srl',
+        email: 'elena@pybim.com',
+        architecture: 'pyBIM Cloud Connect',
+        teamScale: '11-50',
+        ecosystem: 'Autodesk Revit',
+        securityLevel: 'Standard NDA',
+        privacyAccepted: true,
+        turnstileToken: 'ok-token',
+      }),
+    }));
+    assert.strictEqual(resUnconfigured.status, 503);
+    assert.strictEqual((await resUnconfigured.json()).code, 'EMAIL_SERVICE_UNCONFIGURED');
+
+    // 429 RATE_LIMIT_EXCEEDED on /api/early-access (6th request from same IP)
+    let rateLimitedRes = null;
+    for (let i = 0; i < 6; i++) {
+      rateLimitedRes = await earlyAccessPost(new Request('http://localhost/api/early-access', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.16' },
+        body: '{}',
+      }));
+    }
+    assert.strictEqual(rateLimitedRes.status, 429);
+    assert.strictEqual((await rateLimitedRes.json()).code, 'RATE_LIMIT_EXCEEDED');
+  } finally {
+    global.fetch = origFetch;
+    _clearRateLimitMap();
+    if (prevNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = prevNodeEnv;
+    if (prevMockEmail === undefined) delete process.env.MOCK_EMAIL_DELIVERY; else process.env.MOCK_EMAIL_DELIVERY = prevMockEmail;
+    if (prevTurnstileSecret === undefined) delete process.env.TURNSTILE_SECRET_KEY; else process.env.TURNSTILE_SECRET_KEY = prevTurnstileSecret;
+    if (prevResendKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = prevResendKey;
+  }
+
+  console.log('   ✓ Cookie Policy badge & Public Form Error Localization verified');
+}
+
 console.log('\n=== ALL TARGETED SECURITY & FORM-01 TESTS PASSED SUCCESSFULLY ===\n');
 

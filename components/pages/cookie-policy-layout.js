@@ -184,7 +184,7 @@ export default function CookiePolicyLayout() {
                   {t("cookie_policy.sec2.item2.title")}
                 </strong>
                 <span className="text-technical font-mono font-semibold uppercase px-2.5 py-1 rounded bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
-                  User Configurable
+                  {t("cookie_policy.sec2.item2.badge")}
                 </span>
               </div>
               <p className="text-[15px] text-brand-textSecondary leading-[1.7]">

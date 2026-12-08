@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, AlertCircle, ShieldAlert, Cpu, Lock, Sparkles
 import { useLanguage } from "@/lib/LanguageContext";
 import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 import TurnstileWidget from "@/components/common/turnstile-widget";
-import { parseApiResponse, getNetworkErrorMessage } from "@/lib/apiResponse";
+import { parseApiResponse, resolvePublicFormApiError, resolvePublicFormCaughtError } from "@/lib/apiResponse";
 
 export default function PriorityQueueSection() {
   const { t, language } = useLanguage();
@@ -75,7 +75,12 @@ export default function PriorityQueueSection() {
 
       const parsed = await parseApiResponse(res, language);
       if (!parsed.ok) {
-        throw new Error(parsed.error || t("queue.form.error") || "Failed to register application.");
+        setPopup({
+          type: "error",
+          message: resolvePublicFormApiError(parsed, t, "queue.form.error", language)
+        });
+        if (turnstileRef.current) turnstileRef.current.reset();
+        return;
       }
 
       const data = parsed.data || {};
@@ -98,7 +103,7 @@ export default function PriorityQueueSection() {
       setSubmissionId(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
       if (turnstileRef.current) turnstileRef.current.reset();
     } catch (err) {
-      const userMessage = getNetworkErrorMessage(err, language);
+      const userMessage = resolvePublicFormCaughtError(err, language, t, "queue.form.error");
       setPopup({ type: "error", message: userMessage });
       if (turnstileRef.current) turnstileRef.current.reset();
     } finally {

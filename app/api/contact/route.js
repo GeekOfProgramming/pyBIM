@@ -21,7 +21,7 @@ export async function POST(req) {
     if (!rateCheck.allowed) {
       console.warn("[SECURITY_RATE_LIMIT] Contact request rejected.");
       return Response.json(
-        { ok: false, error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
+        { ok: false, code: "RATE_LIMIT_EXCEEDED", error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
           status: 429, 
           headers: { 
@@ -36,7 +36,10 @@ export async function POST(req) {
     // Safely parse bounded JSON payload (64KB stream limit)
     const jsonResult = await parseBoundedJson(req, 64 * 1024);
     if (!jsonResult.ok) {
-      return Response.json({ ok: false, error: jsonResult.error }, { status: jsonResult.status });
+      return Response.json(
+        { ok: false, code: jsonResult.status === 413 ? "PAYLOAD_TOO_LARGE" : "INVALID_PAYLOAD", error: jsonResult.error },
+        { status: jsonResult.status }
+      );
     }
     const body = jsonResult.body || {};
 
@@ -93,33 +96,33 @@ export async function POST(req) {
     }
 
     if (!resolvedServiceId || !CANONICAL_SERVICES[resolvedServiceId]) {
-      return Response.json({ ok: false, error: "Please select a valid service or project scope." }, { status: 400 });
+      return Response.json({ ok: false, code: "SERVICE_REQUIRED", error: "Please select a valid service or project scope." }, { status: 400 });
     }
 
     const humanReadableService = CANONICAL_SERVICES[resolvedServiceId];
 
     // 1. Validate Required Text Fields and Bounds
     const nameCheck = validateTextField(name, "Full Name", 100, true);
-    if (!nameCheck.valid) return Response.json({ ok: false, error: nameCheck.error }, { status: 400 });
+    if (!nameCheck.valid) return Response.json({ ok: false, code: "NAME_INVALID", error: nameCheck.error }, { status: 400 });
 
     const companyCheck = validateTextField(companyName, "Company Name", 120, true);
-    if (!companyCheck.valid) return Response.json({ ok: false, error: companyCheck.error }, { status: 400 });
+    if (!companyCheck.valid) return Response.json({ ok: false, code: "COMPANY_INVALID", error: companyCheck.error }, { status: 400 });
 
     const phoneCheck = validateTextField(phone, "Phone Number", 40, true);
-    if (!phoneCheck.valid) return Response.json({ ok: false, error: phoneCheck.error }, { status: 400 });
+    if (!phoneCheck.valid) return Response.json({ ok: false, code: "PHONE_INVALID", error: phoneCheck.error }, { status: 400 });
 
     const selectedTeamScale = teamScale || fileSize;
     const scaleCheck = validateTextField(selectedTeamScale, "Company Size", 80, true);
-    if (!scaleCheck.valid) return Response.json({ ok: false, error: scaleCheck.error }, { status: 400 });
+    if (!scaleCheck.valid) return Response.json({ ok: false, code: "TEAM_SCALE_INVALID", error: scaleCheck.error }, { status: 400 });
 
     const messageCheck = validateTextField(message, "Project Requirements", 5000, true);
-    if (!messageCheck.valid) return Response.json({ ok: false, error: messageCheck.error }, { status: 400 });
+    if (!messageCheck.valid) return Response.json({ ok: false, code: "MESSAGE_INVALID", error: messageCheck.error }, { status: 400 });
 
     // 2. Conditional Field Validation Across Locales (Strictly Enforced by canonical ID)
     let formattedDisciplines = "-";
     if (resolvedServiceId === "bim_modeling") {
       if (!Array.isArray(disciplines) || disciplines.length === 0) {
-        return Response.json({ ok: false, error: "Please select at least one engineering discipline." }, { status: 400 });
+        return Response.json({ ok: false, code: "DISCIPLINES_REQUIRED", error: "Please select at least one engineering discipline." }, { status: 400 });
       }
       formattedDisciplines = disciplines.map(d => String(d).trim()).slice(0, 10).join(", ");
     }
@@ -127,14 +130,14 @@ export async function POST(req) {
     let customScope = "-";
     if (resolvedServiceId === "other") {
       const otherCheck = validateTextField(otherScope, "Custom Scope Specification", 500, true);
-      if (!otherCheck.valid) return Response.json({ ok: false, error: otherCheck.error }, { status: 400 });
+      if (!otherCheck.valid) return Response.json({ ok: false, code: "OTHER_SCOPE_INVALID", error: otherCheck.error }, { status: 400 });
       customScope = otherCheck.sanitized;
     }
 
     // 3. Mandatory Explicit Privacy Acknowledgment
     const privacyCheck = validatePrivacyAcknowledgment(privacyAccepted);
     if (!privacyCheck.valid) {
-      return Response.json({ ok: false, error: privacyCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "PRIVACY_REQUIRED", error: privacyCheck.error }, { status: 400 });
     }
 
     // 4. Anti-Bot Turnstile Verification
@@ -149,20 +152,26 @@ export async function POST(req) {
     // 5. Corporate Email Eligibility
     const emailPolicy = validateCorporateEmail(email);
     if (!emailPolicy.valid) {
-      return Response.json({ ok: false, error: emailPolicy.error }, { status: 400 });
+      return Response.json(
+        { ok: false, code: emailPolicy.domain ? "CORPORATE_EMAIL_REQUIRED" : "INVALID_EMAIL_FORMAT", error: emailPolicy.error },
+        { status: 400 }
+      );
     }
 
     // 6. Server-Side DNS/MX Capability Verification
     const isDev = process.env.NODE_ENV !== "production";
     const mxCheck = await verifyDomainMx(emailPolicy.domain, isDev);
     if (!mxCheck.valid) {
-      return Response.json({ ok: false, error: mxCheck.error }, { status: mxCheck.status });
+      return Response.json(
+        { ok: false, code: mxCheck.isTransient ? "DNS_UNAVAILABLE" : "DNS_MX_INVALID", error: mxCheck.error },
+        { status: mxCheck.status }
+      );
     }
 
     // 7. Validate Client Submission Identifier (UUID v4)
     const submissionIdCheck = validateSubmissionId(submissionId);
     if (!submissionIdCheck.valid) {
-      return Response.json({ ok: false, error: submissionIdCheck.error }, { status: 400 });
+      return Response.json({ ok: false, code: "INVALID_SUBMISSION_ID", error: submissionIdCheck.error }, { status: 400 });
     }
     const safeSubmissionId = submissionIdCheck.sanitized;
 
@@ -170,7 +179,7 @@ export async function POST(req) {
     const configCheck = checkEmailConfiguration();
     if (!configCheck.ok) {
       console.warn("[FORM_CONFIG_ERROR] Contact outbound email service unconfigured; request rejected fail-closed.");
-      return Response.json({ ok: false, error: configCheck.error }, { status: configCheck.statusCode });
+      return Response.json({ ok: false, code: "EMAIL_SERVICE_UNCONFIGURED", error: configCheck.error }, { status: configCheck.statusCode });
     }
 
     // 8. Dispatch Email via Configured Delivery Transport
@@ -234,12 +243,12 @@ export async function POST(req) {
     } catch (emailError) {
       console.error("[DELIVERY_ERROR] Contact notification dispatch failed:", summarizeError(emailError));
       return Response.json(
-        { ok: false, error: "Failed to dispatch email. Please try again later." },
+        { ok: false, code: emailError.statusCode === 409 ? "EMAIL_CONFLICT" : "EMAIL_DELIVERY_FAILED", error: "Failed to dispatch email. Please try again later." },
         { status: emailError.statusCode || 502 }
       );
     }
   } catch (error) {
     console.error("[API_ERROR] Contact request failed:", summarizeError(error));
-    return Response.json({ ok: false, error: "Failed to process request" }, { status: 500 });
+    return Response.json({ ok: false, code: "INTERNAL_SERVER_ERROR", error: "Failed to process request" }, { status: 500 });
   }
 }
