@@ -236,8 +236,8 @@ export default function Footer() {
               {t("footer.bottom.copyright")}
             </p>
 
-            {/* Right: Legal Links & Cookie Preferences */}
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 text-xs font-mono text-[#CBD5E1]">
+            {/* Right: Legal Links & Cookie Preferences (lg:pr-14 reserves right clearance for fixed GoToTop at 1024px-1535px) */}
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 lg:pr-14 2xl:pr-0 text-xs font-mono text-[#CBD5E1]">
               <Link href="/privacy-policy" className="hover:text-white transition">
                 {t("footer.bottom.privacy_policy")}
               </Link>
