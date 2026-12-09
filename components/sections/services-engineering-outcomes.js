@@ -282,10 +282,10 @@ export default function ServicesEngineeringOutcomes({ data }) {
                       transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
                       className="space-y-6"
                     >
-                      <div className="grid grid-cols-12 gap-3 items-center">
+                      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)] gap-3 md:gap-2 xl:gap-3 items-center">
                         
                         {/* Step 1: Repeated Manual Operations */}
-                        <div className="col-span-4 space-y-2 font-mono text-technical">
+                        <div className="min-w-0 space-y-2 font-mono text-technical">
                           <span className="block text-caption font-bold text-brand-textSecondary uppercase tracking-wider mb-2">
                             {c1.manualHeading || dc1.manualHeading}
                           </span>
@@ -295,9 +295,9 @@ export default function ServicesEngineeringOutcomes({ data }) {
                               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ duration: 0.3, delay: shouldReduceMotion ? 0 : i * 0.1 }}
-                              className="bg-brand-surface p-2.5 rounded-xl border border-brand-border/70 flex items-center justify-between"
+                              className="bg-brand-surface p-2.5 rounded-xl border border-brand-border/70 flex items-center justify-between min-w-0"
                             >
-                              <span className="text-brand-textSecondary text-technical font-medium leading-tight">
+                              <span className="text-brand-textSecondary text-technical font-medium leading-tight break-words min-w-0">
                                 {item.name}
                               </span>
                               <span className="text-caption font-mono text-brand-textSecondary/60 shrink-0 ml-2">
@@ -308,8 +308,8 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Connector Arrow 1 */}
-                        <div className="col-span-1 flex items-center justify-center" aria-hidden="true">
-                          <svg className="w-8 h-6 overflow-visible" viewBox="0 0 32 24" fill="none">
+                        <div className="hidden md:flex items-center justify-center" aria-hidden="true">
+                          <svg className="w-6 h-5 overflow-visible" viewBox="0 0 32 24" fill="none">
                             <motion.path
                               d="M 2 12 L 22 12"
                               stroke="currentColor"
@@ -325,24 +325,24 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Step 2: Structured Routine / Automation Layer */}
-                        <div className="col-span-3 bg-brand-primary/10 dark:bg-brand-primary/15 p-4 rounded-2xl border border-brand-primary/30 text-center font-mono">
+                        <div className="min-w-0 bg-brand-primary/10 dark:bg-brand-primary/15 p-3.5 xl:p-4 rounded-2xl border border-brand-primary/30 text-center font-mono">
                           <div className="w-10 h-10 rounded-xl bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center mx-auto mb-2 text-brand-primary">
                             <Cpu className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="block text-technical font-bold text-brand-primary uppercase tracking-wider mb-1">
+                          <span className="block text-technical font-bold text-brand-primary uppercase tracking-wider mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.routineBadge || dc1.routineBadge}
                           </span>
-                          <span className="text-caption font-bold text-brand-textPrimary block mb-1">
+                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.routineTitle || dc1.routineTitle}
                           </span>
-                          <span className="text-technical text-brand-textSecondary block leading-snug">
+                          <span className="text-technical text-brand-textSecondary block leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.routineDesc || dc1.routineDesc}
                           </span>
                         </div>
 
                         {/* Connector Arrow 2 */}
-                        <div className="col-span-1 flex items-center justify-center" aria-hidden="true">
-                          <svg className="w-8 h-6 overflow-visible" viewBox="0 0 32 24" fill="none">
+                        <div className="hidden md:flex items-center justify-center" aria-hidden="true">
+                          <svg className="w-6 h-5 overflow-visible" viewBox="0 0 32 24" fill="none">
                             <motion.path
                               d="M 2 12 L 22 12"
                               stroke="currentColor"
@@ -358,17 +358,17 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Step 3: Human Engineering Review Gate */}
-                        <div className="col-span-3 bg-emerald-500/10 dark:bg-emerald-950/30 p-4 rounded-2xl border border-emerald-500/35 text-center font-mono">
+                        <div className="min-w-0 bg-emerald-500/10 dark:bg-emerald-950/30 p-3.5 xl:p-4 rounded-2xl border border-emerald-500/35 text-center font-mono">
                           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto mb-2 text-emerald-600 dark:text-emerald-400">
                             <Eye className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="block text-technical font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">
+                          <span className="block text-technical font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.gateBadge || dc1.gateBadge}
                           </span>
-                          <span className="text-caption font-bold text-brand-textPrimary block mb-1">
+                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.gateTitle || dc1.gateTitle}
                           </span>
-                          <span className="text-technical text-brand-textSecondary block leading-snug">
+                          <span className="text-technical text-brand-textSecondary block leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                             {c1.gateDesc || dc1.gateDesc}
                           </span>
                         </div>
@@ -472,48 +472,48 @@ export default function ServicesEngineeringOutcomes({ data }) {
                       transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
                       className="space-y-6"
                     >
-                      <div className="grid grid-cols-12 gap-3 items-center font-mono">
+                      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_22px_minmax(0,1.25fr)] gap-3 items-center font-mono">
                         
                         {/* Source Software Platforms */}
-                        <div className="col-span-4 space-y-2.5 text-technical">
+                        <div className="min-w-0 space-y-2.5 text-technical">
                           <span className="block text-caption font-bold text-brand-textSecondary uppercase tracking-wider mb-2">
                             {c3.envHeading || dc3.envHeading}
                           </span>
                           
-                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3">
+                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3 min-w-0">
                             <span className="px-2 py-1 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 font-bold shrink-0">
                               RVT
                             </span>
-                            <div className="min-w-0">
-                              <span className="text-brand-textPrimary font-bold block leading-tight">{c3.envRvt || dc3.envRvt}</span>
-                              <span className="text-brand-textSecondary text-technical leading-tight block">{c3.envRvtSub || dc3.envRvtSub}</span>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-brand-textPrimary font-bold block leading-tight break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envRvt || dc3.envRvt}</span>
+                              <span className="text-brand-textSecondary text-technical leading-tight block break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envRvtSub || dc3.envRvtSub}</span>
                             </div>
                           </div>
 
-                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3">
+                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3 min-w-0">
                             <span className="px-2 py-1 rounded bg-teal-500/10 border border-teal-500/30 text-teal-600 dark:text-teal-400 font-bold shrink-0">
                               IFC
                             </span>
-                            <div className="min-w-0">
-                              <span className="text-brand-textPrimary font-bold block leading-tight">{c3.envIfc || dc3.envIfc}</span>
-                              <span className="text-brand-textSecondary text-technical leading-tight block">{c3.envIfcSub || dc3.envIfcSub}</span>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-brand-textPrimary font-bold block leading-tight break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envIfc || dc3.envIfc}</span>
+                              <span className="text-brand-textSecondary text-technical leading-tight block break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envIfcSub || dc3.envIfcSub}</span>
                             </div>
                           </div>
 
-                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3">
+                          <div className="bg-brand-surface p-3 rounded-xl border border-brand-border/70 flex items-center gap-3 min-w-0">
                             <span className="px-2 py-1 rounded bg-sky-500/10 border border-sky-500/30 text-sky-600 dark:text-sky-400 font-bold shrink-0">
                               BCF
                             </span>
-                            <div className="min-w-0">
-                              <span className="text-brand-textPrimary font-bold block leading-tight">{c3.envBcf || dc3.envBcf}</span>
-                              <span className="text-brand-textSecondary text-technical leading-tight block">{c3.envBcfSub || dc3.envBcfSub}</span>
+                            <div className="min-w-0 flex-1">
+                              <span className="text-brand-textPrimary font-bold block leading-tight break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envBcf || dc3.envBcf}</span>
+                              <span className="text-brand-textSecondary text-technical leading-tight block break-words [overflow-wrap:anywhere] hyphens-auto">{c3.envBcfSub || dc3.envBcfSub}</span>
                             </div>
                           </div>
                         </div>
 
                         {/* Central Synchronization Hub */}
-                        <div className="col-span-1 flex items-center justify-center" aria-hidden="true">
-                          <svg className="w-8 h-6 overflow-visible" viewBox="0 0 32 24" fill="none">
+                        <div className="hidden md:flex items-center justify-center" aria-hidden="true">
+                          <svg className="w-6 h-5 overflow-visible" viewBox="0 0 32 24" fill="none">
                             <motion.path
                               d="M 2 12 L 22 12"
                               stroke="currentColor"
@@ -529,7 +529,7 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Unified Integration Core */}
-                        <div className="col-span-7 bg-indigo-500/10 dark:bg-indigo-950/30 p-5 rounded-2xl border border-indigo-500/35 space-y-3">
+                        <div className="min-w-0 bg-indigo-500/10 dark:bg-indigo-950/30 p-5 rounded-2xl border border-indigo-500/35 space-y-3">
                           <div className="flex items-center justify-between pb-2 border-b border-indigo-500/30 text-technical">
                             <span className="font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
                               {c3.coreHeading || dc3.coreHeading}

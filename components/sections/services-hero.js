@@ -87,24 +87,19 @@ export default function ServicesHero({ data }) {
     }
   };
 
-  // Animation variants respecting user reduced-motion preference
+  // Render above-the-fold Hero content immediately at opacity: 1 (zero SSR/hydration blank flash)
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.08,
-        delayChildren: shouldReduceMotion ? 0 : 0.1,
-      },
     },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 14 },
+    hidden: { opacity: 1, y: 0 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -115,13 +110,13 @@ export default function ServicesHero({ data }) {
     <section 
       id="services-hero"
       aria-labelledby="services-hero-heading"
-      className="scroll-mt-28 relative w-full overflow-hidden bg-brand-base pt-16 pb-16 md:pt-24 md:pb-24 lg:pt-28 lg:pb-32 border-b border-brand-border/60 transition-colors"
+      className="scroll-mt-28 relative w-full overflow-hidden bg-brand-base pt-16 pb-16 md:pt-24 md:pb-24 lg:pt-28 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 lg:pb-32 border-b border-brand-border/60 transition-colors"
     >
       {/* Custom Services Hero — Engineering Signal Flow */}
       <EngineeringBackdrop variant="services-hero" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8 z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 xl:gap-16 items-center lg:items-start">
           
           {/* ========================================================================= */}
           {/* LEFT COLUMN: Editorial Typography, CTAs & Verified Engineering Standards  */}
@@ -219,10 +214,9 @@ export default function ServicesHero({ data }) {
           {/* ========================================================================= */}
           {/* RIGHT COLUMN: Integrated Engineering Blueprint Panel (No Fake OS HUD)      */}
           {/* ========================================================================= */}
-          <motion.div 
-            initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.98, y: shouldReduceMotion ? 0 : 16 }}
+          <motion.div
+            initial={false}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 w-full"
           >
             {/* Engineering Blueprint Card Container */}
