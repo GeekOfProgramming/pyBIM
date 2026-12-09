@@ -69,7 +69,7 @@ export default function ManifestoHero() {
   return (
     <section 
       id="manifesto" 
-      className="relative w-full py-20 md:py-28 lg:py-32 [@media(min-width:1024px)_and_(max-height:920px)]:pt-20 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 bg-brand-surface border-b border-brand-border overflow-hidden"
+      className="relative w-full py-20 md:py-28 lg:py-32 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 [@media(min-width:1024px)_and_(min-height:801px)_and_(max-height:920px)]:pt-20 bg-brand-surface border-b border-brand-border overflow-hidden"
       aria-labelledby={titleId}
     >
       {/* Background: Custom About Hero (Architectural Contours × Engineering Evolution) */}

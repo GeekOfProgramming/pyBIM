@@ -257,14 +257,14 @@ export default function TechnologyCapabilities() {
                   key={family.id}
                   type="button"
                   onClick={() => handleSelectFamily(activePillar.id, family.id)}
-                  className={`group text-center px-3 py-3.5 sm:py-4 rounded-xl border transition-all duration-200 flex items-center justify-center min-h-[56px] focus:outline-hidden focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${
+                  className={`min-w-0 group text-center px-2.5 sm:px-3 py-3.5 sm:py-4 rounded-xl border transition-all duration-200 flex items-center justify-center min-h-[56px] focus:outline-hidden focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 dark:focus:ring-offset-slate-900 ${
                     isFamilyActive
                       ? `${activeColorClasses.selectedBg} font-bold shadow-sm ${activeColorClasses.activeBorder}`
                       : "border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/90 text-brand-textSecondary hover:border-slate-300 dark:hover:border-slate-700 hover:text-brand-textPrimary shadow-2xs"
                   }`}
                   aria-pressed={isFamilyActive}
                 >
-                  <span className="text-body-sm sm:text-body font-sans font-semibold text-brand-textPrimary leading-snug break-words">
+                  <span className="min-w-0 w-full text-body-sm sm:text-body font-sans font-semibold text-brand-textPrimary leading-snug whitespace-normal break-words [overflow-wrap:anywhere] hyphens-auto">
                     {t(family.titleKey)}
                   </span>
                 </button>
