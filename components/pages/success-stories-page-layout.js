@@ -90,7 +90,7 @@ export default function SuccessStoriesPageLayout() {
             {/* Left Narrative Column */}
             <motion.div 
               variants={containerStagger}
-              initial="hidden"
+              initial={false}
               animate="visible"
               className="lg:col-span-7 flex flex-col items-start text-left"
             >
@@ -162,7 +162,7 @@ export default function SuccessStoriesPageLayout() {
 
             {/* Right Architectural Isometric Geometry Vector Graphic */}
             <motion.div 
-              initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 0.96 }}
+              initial={false}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5 w-full flex items-center justify-center relative"
