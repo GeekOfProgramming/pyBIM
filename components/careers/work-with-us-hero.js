@@ -102,7 +102,7 @@ export default function WorkWithUsHero() {
   return (
     <section
       id="work-with-us"
-      className="relative w-full py-20 md:py-28 lg:py-32 bg-brand-base border-b border-brand-border overflow-hidden scroll-mt-28"
+      className="relative w-full py-20 md:py-28 lg:py-32 lg:[@media(max-height:800px)]:pt-16 bg-brand-base border-b border-brand-border overflow-hidden scroll-mt-28"
       aria-labelledby={titleId}
     >
       {/* Background Family A (Base / Clean) */}
@@ -112,7 +112,7 @@ export default function WorkWithUsHero() {
         <motion.div
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-start"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           {/* ========================================================= */}
