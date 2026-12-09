@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, AlertCircle, Check } from "lucide-react";
 import DirectChannelsSection from "@/components/contact/direct-channels-section";
 import FAQSection from "@/components/sections/faq-section";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useTheme } from "@/lib/ThemeContext";
 import RoiMatrixSection from "@/components/contact/roi-matrix-section";
 import PriorityQueueSection from "@/components/sections/priority-queue-section";
 import TurnstileWidget from "@/components/common/turnstile-widget";
@@ -40,10 +41,15 @@ const engineeringDisciplines = [
 
 export default function ContactPageLayout() {
   const { t, language } = useLanguage();
+  const { theme } = useTheme();
   const turnstileRef = useRef(null);
+  const popupRef = useRef(null);
+  const popupCloseBtnRef = useRef(null);
+  const popupPrevFocusRef = useRef(null);
   const [turnstileToken, setTurnstileToken] = useState("");
   const [submissionId, setSubmissionId] = useState(() => (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : ""));
   const [form, setForm] = useState({ name: "", companyName: "", email: "", phone: "", service: "", teamScale: "", message: "", privacyAccepted: false });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [selectedServiceId, setSelectedServiceId] = useState("");
   const [selectedDisciplines, setSelectedDisciplines] = useState([]);
   const [disciplineError, setDisciplineError] = useState(false);
@@ -52,6 +58,51 @@ export default function ContactPageLayout() {
   const [privacyError, setPrivacyError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [popup, setPopup] = useState(null);
+
+  // Accessible modal dialog focus management, Escape dismissal, and scroll lock
+  useEffect(() => {
+    if (!popup) return;
+    popupPrevFocusRef.current = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (popupCloseBtnRef.current) {
+      popupCloseBtnRef.current.focus({ preventScroll: true });
+    }
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setPopup(null);
+        return;
+      }
+      if (e.key === "Tab" && popupRef.current) {
+        const focusables = Array.from(
+          popupRef.current.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+        if (focusables.length === 0) {
+          e.preventDefault();
+          popupRef.current.focus({ preventScroll: true });
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !popupRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus({ preventScroll: true });
+        } else if (!e.shiftKey && (document.activeElement === last || !popupRef.current.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus({ preventScroll: true });
+        }
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      if (popupPrevFocusRef.current && typeof popupPrevFocusRef.current.focus === "function" && document.contains(popupPrevFocusRef.current)) {
+        popupPrevFocusRef.current.focus({ preventScroll: true });
+      }
+    };
+  }, [popup]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -81,6 +132,12 @@ export default function ContactPageLayout() {
         setSubmissionId(typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "");
       }
       return { ...prev, [key]: value };
+    });
+    setFieldErrors((prev) => {
+      if (!prev[key]) return prev;
+      const next = { ...prev };
+      delete next[key];
+      return next;
     });
   }
 
@@ -114,22 +171,64 @@ export default function ContactPageLayout() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!form.name.trim() || !form.companyName.trim() || !form.email.trim() || !form.phone.trim() || !selectedServiceId || !form.teamScale || !form.message.trim()) {
-      return;
-    }
+    const errors = {};
+    let firstInvalidId = null;
+    const markInvalid = (key, elId, msg) => {
+      errors[key] = msg;
+      if (!firstInvalidId) firstInvalidId = elId;
+    };
 
-    if (!form.privacyAccepted) {
-      setPrivacyError(true);
-      return;
+    if (!form.name.trim()) {
+      markInvalid("name", "contact-name", t("form_err.NAME_INVALID"));
     }
-
-    if (selectedServiceId === "bim_modeling" && selectedDisciplines.length === 0) {
+    if (!form.companyName.trim()) {
+      markInvalid("companyName", "contact-company", t("form_err.COMPANY_INVALID"));
+    }
+    const trimmedEmail = form.email.trim();
+    if (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      markInvalid("email", "contact-email", t("form_err.INVALID_EMAIL_FORMAT"));
+    }
+    if (!form.phone.trim()) {
+      markInvalid("phone", "contact-phone", t("form_err.PHONE_INVALID"));
+    }
+    if (!selectedServiceId) {
+      markInvalid("service", "contact-service", t("form_err.SERVICE_REQUIRED"));
+    }
+    if (!form.teamScale) {
+      markInvalid("teamScale", "contact-size", t("form_err.TEAM_SCALE_INVALID"));
+    }
+    const missingDisciplines = selectedServiceId === "bim_modeling" && selectedDisciplines.length === 0;
+    if (missingDisciplines) {
       setDisciplineError(true);
-      return;
+      if (!firstInvalidId) firstInvalidId = "contact-discipline-0";
+    } else {
+      setDisciplineError(false);
+    }
+    const missingOtherScope = selectedServiceId === "other" && !otherScope.trim();
+    if (missingOtherScope) {
+      setOtherScopeError(true);
+      if (!firstInvalidId) firstInvalidId = "contact-other-scope";
+    } else {
+      setOtherScopeError(false);
+    }
+    if (!form.message.trim()) {
+      markInvalid("message", "contact-message", t("form_err.MESSAGE_INVALID"));
+    }
+    const missingPrivacy = !form.privacyAccepted;
+    if (missingPrivacy) {
+      setPrivacyError(true);
+      if (!firstInvalidId) firstInvalidId = "privacy-contact";
+    } else {
+      setPrivacyError(false);
     }
 
-    if (selectedServiceId === "other" && !otherScope.trim()) {
-      setOtherScopeError(true);
+    setFieldErrors(errors);
+
+    if (Object.keys(errors).length > 0 || missingDisciplines || missingOtherScope || missingPrivacy) {
+      if (firstInvalidId && typeof document !== "undefined") {
+        const el = document.getElementById(firstInvalidId);
+        if (el && typeof el.focus === "function") el.focus();
+      }
       return;
     }
 
@@ -267,8 +366,15 @@ export default function ContactPageLayout() {
                           onChange={(e) => updateField("name", e.target.value)}
                           placeholder={t("contact.form.name_ph") || "e.g. John Doe"}
                           required
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          aria-invalid={Boolean(fieldErrors.name)}
+                          aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${fieldErrors.name ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
+                        {fieldErrors.name && (
+                          <p id="contact-name-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.name}
+                          </p>
+                        )}
                       </div>
                       <div className="space-y-1.5">
                         <label htmlFor="contact-company" className="text-body-sm font-medium text-brand-textPrimary">
@@ -281,8 +387,15 @@ export default function ContactPageLayout() {
                           onChange={(e) => updateField("companyName", e.target.value)}
                           placeholder={t("contact.form.companyName_ph") || "e.g. Acme Engineering"}
                           required
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          aria-invalid={Boolean(fieldErrors.companyName)}
+                          aria-describedby={fieldErrors.companyName ? "contact-company-error" : undefined}
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${fieldErrors.companyName ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
+                        {fieldErrors.companyName && (
+                          <p id="contact-company-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.companyName}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -299,11 +412,18 @@ export default function ContactPageLayout() {
                           onChange={(e) => updateField("email", e.target.value)}
                           placeholder={t("contact.form.email_ph") || "name@company.com"}
                           required
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          aria-describedby={fieldErrors.email ? "contact-email-help contact-email-error" : "contact-email-help"}
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${fieldErrors.email ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
-                        <p className="text-xs text-brand-textSecondary pl-1">
+                        <p id="contact-email-help" className="text-xs text-brand-textSecondary pl-1">
                           {t("contact.form.email_help") || "*Corporate domains only."}
                         </p>
+                        {fieldErrors.email && (
+                          <p id="contact-email-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.email}
+                          </p>
+                        )}
                       </div>
                       <div className="space-y-1.5">
                         <label htmlFor="contact-phone" className="text-body-sm font-medium text-brand-textPrimary">
@@ -316,8 +436,15 @@ export default function ContactPageLayout() {
                           onChange={(e) => updateField("phone", e.target.value)}
                           placeholder={t("contact.form.phone_ph") || "+39 049 123 4567"}
                           required
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          aria-invalid={Boolean(fieldErrors.phone)}
+                          aria-describedby={fieldErrors.phone ? "contact-phone-error" : undefined}
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${fieldErrors.phone ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
+                        {fieldErrors.phone && (
+                          <p id="contact-phone-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.phone}
+                          </p>
+                        )}
                       </div>
                     </div>
 
@@ -333,7 +460,9 @@ export default function ContactPageLayout() {
                             value={selectedServiceId}
                             onChange={(e) => handleServiceChange(e.target.value)}
                             required
-                            className={`w-full appearance-none rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 pr-10 text-body-sm text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${selectedServiceId ? '' : 'text-brand-textSecondary/70'}`}
+                            aria-invalid={Boolean(fieldErrors.service)}
+                            aria-describedby={fieldErrors.service ? "contact-service-error" : undefined}
+                            className={`w-full appearance-none rounded-2xl border bg-brand-surface px-4 py-3 pr-10 text-body-sm text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${selectedServiceId ? '' : 'text-brand-textSecondary/70'} ${fieldErrors.service ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                           >
                             <option value="" disabled hidden>{t("contact.form.service_ph") || "Select primary service or project scope..."}</option>
                             {serviceOptions.map((opt) => (
@@ -342,10 +471,15 @@ export default function ContactPageLayout() {
                               </option>
                             ))}
                           </select>
-                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-brand-textSecondary">
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-brand-textSecondary" aria-hidden="true">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
                           </div>
                         </div>
+                        {fieldErrors.service && (
+                          <p id="contact-service-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.service}
+                          </p>
+                        )}
                       </div>
 
                       <div className="space-y-1.5">
@@ -358,7 +492,9 @@ export default function ContactPageLayout() {
                             value={form.teamScale}
                             onChange={(e) => updateField("teamScale", e.target.value)}
                             required
-                            className={`w-full appearance-none rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 pr-10 text-body-sm text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${form.teamScale ? '' : 'text-brand-textSecondary/70'}`}
+                            aria-invalid={Boolean(fieldErrors.teamScale)}
+                            aria-describedby={fieldErrors.teamScale ? "contact-size-error" : undefined}
+                            className={`w-full appearance-none rounded-2xl border bg-brand-surface px-4 py-3 pr-10 text-body-sm text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${form.teamScale ? '' : 'text-brand-textSecondary/70'} ${fieldErrors.teamScale ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                           >
                             <option value="" disabled hidden>{t("contact.form.teamScale_ph") || "Select company size..."}</option>
                             {companySizeOptions.map((opt) => (
@@ -367,52 +503,64 @@ export default function ContactPageLayout() {
                               </option>
                             ))}
                           </select>
-                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-brand-textSecondary">
+                          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-brand-textSecondary" aria-hidden="true">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
                           </div>
                         </div>
+                        {fieldErrors.teamScale && (
+                          <p id="contact-size-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                            {fieldErrors.teamScale}
+                          </p>
+                        )}
                       </div>
                     </div>
 
                     {/* CONDITIONAL ROW A: Engineering Discipline (Only when BIM Modeling selected) */}
                     {selectedServiceId === "bim_modeling" && (
-                      <div className="p-4 sm:p-5 rounded-2xl bg-brand-surface/70 border border-brand-border transition-all">
+                      <fieldset
+                        className={`p-4 sm:p-5 rounded-2xl bg-brand-surface/70 border transition-all ${disciplineError ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
+                        aria-describedby={disciplineError ? "contact-disciplines-desc discipline-error-msg" : "contact-disciplines-desc"}
+                      >
+                        <legend id="contact-disciplines-legend" className="sr-only">
+                          {t("contact.form.disciplines_label") || "Engineering Discipline"}
+                        </legend>
                         <div className="mb-3">
-                          <label className="text-body-sm font-semibold text-brand-textPrimary block">
+                          <span className="text-body-sm font-semibold text-brand-textPrimary block" aria-hidden="true">
                             {t("contact.form.disciplines_label") || "Engineering Discipline"} <span className="text-brand-primary">*</span>
-                          </label>
-                          <p className="text-xs text-brand-textSecondary">
+                          </span>
+                          <p id="contact-disciplines-desc" className="text-xs text-brand-textSecondary">
                             {t("contact.form.disciplines_desc") || "Select one or more disciplines relevant to your project."}
                           </p>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                          {engineeringDisciplines.map((disc) => {
+                        <div role="group" aria-labelledby="contact-disciplines-legend" className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                          {engineeringDisciplines.map((disc, idx) => {
                             const isSelected = selectedDisciplines.includes(disc.id);
                             return (
                               <button
                                 key={disc.id}
+                                id={`contact-discipline-${idx}`}
                                 type="button"
                                 role="checkbox"
                                 aria-checked={isSelected}
                                 onClick={() => toggleDiscipline(disc.id)}
-                                className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border text-body-sm font-medium transition-all text-center select-none ${
+                                className={`flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border text-body-sm font-medium transition-all text-center select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                                   isSelected
                                     ? "bg-brand-primary/10 border-brand-primary text-brand-primary font-semibold shadow-xs"
                                     : "bg-brand-surface border-brand-border text-brand-textSecondary hover:border-brand-primary/40 hover:text-brand-textPrimary"
                                 }`}
                               >
-                                {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" />}
+                                {isSelected && <Check className="w-3.5 h-3.5 text-brand-primary shrink-0" aria-hidden="true" />}
                                 <span>{t(disc.labelKey)}</span>
                               </button>
                             );
                           })}
                         </div>
                         {disciplineError && (
-                          <p id="discipline-error-msg" role="alert" aria-live="polite" className="text-xs text-rose-500 font-medium mt-2">
+                          <p id="discipline-error-msg" role="alert" aria-live="polite" className="text-xs text-rose-600 dark:text-rose-400 font-medium mt-2">
                             {t("contact.form.discipline_error") || "Please select at least one engineering discipline."}
                           </p>
                         )}
-                      </div>
+                      </fieldset>
                     )}
 
                     {/* CONDITIONAL ROW B: Other / Multidisciplinary Scope (Only when Other selected) */}
@@ -454,8 +602,15 @@ export default function ContactPageLayout() {
                         onChange={(e) => updateField("message", e.target.value)}
                         placeholder={t("contact.form.message_ph") || "Briefly describe your project, relevant disciplines, expected deliverables, approximate scale and any relevant deadline."}
                         required
-                        className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary resize-y min-h-[100px]"
+                        aria-invalid={Boolean(fieldErrors.message)}
+                        aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
+                        className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary resize-y min-h-[100px] ${fieldErrors.message ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                       />
+                      {fieldErrors.message && (
+                        <p id="contact-message-error" role="alert" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-1">
+                          {fieldErrors.message}
+                        </p>
+                      )}
                     </div>
 
                     {/* Row 5: Privacy Checkbox & Legal Links */}
@@ -487,7 +642,7 @@ export default function ContactPageLayout() {
                         </label>
                       </div>
                       {privacyError && (
-                        <p id="privacy-error-msg" role="alert" aria-live="polite" className="text-xs text-rose-500 font-medium pl-7">
+                        <p id="privacy-error-msg" role="alert" aria-live="polite" className="text-xs text-rose-600 dark:text-rose-400 font-medium pl-7">
                           {t("contact.form.privacy_required") || "You must accept the Privacy Policy and Terms & Conditions to proceed."}
                         </p>
                       )}
@@ -498,6 +653,8 @@ export default function ContactPageLayout() {
                       <TurnstileWidget
                         ref={turnstileRef}
                         action="contact"
+                        language={language}
+                        theme={theme === "dark" ? "dark" : "light"}
                         onVerify={(token) => setTurnstileToken(token)}
                         onExpire={() => setTurnstileToken("")}
                         onError={() => setTurnstileToken("")}
@@ -519,22 +676,33 @@ export default function ContactPageLayout() {
 
                   {popup && (
                     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-                      <div className="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-2xl border border-brand-border dark:border-slate-800 text-center transform animate-in zoom-in-95 duration-200">
+                      <div className="fixed inset-0" onClick={() => setPopup(null)} aria-hidden="true" />
+                      <div
+                        ref={popupRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="contact-popup-title"
+                        aria-describedby="contact-popup-desc"
+                        tabIndex={-1}
+                        className="relative z-10 w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 p-8 shadow-2xl border border-brand-border dark:border-slate-800 text-center transform animate-in zoom-in-95 duration-200 focus:outline-none"
+                      >
                         <div className={`mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full ${popup.type === 'success' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400' : 'bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400'}`}>
-                          {popup.type === 'success' ? <CheckCircle2 className="h-8 w-8" /> : <AlertCircle className="h-8 w-8" />}
+                          {popup.type === 'success' ? <CheckCircle2 className="h-8 w-8" aria-hidden="true" /> : <AlertCircle className="h-8 w-8" aria-hidden="true" />}
                         </div>
                         
-                        <h3 className="mb-2 text-xl sm:text-[22px] lg:text-card-title font-bold text-brand-textPrimary tracking-tight leading-[1.25]">
+                        <h3 id="contact-popup-title" className="mb-2 text-xl sm:text-[22px] lg:text-card-title font-bold text-brand-textPrimary tracking-tight leading-[1.25]">
                           {popup.type === 'success' ? t("contact.form.success_title") : t("contact.form.error_title")}
                         </h3>
                         
-                        <p className="mb-8 text-body text-brand-textSecondary leading-relaxed font-normal" dir="auto">
+                        <p id="contact-popup-desc" className="mb-8 text-body text-brand-textSecondary leading-relaxed font-normal" dir="auto">
                           {popup.message}
                         </p>
                         
                         <button
+                          ref={popupCloseBtnRef}
+                          type="button"
                           onClick={() => setPopup(null)}
-                          className={`w-full rounded-2xl px-6 py-4 font-bold text-body-sm text-white shadow-md transition-all hover:-translate-y-0.5 ${popup.type === 'success' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-primary hover:bg-brand-primaryHover'}`}
+                          className={`w-full rounded-2xl px-6 py-4 font-bold text-body-sm text-white shadow-md transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 ${popup.type === 'success' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-brand-primary hover:bg-brand-primaryHover'}`}
                         >
                           {popup.type === 'success' ? t("contact.form.close_btn") : t("contact.form.got_it_btn")}
                         </button>
