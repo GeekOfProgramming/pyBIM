@@ -267,7 +267,7 @@ export default function ServicesExecutionPipeline({ data }) {
                     </div>
 
                     {/* Right Visual HUD Panel (7 cols) */}
-                    <div className="lg:col-span-7 flex flex-col justify-center">
+                    <div className="lg:col-span-7 min-w-0 flex flex-col justify-center">
                       <figure 
                         className="rounded-xl border border-brand-border/80 bg-brand-surface/70 dark:bg-slate-950/60 p-4 sm:p-6 relative overflow-hidden flex flex-col justify-between h-full m-0"
                         aria-label={step.title}
@@ -341,26 +341,26 @@ export default function ServicesExecutionPipeline({ data }) {
                         {/* Parameter Mapping → Validation Logic → API Task Scoping */}
                         {idx === 1 && (
                           <div className="space-y-3.5 my-auto">
-                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 font-mono text-technical">
+                            <div className="flex flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_20px_minmax(0,1fr)_20px_minmax(0,1fr)] items-stretch gap-2.5 sm:gap-2 font-mono text-technical">
                               {/* Node 1: Parameter Mapping */}
                               <motion.div 
                                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: shouldReduceMotion ? 0 : 0.15 }}
-                                className="flex-1 bg-brand-card p-3 rounded-lg border border-brand-border/70 text-center shadow-sm"
+                                className="min-w-0 bg-brand-card p-3 rounded-lg border border-brand-border/70 text-center shadow-sm flex flex-col justify-center"
                               >
-                                <span className="block text-brand-textSecondary font-semibold mb-1 uppercase tracking-wider text-technical">
+                                <span className="block text-brand-textSecondary font-semibold mb-1 uppercase tracking-wider text-technical break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node1Badge || defaultDiagram.node1Badge}
                                 </span>
-                                <span className="text-caption font-bold text-brand-textPrimary block">
+                                <span className="text-caption font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node1Label || defaultDiagram.node1Label}
                                 </span>
                               </motion.div>
 
                               {/* Vector Connector 1 -> 2 */}
-                              <div className="hidden sm:flex items-center justify-center w-8 shrink-0" aria-hidden="true">
-                                <svg className="w-8 h-6 overflow-visible" viewBox="0 0 32 20" fill="none">
+                              <div className="hidden sm:flex items-center justify-center w-5 shrink-0" aria-hidden="true">
+                                <svg className="w-5 h-5 overflow-visible" viewBox="0 0 32 20" fill="none">
                                   <motion.path
                                     d="M 2 10 L 22 10"
                                     stroke="currentColor"
@@ -388,19 +388,19 @@ export default function ServicesExecutionPipeline({ data }) {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: shouldReduceMotion ? 0 : 0.28 }}
-                                className="flex-1 bg-sky-500/10 dark:bg-sky-950/40 p-3 rounded-lg border border-sky-500/40 text-center shadow-sm"
+                                className="min-w-0 bg-sky-500/10 dark:bg-sky-950/40 p-3 rounded-lg border border-sky-500/40 text-center shadow-sm flex flex-col justify-center"
                               >
-                                <span className="block text-sky-600 dark:text-sky-400 font-bold mb-1 uppercase tracking-wider text-technical">
+                                <span className="block text-sky-600 dark:text-sky-400 font-bold mb-1 uppercase tracking-wider text-technical break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node2Badge || defaultDiagram.node2Badge}
                                 </span>
-                                <span className="text-caption font-bold text-brand-textPrimary block">
+                                <span className="text-caption font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node2Label || defaultDiagram.node2Label}
                                 </span>
                               </motion.div>
 
                               {/* Vector Connector 2 -> 3 */}
-                              <div className="hidden sm:flex items-center justify-center w-8 shrink-0" aria-hidden="true">
-                                <svg className="w-8 h-6 overflow-visible" viewBox="0 0 32 20" fill="none">
+                              <div className="hidden sm:flex items-center justify-center w-5 shrink-0" aria-hidden="true">
+                                <svg className="w-5 h-5 overflow-visible" viewBox="0 0 32 20" fill="none">
                                   <motion.path
                                     d="M 2 10 L 22 10"
                                     stroke="currentColor"
@@ -428,12 +428,12 @@ export default function ServicesExecutionPipeline({ data }) {
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: shouldReduceMotion ? 0 : 0.35, delay: shouldReduceMotion ? 0 : 0.42 }}
-                                className="flex-1 bg-brand-card p-3 rounded-lg border border-brand-border/70 text-center shadow-sm"
+                                className="min-w-0 bg-brand-card p-3 rounded-lg border border-brand-border/70 text-center shadow-sm flex flex-col justify-center"
                               >
-                                <span className="block text-brand-textSecondary font-semibold mb-1 uppercase tracking-wider text-technical">
+                                <span className="block text-brand-textSecondary font-semibold mb-1 uppercase tracking-wider text-technical break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node3Badge || defaultDiagram.node3Badge}
                                 </span>
-                                <span className="text-caption font-bold text-brand-textPrimary block">
+                                <span className="text-caption font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.node3Label || defaultDiagram.node3Label}
                                 </span>
                               </motion.div>
