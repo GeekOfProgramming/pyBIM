@@ -213,7 +213,7 @@ export default function CorePhilosophy() {
           {/* ======================================================= */}
           {/* RIGHT 7 COLUMNS: The pyBIM Engineering Core (Canvas)     */}
           {/* ======================================================= */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
+          <div className="lg:col-span-7 min-w-0 flex flex-col justify-between">
             <motion.div 
               variants={itemVariants}
               className="rounded-2xl border-2 border-brand-primary/40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-7 sm:p-9 lg:p-10 shadow-xl shadow-brand-primary/5 dark:shadow-brand-primary/10 relative overflow-hidden flex flex-col justify-between h-full"
@@ -273,7 +273,7 @@ export default function CorePhilosophy() {
                   {/* ------------------------------------------------ */}
                   <div className="hidden lg:block">
                     {/* Primary Flow: [Node 1] -> [Arrow] -> [Node 2] -> [Arrow] -> [Node 3] */}
-                    <div className="grid grid-cols-[1fr_32px_1fr_32px_1fr] items-center gap-0">
+                    <div className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)_24px_minmax(0,1fr)] items-center gap-0">
                       
                       {/* Primary Node 01: BIM Project Information */}
                       <motion.div 
@@ -281,18 +281,18 @@ export default function CorePhilosophy() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4 }}
-                        className="rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
+                        className="min-w-0 rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
                       >
-                        <span className="text-sm font-mono font-bold text-brand-textPrimary leading-snug">
+                        <span className="text-sm font-mono font-bold text-brand-textPrimary leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_info")}
                         </span>
-                        <span className="text-caption font-mono text-brand-textSecondary mt-1">
+                        <span className="text-caption font-mono text-brand-textSecondary mt-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_info_sub")}
                         </span>
                       </motion.div>
 
                       {/* Connector 1 -> 2: Dedicated Grid Cell with SVG Arrow */}
-                      <div className="flex items-center justify-center text-brand-primary w-full px-1" aria-hidden="true">
+                      <div className="flex items-center justify-center text-brand-primary w-full px-0.5" aria-hidden="true">
                         <svg className="w-full h-4 overflow-visible" viewBox="0 0 24 16" fill="none">
                           <line x1="0" y1="8" x2="18" y2="8" stroke="currentColor" strokeWidth="2" />
                           <polygon points="16,4 23,8 16,12" fill="currentColor" />
@@ -305,18 +305,18 @@ export default function CorePhilosophy() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 0.1 }}
-                        className="rounded-xl border-2 border-brand-primary bg-brand-primary/10 dark:bg-brand-primary/15 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
+                        className="min-w-0 rounded-xl border-2 border-brand-primary bg-brand-primary/10 dark:bg-brand-primary/15 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
                       >
-                        <span className="text-sm font-mono font-bold text-brand-primary leading-snug">
+                        <span className="text-sm font-mono font-bold text-brand-primary leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_process")}
                         </span>
-                        <span className="text-caption font-mono text-brand-textSecondary mt-1">
+                        <span className="text-caption font-mono text-brand-textSecondary mt-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_process_sub")}
                         </span>
                       </motion.div>
 
                       {/* Connector 2 -> 3: Dedicated Grid Cell with SVG Arrow */}
-                      <div className="flex items-center justify-center text-emerald-600 dark:text-emerald-400 w-full px-1" aria-hidden="true">
+                      <div className="flex items-center justify-center text-emerald-600 dark:text-emerald-400 w-full px-0.5" aria-hidden="true">
                         <svg className="w-full h-4 overflow-visible" viewBox="0 0 24 16" fill="none">
                           <line x1="0" y1="8" x2="18" y2="8" stroke="currentColor" strokeWidth="2" />
                           <polygon points="16,4 23,8 16,12" fill="currentColor" />
@@ -329,12 +329,12 @@ export default function CorePhilosophy() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 0.2 }}
-                        className="rounded-xl border-2 border-emerald-500/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
+                        className="min-w-0 rounded-xl border-2 border-emerald-500/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-3.5 shadow-sm flex flex-col justify-center min-h-[82px]"
                       >
-                        <span className="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 leading-snug">
+                        <span className="text-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_review")}
                         </span>
-                        <span className="text-caption font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+                        <span className="text-caption font-mono text-emerald-600 dark:text-emerald-400 mt-1 break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_node_review_sub")}
                         </span>
                       </motion.div>
@@ -342,7 +342,7 @@ export default function CorePhilosophy() {
                     </div>
 
                     {/* Secondary Downward Branch Connector to R&D */}
-                    <div className="grid grid-cols-[1fr_32px_1fr_32px_1fr] items-center my-2" aria-hidden="true">
+                    <div className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1fr)_24px_minmax(0,1fr)] items-center my-2" aria-hidden="true">
                       <div />
                       <div />
                       {/* Downward Branch directly aligned below Node 02 center */}
@@ -362,20 +362,20 @@ export default function CorePhilosophy() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 0.3 }}
-                      className="grid grid-cols-[1fr_32px_1.5fr] items-center gap-0 max-w-xl mx-auto"
+                      className="grid grid-cols-[minmax(0,1fr)_24px_minmax(0,1.5fr)] items-center gap-0 max-w-xl mx-auto"
                     >
                       {/* Secondary Node 01: Internal Software R&D */}
-                      <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 p-3 shadow-sm flex flex-col justify-center min-h-[72px]">
-                        <span className="text-caption font-mono font-bold text-slate-700 dark:text-slate-300 leading-snug">
+                      <div className="min-w-0 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 p-3 shadow-sm flex flex-col justify-center min-h-[72px]">
+                        <span className="text-caption font-mono font-bold text-slate-700 dark:text-slate-300 leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_branch_title")}
                         </span>
-                        <span className="text-caption font-mono text-brand-primary mt-0.5">
+                        <span className="text-caption font-mono text-brand-primary mt-0.5 break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_branch_step1")}
                         </span>
                       </div>
 
                       {/* Connector R&D -> Automation */}
-                      <div className="flex items-center justify-center text-slate-400 dark:text-slate-600 w-full px-1" aria-hidden="true">
+                      <div className="flex items-center justify-center text-slate-400 dark:text-slate-600 w-full px-0.5" aria-hidden="true">
                         <svg className="w-full h-4 overflow-visible" viewBox="0 0 24 16" fill="none">
                           <line x1="0" y1="8" x2="18" y2="8" stroke="currentColor" strokeWidth="1.8" strokeDasharray="3 3" />
                           <polygon points="16,4 23,8 16,12" fill="currentColor" />
@@ -383,11 +383,11 @@ export default function CorePhilosophy() {
                       </div>
 
                       {/* Secondary Node 02: Future Connected Automation */}
-                      <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-800/50 p-3 shadow-sm flex flex-col justify-center min-h-[72px]">
-                        <span className="text-caption font-mono font-bold text-slate-700 dark:text-slate-300 leading-snug">
+                      <div className="min-w-0 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-slate-800/50 p-3 shadow-sm flex flex-col justify-center min-h-[72px]">
+                        <span className="text-caption font-mono font-bold text-slate-700 dark:text-slate-300 leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_branch_step2")}
                         </span>
-                        <span className="text-caption font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                        <span className="text-caption font-mono text-slate-500 dark:text-slate-400 mt-0.5 break-words [overflow-wrap:anywhere] hyphens-auto">
                           {t("about.philosophy.col2_branch_step2_sub")}
                         </span>
                       </div>

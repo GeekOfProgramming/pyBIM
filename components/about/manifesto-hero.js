@@ -69,7 +69,7 @@ export default function ManifestoHero() {
   return (
     <section 
       id="manifesto" 
-      className="relative w-full py-20 md:py-28 lg:py-32 bg-brand-surface border-b border-brand-border overflow-hidden"
+      className="relative w-full py-20 md:py-28 lg:py-32 [@media(min-width:1024px)_and_(max-height:920px)]:pt-20 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 bg-brand-surface border-b border-brand-border overflow-hidden"
       aria-labelledby={titleId}
     >
       {/* Background: Custom About Hero (Architectural Contours × Engineering Evolution) */}
@@ -79,7 +79,7 @@ export default function ManifestoHero() {
         <motion.div 
           className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-start"
           variants={containerVariants}
-          initial="hidden"
+          initial={false}
           animate="visible"
         >
           {/* ========================================================= */}
@@ -304,11 +304,11 @@ export default function ManifestoHero() {
               </div>
 
               {/* Factual Architectural Linework Footer: 2 naturally balanced columns */}
-              <div className="mt-6 pt-3.5 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-caption font-mono text-brand-textSecondary">
-                <span>{t("about.manifesto.footer_standards")}</span>
-                <span className="flex items-center gap-1.5 text-brand-textPrimary shrink-0 sm:self-auto">
-                  <Code2 className="w-3.5 h-3.5 text-brand-primary shrink-0" aria-hidden="true" />
-                  <span>{t("about.manifesto.footer_delivery")}</span>
+              <div className="mt-6 pt-3.5 border-t border-slate-200/70 dark:border-slate-800/70 flex flex-col gap-2 text-caption font-mono text-brand-textSecondary">
+                <span className="min-w-0 break-words">{t("about.manifesto.footer_standards")}</span>
+                <span className="flex items-start gap-1.5 text-brand-textPrimary min-w-0">
+                  <Code2 className="w-3.5 h-3.5 text-brand-primary shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="min-w-0 break-words">{t("about.manifesto.footer_delivery")}</span>
                 </span>
               </div>
 
