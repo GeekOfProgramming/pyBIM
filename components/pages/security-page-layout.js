@@ -11,6 +11,12 @@ import LegalPageShell, { LegalPageSection } from "@/components/common/LegalPageS
 export default function SecurityPageLayout() {
   const { language } = useLanguage();
   const data = language === 'it' ? itData : language === 'de' ? deData : enData;
+  const eyebrowText = data.eyebrow || "pyBIM Technical Security Overview";
+  const eyebrowParts = eyebrowText.split(/(pyBIM)/g);
+  const zeroDataRaw = data.diagram_text?.zero_data || "";
+  const zeroDataColonIdx = zeroDataRaw.indexOf(":");
+  const zeroDataLine1 = zeroDataColonIdx !== -1 ? zeroDataRaw.slice(0, zeroDataColonIdx + 1).trim() : zeroDataRaw;
+  const zeroDataLine2 = zeroDataColonIdx !== -1 ? zeroDataRaw.slice(zeroDataColonIdx + 1).trim() : "";
 
   return (
     <LegalPageShell>
@@ -42,7 +48,15 @@ export default function SecurityPageLayout() {
             </div>
             <div>
               <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                {data.eyebrow || "pyBIM Technical Security Overview"}
+                {eyebrowParts.map((part, idx) =>
+                  part === "pyBIM" ? (
+                    <span key={idx} className="normal-case">
+                      {part}
+                    </span>
+                  ) : (
+                    part
+                  )
+                )}
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-display font-bold tracking-tight text-brand-textPrimary">
                 {data.title}
@@ -69,14 +83,14 @@ export default function SecurityPageLayout() {
             >
               <div className="flex items-center justify-between flex-wrap gap-3 border-b border-brand-border pb-4">
                 <div>
-                  <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
+                  <span className="text-technical font-mono uppercase tracking-wider text-brand-primary dark:text-blue-400 font-semibold block mb-1">
                     {data.scope_clarification.eyebrow || "System Boundary"}
                   </span>
                   <h2 id="dual-zone-heading" className="text-xl sm:text-2xl font-bold text-brand-textPrimary">
                     {data.scope_clarification.title}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary dark:text-blue-400 border border-brand-primary/20">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {data.scope_clarification.badge}
                 </span>
@@ -96,7 +110,7 @@ export default function SecurityPageLayout() {
 
                 {/* Zone 2 */}
                 <div className="p-6 rounded-xl bg-brand-base border border-brand-border space-y-3">
-                  <div className="flex items-center gap-2.5 text-cyan-600 dark:text-cyan-400 font-bold text-base">
+                  <div className="flex items-center gap-2.5 text-cyan-700 dark:text-cyan-400 font-bold text-base">
                     <Globe className="w-5 h-5 shrink-0" aria-hidden="true" />
                     <span>{data.scope_clarification.web_zone_title}</span>
                   </div>
@@ -123,108 +137,109 @@ export default function SecurityPageLayout() {
               {/* SVG Infographic with Horizontal Scroll Frame on Mobile */}
               <div className="w-full overflow-x-auto rounded-xl border border-brand-border/80 bg-brand-surface/60 p-2 sm:p-4">
                 <svg
-                  viewBox="0 0 800 400"
+                  viewBox="0 0 920 400"
                   className="w-full min-w-[680px] h-auto font-mono select-none"
                   role="img"
                   aria-label={data.block1.diagram_aria || "Conceptual Phase III target architecture diagram illustrating a proposed client LAN perimeter without outbound public AI API connections (not operational)"}
                 >
                   {/* Client LAN Perimeter */}
                   <rect
-                    x="50"
+                    x="40"
                     y="50"
-                    width="450"
+                    width="440"
                     height="300"
                     rx="12"
                     className="fill-brand-base stroke-slate-400 dark:stroke-slate-600"
                     strokeWidth="1.5"
                     strokeDasharray="6 6"
                   />
-                  <text x="70" y="82" className="fill-slate-700 dark:fill-slate-300 font-mono" fontSize="12" fontWeight="700" letterSpacing="0.05em">
+                  <text x="60" y="82" className="fill-slate-700 dark:fill-slate-300 font-mono" fontSize="12" fontWeight="700" letterSpacing="0.05em">
                     {data.diagram_text.lan}
                   </text>
 
                   {/* Edge Hardware / Docker Container */}
                   <rect
-                    x="90"
+                    x="70"
                     y="115"
-                    width="370"
+                    width="380"
                     height="195"
                     rx="10"
                     className="fill-brand-surface stroke-blue-600 dark:stroke-blue-400"
                     strokeWidth="1.75"
                   />
-                  <text x="110" y="145" className="fill-slate-900 dark:fill-slate-100 font-sans" fontSize="14" fontWeight="700">
+                  <text x="90" y="145" className="fill-slate-900 dark:fill-slate-100 font-sans" fontSize="14" fontWeight="700">
                     {data.diagram_text.edge}
                   </text>
 
                   {/* Left Stack: AI Engine */}
                   <rect
-                    x="110"
+                    x="90"
                     y="170"
-                    width="150"
+                    width="155"
                     height="115"
                     rx="8"
                     className="fill-brand-base stroke-brand-border"
                     strokeWidth="1"
                   />
-                  <text x="125" y="198" className="fill-slate-900 dark:fill-slate-100 font-mono" fontSize="12" fontWeight="700">
+                  <text x="105" y="198" className="fill-slate-900 dark:fill-slate-100 font-mono" fontSize="12" fontWeight="700">
                     {data.diagram_text.local_llm}
                   </text>
-                  <text x="125" y="224" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
+                  <text x="105" y="224" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
                     {data.diagram_text.rag}
                   </text>
-                  <text x="125" y="250" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
+                  <text x="105" y="250" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
                     {data.diagram_text.python}
                   </text>
 
                   {/* Right Stack: Client BIM Stack */}
                   <rect
-                    x="290"
+                    x="275"
                     y="170"
-                    width="150"
+                    width="155"
                     height="115"
                     rx="8"
                     className="fill-brand-base stroke-brand-border"
                     strokeWidth="1"
                   />
-                  <text x="305" y="198" className="fill-slate-900 dark:fill-slate-100 font-mono" fontSize="12" fontWeight="700">
+                  <text x="290" y="198" className="fill-slate-900 dark:fill-slate-100 font-mono" fontSize="12" fontWeight="700">
                     {data.diagram_text.revit}
                   </text>
-                  <text x="305" y="224" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
+                  <text x="290" y="224" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
                     {data.diagram_text.cde}
                   </text>
 
                   {/* LAN Bidirectional arrow between AI and BIM */}
-                  <path d="M 260 225 L 290 225" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-                  <path d="M 290 225 L 260 225" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
+                  <path d="M 245 225 L 275 225" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
+                  <path d="M 275 225 L 245 225" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
 
                   {/* External Cloud (Isolated) */}
                   <rect
-                    x="610"
+                    x="700"
                     y="115"
-                    width="150"
+                    width="180"
                     height="195"
                     rx="10"
                     className="fill-rose-500/5 stroke-rose-500/40"
                     strokeWidth="1.5"
                   />
-                  <text x="625" y="145" className="fill-slate-900 dark:fill-slate-100 font-sans" fontSize="13" fontWeight="700">
+                  <text x="790" y="148" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 font-sans" fontSize="13" fontWeight="700">
                     {data.diagram_text.public_apis}
                   </text>
-                  <text x="625" y="170" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
+                  <text x="790" y="174" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 font-mono" fontSize="11">
                     {data.diagram_text.cloud}
                   </text>
 
                   {/* Severed Connection Line */}
-                  <path d="M 460 215 L 610 215" stroke="#ef4444" strokeWidth="2" strokeDasharray="5 5" />
+                  <path d="M 450 225 L 700 225" stroke="#ef4444" strokeWidth="2" strokeDasharray="5 5" />
 
                   {/* Severed Badge */}
-                  <g transform="translate(535, 215)">
+                  <g transform="translate(590, 225)">
                     <circle cx="0" cy="0" r="14" className="fill-rose-500/20 stroke-rose-500" strokeWidth="1.5" />
                     <path d="M -5 -5 L 5 5 M -5 5 L 5 -5" stroke="#ef4444" strokeWidth="2.2" strokeLinecap="round" />
                   </g>
-                  <text x="465" y="195" className="fill-rose-600 dark:fill-rose-400 font-mono" fontSize="10" fontWeight="700" letterSpacing="0.04em">
-                    {data.diagram_text.zero_data}
+                  <text x="590" y="174" textAnchor="middle" className="fill-rose-700 dark:fill-rose-400 font-mono" fontSize="10" fontWeight="700" letterSpacing="0.04em">
+                    <tspan x="590">{zeroDataLine1}</tspan>
+                    {zeroDataLine2 && <tspan x="590" dy="15">{zeroDataLine2}</tspan>}
                   </text>
 
                   <defs>
