@@ -90,7 +90,7 @@ export default function SecurityPageLayout() {
                     {data.scope_clarification.title}
                   </h2>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary dark:text-blue-400 border border-brand-primary/20">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-blue-700 dark:text-blue-400 border border-brand-primary/20">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {data.scope_clarification.badge}
                 </span>
