@@ -6,7 +6,7 @@ import Link from "@/components/layout/LocalizedLink";
 import LegalPageShell, { LegalPageSection } from "@/components/common/LegalPageShell";
 
 export default function PrivacyPolicyClient() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <LegalPageShell>
@@ -20,7 +20,7 @@ export default function PrivacyPolicyClient() {
           <ol className="flex items-center gap-2 text-xs font-mono text-brand-textSecondary">
             <li>
               <Link href="/" className="hover:text-brand-primary transition-colors">
-                pybim.com
+                {language === "it" ? "pybim.it" : "pybim.com"}
               </Link>
             </li>
             <li aria-hidden="true" className="text-brand-border">/</li>
@@ -38,7 +38,7 @@ export default function PrivacyPolicyClient() {
             </div>
             <div>
               <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                Data Protection & Compliance
+                {t("privacy.hero.eyebrow")}
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-textPrimary">
                 {t("privacy.hero.title")}
@@ -64,7 +64,7 @@ export default function PrivacyPolicyClient() {
           >
             <div className="flex items-start justify-between flex-wrap gap-3">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-blue-700 dark:text-blue-400 border border-brand-primary/20">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {t("privacy.iubenda.badge")}
                 </span>
