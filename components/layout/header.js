@@ -139,6 +139,19 @@ export default function Header() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [megaMenuOpen, langOpen]);
 
+  // Reset desktop Mega Menu state when crossing below lg breakpoint (< 1024px)
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const handleBreakpointChange = (e) => {
+      if (!e.matches) {
+        setMegaMenuOpen(false);
+      }
+    };
+    mql.addEventListener("change", handleBreakpointChange);
+    return () => mql.removeEventListener("change", handleBreakpointChange);
+  }, []);
+
   if (pathname?.startsWith("/admin")) return null;
 
   return (
@@ -182,8 +195,8 @@ export default function Header() {
           {/* Megamenu Trigger */}
           <div 
             className="relative"
-            onMouseEnter={() => setMegaMenuOpen(true)}
-            onMouseLeave={() => setMegaMenuOpen(false)}
+            onPointerEnter={(e) => { if (e.pointerType !== "touch") setMegaMenuOpen(true); }}
+            onPointerLeave={(e) => { if (e.pointerType !== "touch") setMegaMenuOpen(false); }}
           >
             <button 
               id="pybim-megamenu-trigger"

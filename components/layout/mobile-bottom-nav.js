@@ -43,6 +43,19 @@ export default function MobileBottomNav() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // Reset More drawer state when crossing into desktop layout (>= 1024px)
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const handleBreakpointChange = (e) => {
+      if (e.matches) {
+        setIsOpen(false);
+      }
+    };
+    mql.addEventListener("change", handleBreakpointChange);
+    return () => mql.removeEventListener("change", handleBreakpointChange);
+  }, []);
+
   const isExcluded = 
     pathname?.startsWith("/admin") ||
     pathname?.includes("/portal") ||
@@ -64,51 +77,6 @@ export default function MobileBottomNav() {
 
   return (
     <>
-      {/* Slide-up "More" Menu Overlay */}
-      <div
-        aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-black/50 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none lg:hidden ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
-        onClick={() => setIsOpen(false)}
-      />
-      <div
-        id="mobile-more-menu"
-        role="region"
-        aria-label={moreButtonText}
-        aria-hidden={!isOpen}
-        className={`fixed right-4 bottom-[85px] w-60 max-w-[calc(100vw-2rem)] z-50 rounded-3xl border border-brand-border bg-brand-card/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 motion-reduce:transition-none origin-bottom-right lg:hidden flex flex-col ${isOpen ? "scale-100 opacity-100 visible" : "scale-90 opacity-0 invisible pointer-events-none"}`}
-      >
-
-        <div className="flex flex-col gap-3">
-          {moreNavItems.map((item) => {
-            const isActive = isItemActive(item.href);
-            const Icon = item.icon;
-            const label = item.tKey ? t(item.tKey) : item.label;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                tabIndex={isOpen ? 0 : -1}
-                aria-current={isActive ? "page" : undefined}
-                className={`flex items-center gap-4 rounded-2xl p-4 transition-all motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card ${
-                  isActive
-                    ? "bg-brand-primary/10 text-brand-primary dark:text-brand-primaryHover border border-brand-primary/20"
-                    : "bg-brand-surface text-brand-textPrimary hover:bg-brand-surfaceHover border border-brand-border/60"
-                }`}
-              >
-                <div className={`flex h-10 w-10 items-center justify-center rounded-full shrink-0 ${
-                  isActive
-                    ? "bg-brand-primary/15 text-brand-primary dark:text-brand-primaryHover"
-                    : "bg-brand-base text-brand-textSecondary border border-brand-border/60"
-                }`}>
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <span className="text-sm font-semibold">{label}</span>
-              </Link>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Main Bottom Tab Bar */}
       <nav
         aria-label={`${t("nav.home")} / ${t("nav.services")} / ${moreButtonText}`}
@@ -170,6 +138,51 @@ export default function MobileBottomNav() {
           <span className="text-[11px] font-medium tracking-normal">{moreButtonText}</span>
         </button>
       </nav>
+
+      {/* Slide-up "More" Menu Overlay */}
+      <div
+        aria-hidden="true"
+        className={`fixed inset-0 z-40 bg-black/50 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none lg:hidden ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
+        onClick={() => setIsOpen(false)}
+      />
+      <div
+        id="mobile-more-menu"
+        role="region"
+        aria-label={moreButtonText}
+        aria-hidden={!isOpen}
+        className={`fixed right-4 bottom-[85px] w-60 max-w-[calc(100vw-2rem)] z-50 rounded-3xl border border-brand-border bg-brand-card/95 p-4 shadow-2xl backdrop-blur-xl transition-all duration-300 motion-reduce:transition-none origin-bottom-right lg:hidden flex flex-col ${isOpen ? "scale-100 opacity-100 visible" : "scale-90 opacity-0 invisible pointer-events-none"}`}
+      >
+
+        <div className="flex flex-col gap-3">
+          {moreNavItems.map((item) => {
+            const isActive = isItemActive(item.href);
+            const Icon = item.icon;
+            const label = item.tKey ? t(item.tKey) : item.label;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                tabIndex={isOpen ? 0 : -1}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex items-center gap-4 rounded-2xl p-4 transition-all motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card ${
+                  isActive
+                    ? "bg-brand-primary/10 text-blue-700 dark:text-brand-primaryHover border border-brand-primary/20"
+                    : "bg-brand-surface text-brand-textPrimary hover:bg-brand-surfaceHover border border-brand-border/60"
+                }`}
+              >
+                <div className={`flex h-10 w-10 items-center justify-center rounded-full shrink-0 ${
+                  isActive
+                    ? "bg-brand-primary/15 text-blue-700 dark:text-brand-primaryHover"
+                    : "bg-brand-base text-brand-textSecondary border border-brand-border/60"
+                }`}>
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <span className="text-sm font-semibold">{label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
     </>
   );
 }

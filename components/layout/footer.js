@@ -43,7 +43,7 @@ export default function Footer() {
         style={{
           background: "linear-gradient(180deg, #2053A8 0%, #174080 52%, #102851 100%)",
         }}
-        className="w-full text-[#E2E8F0] pt-14 pb-10 border-t border-[#4E70A2]/40"
+        className="w-full text-[#E2E8F0] pt-14 pb-32 lg:pb-10 border-t border-[#4E70A2]/40"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
