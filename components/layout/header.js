@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -66,6 +66,7 @@ export default function Header() {
   const [langOpen, setLangOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [activeMegaMenuItem, setActiveMegaMenuItem] = useState("who_we_are");
+  const langButtonRef = useRef(null);
   
   const { t, language, changeLanguage, getLanguageHref, getLocalizedUrl } = useLanguage();
   const { theme, mounted } = useTheme();
@@ -102,16 +103,22 @@ export default function Header() {
     }
   }, [pathname]);
 
-  // Close mega menu on Escape key
+  // Close mega menu or language switcher on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && megaMenuOpen) {
-        setMegaMenuOpen(false);
+      if (e.key === "Escape") {
+        if (megaMenuOpen) {
+          setMegaMenuOpen(false);
+        }
+        if (langOpen) {
+          setLangOpen(false);
+          langButtonRef.current?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [megaMenuOpen]);
+  }, [megaMenuOpen, langOpen]);
 
   if (pathname?.startsWith("/admin")) return null;
 
@@ -146,7 +153,7 @@ export default function Header() {
               <Link 
                 key={item.href} 
                 href={localizedHref} 
-                className={`transition px-4 py-2 rounded-full font-medium ${isActive ? "text-brand-primary bg-brand-primary/10" : "text-brand-textSecondary hover:text-brand-primary hover:bg-brand-surface"}`}
+                className={`transition px-4 py-2 rounded-full font-medium ${isActive ? "text-blue-700 dark:text-brand-primary bg-brand-primary/10" : "text-brand-textSecondary hover:text-brand-primary hover:bg-brand-surface"}`}
               >
                 {t(item.tKey)}
               </Link>
@@ -199,9 +206,9 @@ export default function Header() {
                         onClick={() => setMegaMenuOpen(false)}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
                           isSelectedGroup
-                            ? 'bg-white dark:bg-slate-800 shadow-sm text-brand-primary font-bold'
+                            ? 'bg-white dark:bg-slate-800 shadow-sm text-brand-primary dark:text-blue-400 font-bold'
                             : isCurrentPath
-                            ? 'text-brand-primary font-semibold bg-white/50 dark:bg-slate-800/40'
+                            ? 'text-brand-primary dark:text-blue-400 font-semibold bg-white/50 dark:bg-slate-800/40'
                             : 'text-brand-textSecondary hover:bg-white dark:hover:bg-slate-800/60 hover:text-brand-primary font-medium'
                         }`}
                       >
@@ -245,7 +252,14 @@ export default function Header() {
 
           {/* Language Dropdown */}
           <div className="relative">
-            <button 
+            <button
+              ref={langButtonRef}
+              id="language-switcher-button"
+              type="button"
+              aria-label={t("header.lang_switcher.aria_label")}
+              aria-haspopup="true"
+              aria-expanded={langOpen}
+              aria-controls="language-switcher-menu"
               onClick={() => setLangOpen(!langOpen)}
               className="flex items-center gap-2 bg-brand-surface border border-brand-border px-3 py-2 rounded-full transition hover:border-brand-primary/50 hover:bg-brand-surfaceHover"
             >
@@ -255,11 +269,11 @@ export default function Header() {
             {langOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setLangOpen(false)}></div>
-                <div className="absolute right-0 mt-2 w-24 bg-brand-base border border-brand-border rounded-xl overflow-hidden shadow-lg z-50">
+                <div id="language-switcher-menu" className="absolute right-0 mt-2 w-24 bg-brand-base border border-brand-border rounded-xl overflow-hidden shadow-lg z-50">
                   {['en', 'it', 'de'].map(lang => {
                     const href = getLanguageHref ? getLanguageHref(lang) : `/${lang}`;
                     const isExternal = href.startsWith('http');
-                    const className = `block w-full text-left px-4 py-3 text-sm font-bold uppercase transition ${language === lang ? 'bg-brand-primary/10 text-brand-primary' : 'text-brand-textSecondary hover:bg-brand-surface'}`;
+                    const className = `block w-full text-left px-4 py-3 text-sm font-bold uppercase transition ${language === lang ? 'bg-brand-primary/10 text-blue-700 dark:text-brand-primary' : 'text-brand-textSecondary hover:bg-brand-surface'}`;
 
                     if (isExternal) {
                       return (

@@ -29,7 +29,7 @@ export default function Footer() {
               {t("footer.brand.slogan_line1")}{" "}
               <span className="text-blue-100">{t("footer.brand.slogan_line2")}</span>
             </h2>
-            <p className="text-blue-50 text-base sm:text-lg leading-relaxed font-normal opacity-95">
+            <p className="text-white text-base sm:text-lg leading-relaxed font-normal">
               {t("footer.brand.description")}
             </p>
           </div>
@@ -117,9 +117,9 @@ export default function Footer() {
 
             {/* Column B: Quick Links (span 2 or 3) */}
             <div className="lg:col-span-2 md:pl-2">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.quick_links.title")}
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link href="/" className="text-[#E2E8F0] hover:text-white transition">
@@ -161,9 +161,9 @@ export default function Footer() {
 
             {/* Column C: Core Solutions (span 3) */}
             <div className="lg:col-span-3">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.core_solutions.title")}
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link href="/services#capabilities" className="text-[#E2E8F0] hover:text-white transition block">
@@ -185,9 +185,9 @@ export default function Footer() {
 
             {/* Column D: Contact (span 3) */}
             <div className="lg:col-span-3">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.contact_info.title")}
-              </h4>
+              </h3>
               <ul className="space-y-3.5 text-sm">
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" />

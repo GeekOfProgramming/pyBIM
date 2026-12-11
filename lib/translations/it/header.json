@@ -33,5 +33,6 @@
   "header.mega.education_overview": "Panoramica formazione",
   "header.mega.education_areas": "Aree di apprendimento pianificate",
   "header.portal_btn": "Portale Clienti",
-  "header.mega.aria_label": "Menu pyBIM"
+  "header.mega.aria_label": "Menu pyBIM",
+  "header.lang_switcher.aria_label": "Cambia lingua"
 }

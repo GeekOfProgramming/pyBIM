@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useId } from "react";
+import { useState, useEffect, useCallback, useId, useRef } from "react";
 import { ShieldCheck, Lock, BarChart3, X, SlidersHorizontal } from "lucide-react";
 import Link from "@/components/layout/LocalizedLink";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -11,6 +11,10 @@ export default function CookieConsent() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const { t } = useLanguage();
   const titleId = useId();
+  const triggerRef = useRef(null);
+  const modalRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const wasModalOpenRef = useRef(false);
 
   // Read current saved preferences
   const getStoredConsent = useCallback(() => {
@@ -30,6 +34,15 @@ export default function CookieConsent() {
     }
   }, []);
 
+  const openPreferencesModal = useCallback(() => {
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      triggerRef.current = document.activeElement;
+    }
+    const current = getStoredConsent();
+    setAnalyticsEnabled(current?.analytics === true);
+    setIsModalOpen(true);
+  }, [getStoredConsent]);
+
   useEffect(() => {
     const existing = getStoredConsent();
     if (!existing) {
@@ -40,25 +53,54 @@ export default function CookieConsent() {
       setAnalyticsEnabled(existing.analytics === true);
     }
 
-    // Global listener to reopen settings from footer or policy links
-    const handleReopen = () => {
-      const current = getStoredConsent();
-      setAnalyticsEnabled(current?.analytics === true);
-      setIsModalOpen(true);
-    };
-
-    window.addEventListener("open_cookie_preferences", handleReopen);
+    window.addEventListener("open_cookie_preferences", openPreferencesModal);
     return () => {
-      window.removeEventListener("open_cookie_preferences", handleReopen);
+      window.removeEventListener("open_cookie_preferences", openPreferencesModal);
     };
-  }, [getStoredConsent]);
+  }, [getStoredConsent, openPreferencesModal]);
 
-  // Handle ESC key to close modal
+  // Lifecycle-based focus entry and restoration
+  useEffect(() => {
+    if (isModalOpen) {
+      closeBtnRef.current?.focus();
+    } else if (wasModalOpenRef.current) {
+      if (triggerRef.current && triggerRef.current.isConnected) {
+        triggerRef.current.focus();
+      }
+      triggerRef.current = null;
+    }
+    wasModalOpenRef.current = isModalOpen;
+  }, [isModalOpen]);
+
+  // Handle ESC key and Tab/Shift+Tab focus containment when modal is open
   useEffect(() => {
     if (!isModalOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setIsModalOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -150,7 +192,7 @@ export default function CookieConsent() {
               </button>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(true)}
+                onClick={openPreferencesModal}
                 className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors motion-reduce:transition-none text-center cursor-pointer min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
               >
                 {t("cookie.banner.btn_customize")}
@@ -171,9 +213,10 @@ export default function CookieConsent() {
             if (e.target === e.currentTarget) setIsModalOpen(false);
           }}
         >
-          <div className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl bg-brand-card border border-brand-border shadow-2xl p-5 sm:p-7 text-left my-auto max-h-[92vh] overflow-y-auto">
+          <div ref={modalRef} className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl bg-brand-card border border-brand-border shadow-2xl p-5 sm:p-7 text-left my-auto max-h-[92vh] overflow-y-auto">
             {/* Close Button */}
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={() => setIsModalOpen(false)}
               className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-brand-textSecondary hover:text-brand-textPrimary hover:bg-brand-surface border border-transparent hover:border-brand-border transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card"
@@ -232,7 +275,7 @@ export default function CookieConsent() {
                     aria-label={t("cookie.category.analytics.title")}
                     onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface ${
-                      analyticsEnabled ? "bg-brand-actionPrimary" : "bg-brand-surfaceHover"
+                      analyticsEnabled ? "bg-brand-actionPrimary" : "bg-slate-500"
                     }`}
                   >
                     <span
