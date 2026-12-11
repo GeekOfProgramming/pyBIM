@@ -6,7 +6,7 @@ import Link from "@/components/layout/LocalizedLink";
 import LegalPageShell, { LegalPageSection } from "@/components/common/LegalPageShell";
 
 export default function TermsAndConditionsClient() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <LegalPageShell>
@@ -20,7 +20,7 @@ export default function TermsAndConditionsClient() {
           <ol className="flex items-center gap-2 text-xs font-mono text-brand-textSecondary">
             <li>
               <Link href="/" className="hover:text-brand-primary transition-colors">
-                pybim.com
+                {language === "it" ? "pybim.it" : "pybim.com"}
               </Link>
             </li>
             <li aria-hidden="true" className="text-brand-border">/</li>
@@ -38,7 +38,7 @@ export default function TermsAndConditionsClient() {
             </div>
             <div>
               <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                Legal Notice & Engagement Framework
+                {t("terms.hero.eyebrow")}
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-textPrimary">
                 {t("terms.hero.title")}
@@ -63,7 +63,7 @@ export default function TermsAndConditionsClient() {
             className="rounded-2xl border border-brand-primary/25 bg-brand-cardElevated p-6 sm:p-8 space-y-3 shadow-xs"
           >
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-blue-700 dark:text-blue-400 border border-brand-primary/20">
                 <Info className="w-3.5 h-3.5" aria-hidden="true" />
                 {t("terms.status.badge")}
               </span>
@@ -236,21 +236,21 @@ export default function TermsAndConditionsClient() {
                 href="/privacy-policy"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border hover:bg-brand-cardElevated text-brand-textPrimary text-xs font-mono font-medium transition"
               >
-                <span>Privacy Policy</span>
+                <span>{t("footer.bottom.privacy_policy")}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
               </Link>
               <Link
                 href="/security"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border hover:bg-brand-cardElevated text-brand-textPrimary text-xs font-mono font-medium transition"
               >
-                <span>Enterprise Security</span>
+                <span>{t("footer.bottom.enterprise_security")}</span>
                 <ExternalLink className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-border hover:bg-brand-cardElevated text-brand-textPrimary text-xs font-mono font-medium transition"
               >
-                <span>Contact Desk</span>
+                <span>{t("terms.sec5.links.contact")}</span>
                 <ChevronRight className="w-3.5 h-3.5 text-brand-primary" aria-hidden="true" />
               </Link>
             </div>

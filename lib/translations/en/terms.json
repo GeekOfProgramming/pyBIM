@@ -1,4 +1,5 @@
 {
+  "terms.hero.eyebrow": "Legal Notice & Engagement Framework",
   "terms.hero.title": "Terms & Conditions",
   "terms.intro": "Welcome to pyBIM. This page provides information regarding public website access, technical inquiries, and the framework governing commercial engineering engagements.",
   "terms.status.badge": "Publication Status",
@@ -23,5 +24,6 @@
   "terms.sec5.title": "5. Website Availability & Inquiries",
   "terms.sec5.desc": "The website is maintained to provide reliable access to technical information.",
   "terms.sec5.item1": "pyBIM strives for continuous availability, but access may be subject to routine maintenance or technical interruptions.",
-  "terms.sec5.item2": "For legal inquiries or questions regarding commercial contracting, contact our desk at: info@pybim.com."
+  "terms.sec5.item2": "For legal inquiries or questions regarding commercial contracting, contact our desk at: info@pybim.com.",
+  "terms.sec5.links.contact": "Contact Desk"
 }

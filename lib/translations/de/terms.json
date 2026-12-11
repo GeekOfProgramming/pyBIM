@@ -1,4 +1,5 @@
 {
+  "terms.hero.eyebrow": "Rechtliche Hinweise & Rahmen der Zusammenarbeit",
   "terms.hero.title": "Allgemeine Geschäftsbedingungen",
   "terms.intro": "Willkommen bei pyBIM. Diese Seite enthält Informationen zum Zugriff auf die öffentliche Website, zu technischen Anfragen sowie zum vertraglichen Rahmen für geschäftliche Engineering-Kooperationen.",
   "terms.status.badge": "Veröffentlichungsstatus",
@@ -23,5 +24,6 @@
   "terms.sec5.title": "5. Website-Verfügbarkeit & Kontakt",
   "terms.sec5.desc": "Die Website wird gepflegt, um einen verlässlichen Zugang zu technischen Fachinformationen zu bieten.",
   "terms.sec5.item1": "pyBIM bemüht sich um eine kontinuierliche Verfügbarkeit; Wartungsarbeiten oder technische Unterbrechungen sind jedoch möglich.",
-  "terms.sec5.item2": "Für rechtliche Fragen oder Auskünfte zu kommerziellen Verträgen wenden Sie sich bitte an: info@pybim.com."
+  "terms.sec5.item2": "Für rechtliche Fragen oder Auskünfte zu kommerziellen Verträgen wenden Sie sich bitte an: info@pybim.com.",
+  "terms.sec5.links.contact": "Kontakt"
 }
