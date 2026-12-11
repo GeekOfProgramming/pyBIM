@@ -102,7 +102,7 @@ export default function CookieConsent() {
           aria-label="Cookie consent"
           className="fixed bottom-0 sm:bottom-4 inset-x-0 sm:max-w-4xl sm:mx-auto z-[60] p-2.5 sm:p-0 pointer-events-auto"
         >
-          <div className="rounded-2xl sm:rounded-3xl border border-brand-border bg-brand-surface/98 shadow-2xl backdrop-blur-xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
+          <div className="rounded-2xl sm:rounded-3xl border border-brand-border bg-brand-surface shadow-2xl backdrop-blur-xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
             {/* Informational Copy */}
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="hidden sm:flex shrink-0 bg-brand-primary/10 p-2.5 rounded-xl text-brand-primary border border-brand-primary/20 mt-0.5">
