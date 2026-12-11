@@ -73,6 +73,8 @@ export default function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
+    let rafId1 = 0;
+    let rafId2 = 0;
     const syncScrollState = () => {
       const y = window.scrollY;
       setIsScrolled((prev) => {
@@ -81,10 +83,27 @@ export default function Header() {
         return prev;
       });
     };
+    const scheduleSync = () => {
+      syncScrollState();
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+      rafId1 = requestAnimationFrame(() => {
+        syncScrollState();
+        rafId2 = requestAnimationFrame(syncScrollState);
+      });
+    };
 
-    syncScrollState();
+    scheduleSync();
     window.addEventListener("scroll", syncScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", syncScrollState);
+    window.addEventListener("load", scheduleSync, { passive: true });
+    window.addEventListener("pageshow", scheduleSync, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+      window.removeEventListener("scroll", syncScrollState);
+      window.removeEventListener("load", scheduleSync);
+      window.removeEventListener("pageshow", scheduleSync);
+    };
   }, [pathname]);
 
   // Synchronize active mega-menu group with current route (e.g. Success Stories when on /success-stories)
