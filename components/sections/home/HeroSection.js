@@ -12,7 +12,7 @@ export default function HeroSection() {
   const schematic = data.schematic || (homeData.en).hero.schematic;
 
   return (
-    <section id="hero" className="relative pt-14 sm:pt-16 pb-20 md:pt-36 md:pb-28 lg:pt-40 [@media(min-width:1024px)_and_(max-height:800px)]:pt-24 lg:pb-32 px-6 lg:px-8 w-full bg-brand-base text-brand-textPrimary overflow-hidden border-b border-brand-border">
+    <section id="hero" className="relative pt-14 sm:pt-16 pb-20 md:pt-24 md:pb-28 lg:pt-28 xl:pt-40 [@media(min-width:1024px)_and_(max-height:800px)]:pt-24 lg:pb-32 px-6 lg:px-8 w-full bg-brand-base text-brand-textPrimary overflow-hidden border-b border-brand-border">
       {/* Custom Home Hero — Parametric BIM × Digital Intelligence */}
       <EngineeringBackdrop variant="home-hero" />
 
@@ -22,13 +22,13 @@ export default function HeroSection() {
           {/* Left Column: 7/12 — Primary Messaging & CTAs */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
             {/* Technical Eyebrow Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono text-caption font-bold tracking-wider mb-6 shadow-xs select-none">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-blue-700 dark:text-brand-primary font-mono text-caption font-bold tracking-wider mb-6 shadow-xs select-none">
               <span className="w-2 h-2 rounded-full bg-brand-primary" aria-hidden="true" />
               <span>{data.badge}</span>
             </div>
 
-            {/* Semantic Single H1: Responsive 36px (mobile) -> 44px (tablet) -> 56px (desktop) with proportional line-height */}
-            <h1 className="text-4xl sm:text-[44px] lg:text-display font-extrabold text-brand-textPrimary tracking-tight leading-[1.12] sm:leading-[1.12] lg:leading-[1.14] mb-6">
+            {/* Semantic Single H1: Responsive 36px (mobile) -> 44px (tablet portrait) -> 40px (tablet landscape) -> 56px (desktop) */}
+            <h1 className="text-4xl sm:text-[44px] lg:text-[40px] xl:text-display font-extrabold text-brand-textPrimary tracking-tight leading-[1.12] sm:leading-[1.12] lg:leading-[1.15] xl:leading-[1.14] mb-6">
               {data.title_main}{" "}
               <span className="text-brand-primary block sm:inline">
                 {data.title_highlight}

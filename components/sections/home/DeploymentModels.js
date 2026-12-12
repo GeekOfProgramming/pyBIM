@@ -113,7 +113,7 @@ export default function DeploymentModels() {
 
                 <h3
                   id={`${sectionId}-input-title`}
-                  className="text-card-title font-bold text-brand-textPrimary tracking-tight mb-1.5"
+                  className="text-card-title font-bold text-brand-textPrimary tracking-tight mb-1.5 min-w-0 break-words [overflow-wrap:anywhere] hyphens-auto"
                 >
                   {data.input.title}
                 </h3>
@@ -497,7 +497,7 @@ export default function DeploymentModels() {
 
                 <h3
                   id={`${sectionId}-output-title`}
-                  className="text-card-title font-bold text-brand-textPrimary tracking-tight mb-1.5"
+                  className="text-card-title font-bold text-brand-textPrimary tracking-tight mb-1.5 min-w-0 break-words [overflow-wrap:anywhere] hyphens-auto"
                 >
                   {data.output.title}
                 </h3>
