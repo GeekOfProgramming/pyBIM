@@ -282,7 +282,7 @@ export default function ServicesEngineeringOutcomes({ data }) {
                       transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
                       className="space-y-6"
                     >
-                      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.25fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)] gap-3 md:gap-2 xl:gap-3 items-center">
+                      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.35fr)_16px_minmax(0,1fr)_16px_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.25fr)_22px_minmax(0,1fr)_22px_minmax(0,1fr)] gap-3 md:gap-1.5 xl:gap-3 items-center">
                         
                         {/* Step 1: Repeated Manual Operations */}
                         <div className="min-w-0 space-y-2 font-mono text-technical">
@@ -295,12 +295,12 @@ export default function ServicesEngineeringOutcomes({ data }) {
                               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ duration: 0.3, delay: shouldReduceMotion ? 0 : i * 0.1 }}
-                              className="bg-brand-surface p-2.5 rounded-xl border border-brand-border/70 flex items-center justify-between min-w-0"
+                              className="bg-brand-surface p-2.5 lg:px-2 lg:py-2 xl:p-2.5 rounded-xl border border-brand-border/70 flex items-center justify-between gap-1.5 min-w-0"
                             >
-                              <span className="text-brand-textSecondary text-technical font-medium leading-tight break-words min-w-0">
+                              <span className="text-brand-textSecondary text-technical font-medium leading-tight break-words hyphens-auto min-w-0">
                                 {item.name}
                               </span>
-                              <span className="text-caption font-mono text-brand-textSecondary/60 shrink-0 ml-2">
+                              <span className="text-caption font-mono text-brand-textSecondary/60 shrink-0 ml-1 xl:ml-2">
                                 #{item.code || `0${i + 1}`}
                               </span>
                             </motion.div>
@@ -325,17 +325,17 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Step 2: Structured Routine / Automation Layer */}
-                        <div className="min-w-0 bg-brand-primary/10 dark:bg-brand-primary/15 p-3.5 xl:p-4 rounded-2xl border border-brand-primary/30 text-center font-mono">
+                        <div className="min-w-0 bg-brand-primary/10 dark:bg-brand-primary/15 p-3 lg:p-2.5 xl:p-4 rounded-2xl border border-brand-primary/30 text-center font-mono">
                           <div className="w-10 h-10 rounded-xl bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center mx-auto mb-2 text-brand-primary">
                             <Cpu className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="block text-technical font-bold text-brand-primary uppercase tracking-wider mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="block text-technical font-bold text-brand-primary uppercase tracking-wider mb-1 break-words hyphens-auto">
                             {c1.routineBadge || dc1.routineBadge}
                           </span>
-                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words hyphens-auto">
                             {c1.routineTitle || dc1.routineTitle}
                           </span>
-                          <span className="text-technical text-brand-textSecondary block leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="text-technical text-brand-textSecondary block leading-snug break-words hyphens-auto">
                             {c1.routineDesc || dc1.routineDesc}
                           </span>
                         </div>
@@ -358,17 +358,17 @@ export default function ServicesEngineeringOutcomes({ data }) {
                         </div>
 
                         {/* Step 3: Human Engineering Review Gate */}
-                        <div className="min-w-0 bg-emerald-500/10 dark:bg-emerald-950/30 p-3.5 xl:p-4 rounded-2xl border border-emerald-500/35 text-center font-mono">
+                        <div className="min-w-0 bg-emerald-500/10 dark:bg-emerald-950/30 p-3 lg:p-2.5 xl:p-4 rounded-2xl border border-emerald-500/35 text-center font-mono">
                           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center mx-auto mb-2 text-emerald-600 dark:text-emerald-400">
                             <Eye className="w-5 h-5" aria-hidden="true" />
                           </div>
-                          <span className="block text-technical font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="block text-technical font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1 break-words hyphens-auto">
                             {c1.gateBadge || dc1.gateBadge}
                           </span>
-                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="text-caption font-bold text-brand-textPrimary block mb-1 break-words hyphens-auto">
                             {c1.gateTitle || dc1.gateTitle}
                           </span>
-                          <span className="text-technical text-brand-textSecondary block leading-snug break-words [overflow-wrap:anywhere] hyphens-auto">
+                          <span className="text-technical text-brand-textSecondary block leading-snug break-words hyphens-auto">
                             {c1.gateDesc || dc1.gateDesc}
                           </span>
                         </div>
@@ -540,13 +540,13 @@ export default function ServicesEngineeringOutcomes({ data }) {
                           </div>
 
                           <div className="grid grid-cols-2 gap-2 text-technical">
-                            <div className="p-2.5 rounded-lg bg-brand-card/90 border border-brand-border">
-                              <span className="text-technical text-brand-textSecondary block uppercase mb-0.5">{c3.disciplinesLabel || dc3.disciplinesLabel}</span>
-                              <span className="font-bold text-brand-textPrimary">{c3.disciplinesVal || dc3.disciplinesVal}</span>
+                            <div className="min-w-0 p-2 xl:p-2.5 rounded-lg bg-brand-card/90 border border-brand-border">
+                              <span className="text-technical text-brand-textSecondary block uppercase mb-0.5 break-words [overflow-wrap:anywhere] hyphens-auto">{c3.disciplinesLabel || dc3.disciplinesLabel}</span>
+                              <span className="font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">{c3.disciplinesVal || dc3.disciplinesVal}</span>
                             </div>
-                            <div className="p-2.5 rounded-lg bg-brand-card/90 border border-brand-border">
-                              <span className="text-technical text-brand-textSecondary block uppercase mb-0.5">{c3.interfaceLabel || dc3.interfaceLabel}</span>
-                              <span className="font-bold text-brand-textPrimary">{c3.interfaceVal || dc3.interfaceVal}</span>
+                            <div className="min-w-0 p-2 xl:p-2.5 rounded-lg bg-brand-card/90 border border-brand-border">
+                              <span className="text-technical text-brand-textSecondary block uppercase mb-0.5 break-words [overflow-wrap:anywhere] hyphens-auto">{c3.interfaceLabel || dc3.interfaceLabel}</span>
+                              <span className="font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">{c3.interfaceVal || dc3.interfaceVal}</span>
                             </div>
                           </div>
 

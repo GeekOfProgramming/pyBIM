@@ -110,7 +110,7 @@ export default function ServicesHero({ data }) {
     <section 
       id="services-hero"
       aria-labelledby="services-hero-heading"
-      className="scroll-mt-28 relative w-full overflow-hidden bg-brand-base pt-16 pb-16 md:pt-24 md:pb-24 lg:pt-28 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 lg:pb-32 border-b border-brand-border/60 transition-colors"
+      className="scroll-mt-28 relative w-full overflow-hidden bg-brand-base pt-16 pb-16 md:pt-24 md:pb-24 lg:pt-28 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 [@media(min-width:1024px)_and_(max-width:1279px)_and_(min-height:801px)_and_(max-height:840px)]:pt-16 lg:pb-32 border-b border-brand-border/60 transition-colors"
     >
       {/* Custom Services Hero — Engineering Signal Flow */}
       <EngineeringBackdrop variant="services-hero" />
@@ -152,11 +152,11 @@ export default function ServicesHero({ data }) {
             <motion.h1 
               id="services-hero-heading"
               variants={itemVariants} 
-              className="text-4xl sm:text-[44px] lg:text-display font-extrabold tracking-tight text-brand-textPrimary leading-[1.12] sm:leading-[1.12] lg:leading-[1.14] mb-5"
+              className="text-4xl sm:text-[44px] lg:text-[46px] xl:text-display font-extrabold tracking-tight text-brand-textPrimary leading-[1.12] sm:leading-[1.12] lg:leading-[1.13] xl:leading-[1.14] mb-5"
             >
               <span>{hero.headline1}</span>{" "}
               <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 dark:from-blue-400 dark:via-cyan-300 dark:to-blue-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-600 dark:from-blue-400 dark:via-cyan-300 dark:to-blue-300 bg-clip-text text-transparent">
                 {hero.headline2}
               </span>
             </motion.h1>

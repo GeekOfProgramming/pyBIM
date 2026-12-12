@@ -446,12 +446,12 @@ export default function ServicesExecutionPipeline({ data }) {
                           <div className="space-y-3.5 my-auto">
                             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                               {/* Source Host Model */}
-                              <div className="sm:col-span-5 bg-brand-card p-3 rounded-lg border border-brand-border/70 shadow-sm text-technical font-mono">
+                              <div className="min-w-0 sm:col-span-5 bg-brand-card p-3 rounded-lg border border-brand-border/70 shadow-sm text-technical font-mono">
                                 <div className="flex items-center gap-1.5 text-brand-textSecondary mb-1 font-semibold">
                                   <Boxes className="w-3.5 h-3.5 text-indigo-500 shrink-0" aria-hidden="true" />
                                   <span className="whitespace-normal break-words leading-snug">{diagram.sourceBadge || defaultDiagram.sourceBadge}</span>
                                 </div>
-                                <span className="text-caption font-bold text-brand-textPrimary block">
+                                <span className="text-caption font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.sourceLabel || defaultDiagram.sourceLabel}
                                 </span>
                               </div>
@@ -476,12 +476,12 @@ export default function ServicesExecutionPipeline({ data }) {
                               </div>
 
                               {/* Multi-discipline Coordinated Target */}
-                              <div className="sm:col-span-5 bg-indigo-500/10 dark:bg-indigo-950/40 p-3 rounded-lg border border-indigo-500/35 text-technical font-mono shadow-sm">
+                              <div className="min-w-0 sm:col-span-5 bg-indigo-500/10 dark:bg-indigo-950/40 p-3 rounded-lg border border-indigo-500/35 text-technical font-mono shadow-sm">
                                 <div className="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 mb-1 font-bold">
                                   <Layers className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   <span className="whitespace-normal break-words leading-snug">{diagram.targetBadge || defaultDiagram.targetBadge}</span>
                                 </div>
-                                <span className="text-caption font-bold text-brand-textPrimary block">
+                                <span className="text-caption font-bold text-brand-textPrimary block break-words [overflow-wrap:anywhere] hyphens-auto">
                                   {diagram.targetLabel || defaultDiagram.targetLabel}
                                 </span>
                               </div>
