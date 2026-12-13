@@ -69,7 +69,7 @@ export default function ManifestoHero() {
   return (
     <section 
       id="manifesto" 
-      className="relative w-full py-20 md:py-28 lg:py-32 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 [@media(min-width:1024px)_and_(min-height:801px)_and_(max-height:920px)]:pt-20 bg-brand-surface border-b border-brand-border overflow-hidden"
+      className="relative w-full py-20 md:pt-24 md:pb-28 lg:py-32 [@media(min-width:1024px)_and_(max-height:800px)]:pt-14 [@media(min-width:1024px)_and_(min-height:801px)_and_(max-height:920px)]:pt-20 bg-brand-surface border-b border-brand-border overflow-hidden"
       aria-labelledby={titleId}
     >
       {/* Background: Custom About Hero (Architectural Contours × Engineering Evolution) */}
@@ -92,7 +92,7 @@ export default function ManifestoHero() {
               variants={itemVariants}
               className="flex flex-wrap items-center gap-3 mb-6"
             >
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-primary/25 bg-brand-primary/10 px-3.5 py-1.5 text-caption font-mono font-bold tracking-wider text-brand-primary uppercase">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-primary/25 bg-brand-primary/10 px-3.5 py-1.5 text-caption font-mono font-bold tracking-wider text-blue-700 dark:text-blue-300 uppercase">
                 <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t("about.manifesto.badge")}</span>
               </div>
@@ -107,7 +107,7 @@ export default function ManifestoHero() {
             <motion.h1 
               id={titleId}
               variants={itemVariants}
-              className="text-4xl sm:text-[44px] lg:text-display font-extrabold tracking-tight text-brand-textPrimary leading-[1.12] sm:leading-[1.12] lg:leading-[1.14] mb-6"
+              className="text-4xl sm:text-[44px] lg:text-[46px] xl:text-display font-extrabold tracking-tight text-brand-textPrimary leading-[1.12] sm:leading-[1.12] lg:leading-[1.13] xl:leading-[1.14] mb-6"
             >
               {t("about.manifesto.title")}
             </motion.h1>
@@ -216,15 +216,15 @@ export default function ManifestoHero() {
 
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 transition-colors">
                     {/* Unified Stage Grid Layout */}
-                    <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] xl:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
                       <span className="font-mono text-caption font-bold text-emerald-700 dark:text-emerald-400 w-5">
                         {t("about.manifesto.phase1_num")}
                       </span>
-                      <h3 className="text-body-sm font-bold text-brand-textPrimary leading-snug">
+                      <h3 className="min-w-0 text-body-sm font-bold text-brand-textPrimary leading-snug">
                         {t("about.manifesto.phase1_title")}
                       </h3>
-                      <div className="sm:text-right">
-                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-nowrap bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                      <div className="sm:col-start-2 xl:col-start-auto sm:text-left xl:text-right min-w-0">
+                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-normal break-words text-center max-w-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
                           {t("about.manifesto.phase1_status")}
                         </span>
                       </div>
@@ -249,15 +249,15 @@ export default function ManifestoHero() {
 
                   <div className="rounded-xl border border-brand-primary/25 bg-brand-primary/[0.04] dark:bg-blue-950/20 p-4 transition-colors">
                     {/* Unified Stage Grid Layout */}
-                    <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] xl:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
                       <span className="font-mono text-caption font-bold text-brand-primary w-5">
                         {t("about.manifesto.phase2_num")}
                       </span>
-                      <h3 className="text-body-sm font-bold text-brand-textPrimary leading-snug">
+                      <h3 className="min-w-0 text-body-sm font-bold text-brand-textPrimary leading-snug">
                         {t("about.manifesto.phase2_title")}
                       </h3>
-                      <div className="sm:text-right">
-                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-nowrap bg-brand-primary/15 text-brand-primary dark:text-blue-300 border border-brand-primary/30">
+                      <div className="sm:col-start-2 xl:col-start-auto sm:text-left xl:text-right min-w-0">
+                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-normal break-words text-center max-w-full bg-brand-primary/15 text-brand-primary dark:text-blue-300 border border-brand-primary/30">
                           {t("about.manifesto.phase2_status")}
                         </span>
                       </div>
@@ -282,15 +282,15 @@ export default function ManifestoHero() {
 
                   <div className="rounded-xl border border-slate-300/80 dark:border-slate-700/70 bg-slate-100/60 dark:bg-slate-800/40 p-4 transition-colors">
                     {/* Unified Stage Grid Layout */}
-                    <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] xl:grid-cols-[auto_1fr_auto] gap-x-2.5 gap-y-1.5 items-start sm:items-baseline mb-2">
                       <span className="font-mono text-caption font-bold text-slate-600 dark:text-slate-400 w-5">
                         {t("about.manifesto.phase3_num")}
                       </span>
-                      <h3 className="text-body-sm font-bold text-brand-textPrimary leading-snug">
+                      <h3 className="min-w-0 text-body-sm font-bold text-brand-textPrimary leading-snug">
                         {t("about.manifesto.phase3_title")}
                       </h3>
-                      <div className="sm:text-right">
-                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-nowrap bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                      <div className="sm:col-start-2 xl:col-start-auto sm:text-left xl:text-right min-w-0">
+                        <span className="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-technical font-mono font-bold tracking-wide whitespace-normal break-words text-center max-w-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                           {t("about.manifesto.phase3_status")}
                         </span>
                       </div>
