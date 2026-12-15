@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useId } from "react";
+import { useState, useEffect, useCallback, useId, useRef } from "react";
 import { ShieldCheck, Lock, BarChart3, X, SlidersHorizontal } from "lucide-react";
 import Link from "@/components/layout/LocalizedLink";
 import { useLanguage } from "@/lib/LanguageContext";
@@ -11,6 +11,10 @@ export default function CookieConsent() {
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const { t } = useLanguage();
   const titleId = useId();
+  const triggerRef = useRef(null);
+  const modalRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const wasModalOpenRef = useRef(false);
 
   // Read current saved preferences
   const getStoredConsent = useCallback(() => {
@@ -30,6 +34,15 @@ export default function CookieConsent() {
     }
   }, []);
 
+  const openPreferencesModal = useCallback(() => {
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      triggerRef.current = document.activeElement;
+    }
+    const current = getStoredConsent();
+    setAnalyticsEnabled(current?.analytics === true);
+    setIsModalOpen(true);
+  }, [getStoredConsent]);
+
   useEffect(() => {
     const existing = getStoredConsent();
     if (!existing) {
@@ -40,25 +53,54 @@ export default function CookieConsent() {
       setAnalyticsEnabled(existing.analytics === true);
     }
 
-    // Global listener to reopen settings from footer or policy links
-    const handleReopen = () => {
-      const current = getStoredConsent();
-      setAnalyticsEnabled(current?.analytics === true);
-      setIsModalOpen(true);
-    };
-
-    window.addEventListener("open_cookie_preferences", handleReopen);
+    window.addEventListener("open_cookie_preferences", openPreferencesModal);
     return () => {
-      window.removeEventListener("open_cookie_preferences", handleReopen);
+      window.removeEventListener("open_cookie_preferences", openPreferencesModal);
     };
-  }, [getStoredConsent]);
+  }, [getStoredConsent, openPreferencesModal]);
 
-  // Handle ESC key to close modal
+  // Lifecycle-based focus entry and restoration
+  useEffect(() => {
+    if (isModalOpen) {
+      closeBtnRef.current?.focus();
+    } else if (wasModalOpenRef.current) {
+      if (triggerRef.current && triggerRef.current.isConnected) {
+        triggerRef.current.focus();
+      }
+      triggerRef.current = null;
+    }
+    wasModalOpenRef.current = isModalOpen;
+  }, [isModalOpen]);
+
+  // Handle ESC key and Tab/Shift+Tab focus containment when modal is open
   useEffect(() => {
     if (!isModalOpen) return;
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
+        e.preventDefault();
         setIsModalOpen(false);
+        return;
+      }
+      if (e.key === "Tab" && modalRef.current) {
+        const focusable = Array.from(
+          modalRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null || el.getClientRects().length > 0);
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last || !modalRef.current.contains(document.activeElement)) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -102,7 +144,7 @@ export default function CookieConsent() {
           aria-label="Cookie consent"
           className="fixed bottom-0 sm:bottom-4 inset-x-0 sm:max-w-4xl sm:mx-auto z-[60] p-2.5 sm:p-0 pointer-events-auto"
         >
-          <div className="rounded-2xl sm:rounded-3xl border border-brand-border bg-brand-surface/98 shadow-2xl backdrop-blur-xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
+          <div className="rounded-2xl sm:rounded-3xl border border-brand-border bg-brand-surface shadow-2xl backdrop-blur-xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-colors">
             {/* Informational Copy */}
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="hidden sm:flex shrink-0 bg-brand-primary/10 p-2.5 rounded-xl text-brand-primary border border-brand-primary/20 mt-0.5">
@@ -116,14 +158,14 @@ export default function CookieConsent() {
                   {t("cookie.banner.desc_prefix")}{" "}
                   <Link
                     href="/privacy-policy"
-                    className="text-brand-primary font-semibold hover:underline"
+                    className="text-brand-primary font-semibold hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
                   >
                     {t("cookie.banner.privacy_policy")}
                   </Link>{" "}
                   {t("cookie.banner.and")}{" "}
                   <Link
                     href="/cookie-policy"
-                    className="text-brand-primary font-semibold hover:underline"
+                    className="text-brand-primary font-semibold hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
                   >
                     {t("cookie.banner.cookie_policy")}
                   </Link>
@@ -137,23 +179,23 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={handleRejectOptional}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors text-center cursor-pointer min-h-[38px]"
+                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all motion-reduce:transition-none text-center cursor-pointer shadow-xs min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
               >
                 {t("cookie.banner.btn_reject_optional")}
               </button>
               <button
                 type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors text-center cursor-pointer min-h-[38px]"
+                onClick={handleAcceptAll}
+                className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all motion-reduce:transition-none text-center cursor-pointer shadow-xs min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
               >
-                {t("cookie.banner.btn_customize")}
+                {t("cookie.banner.btn_accept_all")}
               </button>
               <button
                 type="button"
-                onClick={handleAcceptAll}
-                className="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-bold text-xs transition-all text-center cursor-pointer shadow-xs min-h-[38px]"
+                onClick={openPreferencesModal}
+                className="w-full sm:w-auto px-3.5 py-2 rounded-xl border border-brand-border bg-brand-base hover:bg-brand-surface text-brand-textPrimary font-semibold text-xs transition-colors motion-reduce:transition-none text-center cursor-pointer min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface"
               >
-                {t("cookie.banner.btn_accept_all")}
+                {t("cookie.banner.btn_customize")}
               </button>
             </div>
           </div>
@@ -166,17 +208,18 @@ export default function CookieConsent() {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto animate-in fade-in duration-200 motion-reduce:animate-none"
           onClick={(e) => {
             if (e.target === e.currentTarget) setIsModalOpen(false);
           }}
         >
-          <div className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl bg-brand-card border border-brand-border shadow-2xl p-5 sm:p-7 text-left my-auto max-h-[92vh] overflow-y-auto">
+          <div ref={modalRef} className="relative w-full max-w-lg rounded-2xl sm:rounded-3xl bg-brand-card border border-brand-border shadow-2xl p-5 sm:p-7 text-left my-auto max-h-[92vh] overflow-y-auto">
             {/* Close Button */}
             <button
+              ref={closeBtnRef}
               type="button"
               onClick={() => setIsModalOpen(false)}
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-brand-textSecondary hover:text-brand-textPrimary hover:bg-brand-surface border border-transparent hover:border-brand-border transition-colors cursor-pointer"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-brand-textSecondary hover:text-brand-textPrimary hover:bg-brand-surface border border-transparent hover:border-brand-border transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card"
               aria-label={t("cookie.modal.btn_cancel")}
             >
               <X className="w-5 h-5" />
@@ -201,12 +244,12 @@ export default function CookieConsent() {
               <div className="rounded-xl sm:rounded-2xl border border-brand-border bg-brand-surface/60 p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                    <Lock className="w-4 h-4 text-brand-success shrink-0" aria-hidden="true" />
                     <span className="text-sm font-bold text-brand-textPrimary">
                       {t("cookie.category.necessary.title")}
                     </span>
                   </div>
-                  <span className="text-technical font-mono font-semibold uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  <span className="text-technical font-mono font-semibold uppercase px-2 py-0.5 rounded bg-brand-success/10 text-brand-success border border-brand-success/20">
                     {t("cookie.category.necessary.badge")}
                   </span>
                 </div>
@@ -229,14 +272,15 @@ export default function CookieConsent() {
                     type="button"
                     role="switch"
                     aria-checked={analyticsEnabled}
+                    aria-label={t("cookie.category.analytics.title")}
                     onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2 ${
-                      analyticsEnabled ? "bg-brand-actionPrimary" : "bg-slate-300 dark:bg-slate-700"
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-surface ${
+                      analyticsEnabled ? "bg-brand-actionPrimary" : "bg-slate-500"
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-xs ring-0 transition duration-200 ease-in-out ${
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-brand-actionOnPrimary shadow-xs ring-0 transition duration-200 ease-in-out motion-reduce:transition-none ${
                         analyticsEnabled ? "translate-x-5" : "translate-x-0"
                       }`}
                     />
@@ -253,21 +297,21 @@ export default function CookieConsent() {
               <button
                 type="button"
                 onClick={handleSaveModal}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-semibold text-xs sm:text-sm transition-all cursor-pointer shadow-xs text-center min-h-[40px]"
+                className="flex-1 px-4 py-2.5 rounded-xl bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary font-semibold text-xs sm:text-sm transition-all motion-reduce:transition-none cursor-pointer shadow-xs text-center min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card"
               >
                 {t("cookie.modal.btn_save")}
               </button>
               <button
                 type="button"
                 onClick={handleAcceptAll}
-                className="flex-1 px-4 py-2.5 rounded-xl border border-brand-border bg-brand-surface hover:bg-brand-base text-brand-textPrimary font-semibold text-xs sm:text-sm transition-colors cursor-pointer text-center min-h-[40px]"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-brand-border bg-brand-surface hover:bg-brand-base text-brand-textPrimary font-semibold text-xs sm:text-sm transition-colors motion-reduce:transition-none cursor-pointer text-center min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card"
               >
                 {t("cookie.modal.btn_accept_all")}
               </button>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-transparent hover:border-brand-border text-brand-textSecondary hover:text-brand-textPrimary font-medium text-xs sm:text-sm transition-colors cursor-pointer text-center min-h-[40px]"
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-transparent hover:border-brand-border text-brand-textSecondary hover:text-brand-textPrimary font-medium text-xs sm:text-sm transition-colors motion-reduce:transition-none cursor-pointer text-center min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-card"
               >
                 {t("cookie.modal.btn_cancel")}
               </button>

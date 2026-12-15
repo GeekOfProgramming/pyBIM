@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
-import { isValidEmail } from "@/lib/security";
+import { isValidEmail, summarizeError } from "@/lib/security";
 
 export async function POST(req) {
   try {
@@ -9,7 +9,7 @@ export async function POST(req) {
     // Rate Limiting: Max 5 applications per 60 seconds per IP
     const rateCheck = checkRateLimit(clientIp, 'careers', 5, 60 * 1000);
     if (!rateCheck.allowed) {
-      console.warn(`[SECURITY ALERT - RATE LIMIT EXCEEDED] IP: ${clientIp} exceeded careers application limit.`);
+      console.warn("[SECURITY_RATE_LIMIT] Careers application request rejected.");
       return NextResponse.json(
         { ok: false, error: `Too many submissions. Please wait ${rateCheck.retryAfterSeconds} seconds before trying again.` },
         { 
@@ -43,7 +43,7 @@ export async function POST(req) {
 
     // Fail-closed policy: Spontaneous application intake is temporarily disabled
     if (process.env.CAREERS_INTAKE_ENABLED !== "true") {
-      console.warn(`[CAREERS NOTICE] Careers intake is disabled. Submission from ${email} rejected.`);
+      console.warn("[CAREERS_INTAKE_DISABLED] Spontaneous careers submission rejected.");
       return NextResponse.json(
         { ok: false, error: "Spontaneous applications intake is currently disabled." },
         { status: 503 }
@@ -54,7 +54,7 @@ export async function POST(req) {
     return NextResponse.json({ ok: true, message: "Application routed successfully." }, { status: 200 });
 
   } catch (error) {
-    console.error("[CAREERS API ERROR]", error);
+    console.error("[API_ERROR] Careers application request failed:", summarizeError(error));
     return NextResponse.json(
       { ok: false, error: "An unexpected error occurred while processing your application." },
       { status: 500 }

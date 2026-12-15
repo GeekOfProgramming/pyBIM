@@ -305,7 +305,62 @@ console.log("6. Testing Advanced Workflow Assessment Diagnostic Safeguards...");
   });
   assert.strictEqual(excessive.valid, false);
   assert.ok(excessive.errors.grandTotal, "Should error when total hours exceed 60 hrs/wk");
+  assert.strictEqual(excessive.errorCodes.grandTotal, "adv_grand_total");
 }
 console.log("   ✓ Advanced assessment operates as diagnostic tool without double-counting benchmark");
+
+// 7. TECH-ROI-RATE-VALIDATION-01: Hourly Rate Boundary & Rounding-to-Zero Regression Suite
+console.log("7. Testing Hourly Rate Boundary & Rounding-to-Zero Validation (TECH-ROI-RATE-VALIDATION-01)...");
+{
+  const invalidRates = [0, -1, -0.01, 0.001, 0.004, 0.005, 0.009, 2000.01, NaN, Infinity, -Infinity];
+  for (const rateType of ["consulting", "internal_labor"]) {
+    for (const rate of invalidRates) {
+      const res = validateQuickEstimate({ modelerCount: 1, workingWeeks: 48, rateType, hourlyRate: rate });
+      assert.strictEqual(res.valid, false, `${rateType} must reject invalid rate: ${rate}`);
+      assert.ok(res.errors.hourlyRate, `${rateType} must return hourlyRate error for: ${rate}`);
+      assert.ok(res.errorCodes.hourlyRate, `${rateType} must return errorCode for: ${rate}`);
+    }
+  }
+
+  const validRates = [
+    { input: 0.01, expected: 0.01 },
+    { input: 0.50, expected: 0.5 },
+    { input: 1, expected: 1 },
+    { input: 85, expected: 85 },
+    { input: 2000, expected: 2000 },
+  ];
+  for (const rateType of ["consulting", "internal_labor"]) {
+    for (const { input, expected } of validRates) {
+      const res = validateQuickEstimate({ modelerCount: 1, workingWeeks: 48, rateType, hourlyRate: input });
+      assert.strictEqual(res.valid, true, `${rateType} must accept valid rate: ${input}`);
+      assert.strictEqual(res.sanitized.hourlyRate, expected);
+      assert.strictEqual(res.sanitized.isRateCustom, true);
+    }
+  }
+
+  // Blank rate behavior
+  const blankConsulting = validateQuickEstimate({ modelerCount: 1, workingWeeks: 48, rateType: "consulting", hourlyRate: "" });
+  assert.strictEqual(blankConsulting.valid, true);
+  assert.strictEqual(blankConsulting.sanitized.hourlyRate, 85);
+  assert.strictEqual(blankConsulting.sanitized.isRateCustom, false);
+
+  const blankInternal = validateQuickEstimate({ modelerCount: 1, workingWeeks: 48, rateType: "internal_labor", hourlyRate: "" });
+  assert.strictEqual(blankInternal.valid, false);
+  assert.strictEqual(blankInternal.errorCodes.hourlyRate, "internal_rate_required");
+
+  // Default reference case (N = 1, W = 48, R = 85)
+  const defPreview = calculateRoiPreview({ quickEstimate: blankConsulting.sanitized });
+  assert.strictEqual(defPreview.scenarios.scenario_20.annualRecoveredHours, 112.3);
+  assert.strictEqual(defPreview.scenarios.scenario_20.annualIllustrativeValue, 9547);
+  assert.strictEqual(defPreview.scenarios.scenario_40.annualRecoveredHours, 224.6);
+  assert.strictEqual(defPreview.scenarios.scenario_40.annualIllustrativeValue, 19094);
+  assert.strictEqual(defPreview.scenarios.scenario_60.annualRecoveredHours, 337.0);
+  assert.strictEqual(defPreview.scenarios.scenario_60.annualIllustrativeValue, 28642);
+  assert.strictEqual(defPreview.scenarios.scenario_80.annualRecoveredHours, 449.3);
+  assert.strictEqual(defPreview.scenarios.scenario_80.annualIllustrativeValue, 38189);
+  assert.strictEqual(defPreview.scenarios.scenario_100.annualRecoveredHours, 561.6);
+  assert.strictEqual(defPreview.scenarios.scenario_100.annualIllustrativeValue, 47736);
+}
+console.log("   ✓ All 16 rate boundary cases and N=1, W=48, R=85 default reference invariants verified");
 
 console.log("\n=== ALL ROI-01 TESTS PASSED SUCCESSFULLY (100% COMPLIANT WITH OWNER DECISIONS) ===\n");

@@ -3,10 +3,12 @@ import Link from "@/components/layout/LocalizedLink";
 import { usePathname } from "next/navigation";
 import { Linkedin, Github, Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { getBusinessEmail } from "@/lib/site-copy";
 
 export default function Footer() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const businessEmail = getBusinessEmail(language);
 
   const isExcluded =
     pathname?.startsWith("/admin") ||
@@ -27,7 +29,7 @@ export default function Footer() {
               {t("footer.brand.slogan_line1")}{" "}
               <span className="text-blue-100">{t("footer.brand.slogan_line2")}</span>
             </h2>
-            <p className="text-blue-50 text-base sm:text-lg leading-relaxed font-normal opacity-95">
+            <p className="text-white text-base sm:text-lg leading-relaxed font-normal">
               {t("footer.brand.description")}
             </p>
           </div>
@@ -41,7 +43,7 @@ export default function Footer() {
         style={{
           background: "linear-gradient(180deg, #2053A8 0%, #174080 52%, #102851 100%)",
         }}
-        className="w-full text-[#E2E8F0] pt-14 pb-10 border-t border-[#4E70A2]/40"
+        className="w-full text-[#E2E8F0] pt-14 pb-32 lg:pb-10 border-t border-[#4E70A2]/40"
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
 
@@ -115,18 +117,13 @@ export default function Footer() {
 
             {/* Column B: Quick Links (span 2 or 3) */}
             <div className="lg:col-span-2 md:pl-2">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.quick_links.title")}
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link href="/" className="text-[#E2E8F0] hover:text-white transition">
                     {t("footer.quick_links.home")}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/success-stories" className="text-[#E2E8F0] hover:text-white transition">
-                    {t("footer.quick_links.projects")}
                   </Link>
                 </li>
                 <li>
@@ -137,6 +134,16 @@ export default function Footer() {
                 <li>
                   <Link href="/about" className="text-[#E2E8F0] hover:text-white transition">
                     {t("footer.quick_links.who_we_are")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/success-stories" className="text-[#E2E8F0] hover:text-white transition">
+                    {t("footer.quick_links.projects")}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/education" className="text-[#E2E8F0] hover:text-white transition">
+                    {t("header.nav.education")}
                   </Link>
                 </li>
                 <li>
@@ -154,9 +161,9 @@ export default function Footer() {
 
             {/* Column C: Core Solutions (span 3) */}
             <div className="lg:col-span-3">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.core_solutions.title")}
-              </h4>
+              </h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
                   <Link href="/services#capabilities" className="text-[#E2E8F0] hover:text-white transition block">
@@ -178,9 +185,9 @@ export default function Footer() {
 
             {/* Column D: Contact (span 3) */}
             <div className="lg:col-span-3">
-              <h4 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
+              <h3 className="font-bold text-[#F8FAFC] mb-4 uppercase tracking-wider text-xs font-mono">
                 {t("footer.contact_info.title")}
-              </h4>
+              </h3>
               <ul className="space-y-3.5 text-sm">
                 <li className="flex items-start gap-2.5">
                   <Mail className="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" />
@@ -189,10 +196,10 @@ export default function Footer() {
                       {t("footer.contact_info.email_label")}
                     </div>
                     <a
-                      href="mailto:info@pybim.com"
+                      href={`mailto:${businessEmail}`}
                       className="font-mono text-[#E2E8F0] hover:text-white transition"
                     >
-                      {t("footer.contact_info.email_val")}
+                      {businessEmail}
                     </a>
                   </div>
                 </li>
@@ -229,8 +236,8 @@ export default function Footer() {
               {t("footer.bottom.copyright")}
             </p>
 
-            {/* Right: Legal Links & Cookie Preferences */}
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 text-xs font-mono text-[#CBD5E1]">
+            {/* Right: Legal Links & Cookie Preferences (lg:pr-14 reserves right clearance for fixed GoToTop at 1024px-1535px) */}
+            <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-6 gap-y-2 lg:pr-14 2xl:pr-0 text-xs font-mono text-[#CBD5E1]">
               <Link href="/privacy-policy" className="hover:text-white transition">
                 {t("footer.bottom.privacy_policy")}
               </Link>

@@ -1,5 +1,5 @@
 import HomePageLayout from "@/components/pages/home-page-layout";
-import { siteMetadata } from "@/lib/site-copy";
+import { siteMetadata, getBusinessEmail } from "@/lib/site-copy";
 import { getCanonicalUrl, getAlternateLanguages, getCanonicalDomain, DOMAIN_COM } from "@/lib/seo";
 
 export async function generateMetadata({ params }) {
@@ -34,7 +34,7 @@ export default function HomePage({ params }) {
     alternateName: "pyBIM Engineering",
     url: DOMAIN_COM,
     logo: `${DOMAIN_COM}/images/shared/brand/logo_black_transparent.png`,
-    email: "info@pybim.com",
+    email: getBusinessEmail(locale),
     description: siteMetadata.organizationDescription,
     sameAs: [
       "https://www.linkedin.com/company/pybim",

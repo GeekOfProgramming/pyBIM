@@ -1,96 +1,102 @@
 {
-  "title": "Enterprise Security & Architecture Protocol: CISO Whitepaper",
-  "subtitle": "Technical protocol distinguishing Sovereign AI client deployment capabilities from public website operations, detailing algorithmic containment architectures, standards alignment, and edge protections.",
+  "breadcrumb_aria": "Breadcrumb",
+  "breadcrumb_current": "Security Architecture",
+  "eyebrow": "pyBIM Technical Security Overview",
+  "title": "Engineering Data Security & Architecture Overview",
+  "subtitle": "Technical overview distinguishing current Phase I specialist BIM engineering services—where project data is handled within agreed client-authorized CDE environments under confidentiality arrangements and project-specific automation—from pyBIM Cloud Connect (Phase II, approximately 70% in development, conditional Q4 2027 release target, not yet commercially available) and Sovereign Enterprise Edge AI (Phase III future R&D, where 30% reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no announced release date).",
   "scope_clarification": {
+    "eyebrow": "System Boundary",
     "title": "Architecture Scope & Dual-Zone Model",
     "badge": "Operational Boundary",
-    "client_zone_title": "Zone 1: Client Sovereign AI & BIM Engineering (Deployment Capability)",
-    "client_zone_desc": "Air-gapped on-premise execution topology designed for enterprise clients. Configurable to operate within client corporate LAN or private VPC environments. Architecture supports local LLMs, localized script execution, and C# Revit integrations designed to operate without transmitting geometry or parameters to public AI APIs.",
-    "web_zone_title": "Zone 2: Public Website & Inbound Services (Current Infrastructure)",
-    "web_zone_desc": "Hosted on Cloudflare Workers edge architecture. Public endpoints utilize Cloudflare Turnstile for privacy-preserving bot detection and Resend for transactional email notifications (Contact and ROI lead notifications)."
+    "client_zone_title": "Zone 1: Engineering Project Environments & Future R&D",
+    "client_zone_desc": "Today (Phase I), pyBIM delivers specialist BIM engineering, multidisciplinary coordination, model QA/QC, and project-specific Revit automation within agreed client-authorized environments, CDEs, and applicable confidentiality arrangements—with infrastructure and NDA terms tailored per engagement. pyBIM Cloud Connect (Phase II) is approximately 70% in development (conditional Q4 2027 release target, not currently commercially available). Sovereign Enterprise Edge AI (Phase III) is future R&D whose 30% indicator reflects only shared technological foundations with Phase II; dedicated development starts only after Phase II completion and validation, with no operational product or announced release date.",
+    "web_zone_title": "Zone 2: Public Website & Inbound Enquiry Services",
+    "web_zone_desc": "Separated from client engineering project environments. The public site operates on Cloudflare Workers over HTTPS/TLS with Cloudflare-managed security controls, server-side input validation, application-level rate limiting, and Cloudflare Turnstile verification for voluntary inbound enquiries (Contact, ROI Eligibility, and Early Access), alongside Resend HTTPS API transactional email delivery and privacy-safe application logging."
   },
   "block1": {
-    "title": "1. Network Isolation Architecture (Zone 1 Capability)",
-    "diagram_caption": "Zone 1 Air-Gapped Execution Topology: Conceptual architecture for client-side containment of BIM geometry and algorithmic workflows within a corporate LAN perimeter."
+    "title": "1. Conceptual Network Isolation Topology (Phase III Future R&D)",
+    "diagram_caption": "Conceptual Target Architecture (Not Operational / Not Commercially Available): Illustrates a proposed Phase III R&D design for after Phase II completion and validation, where restricting outbound public AI API traffic is a target architectural requirement rather than a verified operational or physical air-gapping guarantee.",
+    "diagram_aria": "Conceptual Phase III target architecture diagram illustrating a proposed client LAN perimeter without outbound public AI API connections (not operational)"
   },
   "diagram_text": {
-    "lan": "CLIENT LAN PERIMETER",
-    "edge": "pyBIM Edge Hardware / Local Docker",
+    "lan": "PROPOSED CLIENT LAN PERIMETER",
+    "edge": "Planned Edge Node / Local Docker (R&D)",
     "local_llm": "Local LLM",
     "rag": "RAG Pipeline",
     "python": "Python Engine",
-    "revit": "Revit Database",
+    "revit": "Revit Models",
     "cde": "Local CDE",
     "public_apis": "Public APIs",
     "cloud": "(External Cloud APIs)",
-    "zero_data": "NO OUTBOUND AI API EGRESS"
+    "zero_data": "TARGET: NO PUBLIC AI API EGRESS"
   },
   "block2": {
-    "title": "2. Standards & Technical Alignment Matrix",
-    "headers": ["Framework / Standard", "Security Objective", "pyBIM Technical Implementation Capability"],
+    "title": "2. Standards, Regulatory & Confidentiality Alignment Matrix",
+    "headers": ["Framework / Obligation", "Information & Security Objective", "pyBIM Approach & Implementation Scope"],
+    "matrix_note": "Note: This matrix is a technical reference and alignment overview; it does not constitute formal certification, an independent compliance audit, or a waiver of applicable statutory or contractual obligations.",
     "rows": [
       {
-        "mandate": "ISO 19650-5 (Information Security Principles)",
-        "requirement": "Metadata leakage prevention & model security",
-        "execution": "Designed for offline LLM deployment and localized model execution within customer-controlled environments or encrypted CDEs."
+        "mandate": "ISO 19650-5:2020 (Security-Minded Information Management)",
+        "requirement": "Security-minded approach to sensitive information, controlled access, information handling, and project-specific security requirements",
+        "execution": "Phase I engineering practices operate within agreed client-authorized environments and project-specific security rules; Phase III future R&D explores isolated-network execution as a post-Phase II design goal (not certified or audited)."
       },
       {
-        "mandate": "UNI 11337 (Digital Management)",
-        "requirement": "Sovereign BIM data management",
-        "execution": "Automation scripts capable of executing directly against local Revit files without cloud geometry extraction."
+        "mandate": "UNI 11337 Series (Digital Construction Information Management)",
+        "requirement": "Controlled BIM information workflows, agreed CDE/ACDat environments, information exchange requirements, and defined roles and responsibilities",
+        "execution": "Phase I BIM modeling, coordination, and project-specific automation follow agreed exchange requirements and role boundaries within client-authorized CDEs/ACDat; pyBIM holds no UNI 11337 series certification."
       },
       {
-        "mandate": "GDPR (EU 2016/679 Principles)",
-        "requirement": "Data minimization & local custody",
-        "execution": "Sovereign nodes operate in isolated networks. Public website collects minimal voluntary inquiry data with published retention practices."
+        "mandate": "GDPR — Regulation (EU) 2016/679 (Statutory Regulation)",
+        "requirement": "Purpose limitation, data minimization, storage limitation, integrity and confidentiality, and risk-appropriate security measures",
+        "execution": "Distinguishes client project environments (governed by project agreements) from public website enquiry forms (Contact, Early Access, ROI eligibility via HTTPS/TLS, Turnstile, and Resend transactional email dispatch). Statutory obligations apply regardless of certification; no GDPR certification or comprehensive compliance audit is claimed."
       },
       {
-        "mandate": "Bilateral NDA & Confidentiality",
-        "requirement": "BIM project data privacy & CDE integrity",
-        "execution": "Client Revit models and IFC files managed through agreed CDE channels with data handling governed by bilateral contracts."
+        "mandate": "Contractual Confidentiality & NDAs (Project Agreements)",
+        "requirement": "Client-authorized environments, agreed exchange channels, project-specific confidentiality obligations, and defined access and handling responsibilities",
+        "execution": "Confidentiality terms, NDA scope, and permitted RVT/IFC exchange channels are defined per engagement under applicable client contracts rather than a single uniform NDA or absolute guarantee."
       }
     ]
   },
   "block3": {
-    "title": "3. Sovereign AI Data Custody Architecture",
-    "notice_title": "SOVEREIGN AI CLIENT DEPLOYMENTS NOTICE",
-    "notice_text": "\"For client sovereign edge AI deployments, pyBIM architectures are engineered to eliminate background telemetry. In this configuration, proprietary BIM geometry, structural parameters, and algorithmic logic are retained within the client firewall rather than transmitted to third-party public AI APIs.\"",
-    "purge_title": "EPHEMERAL RAM LIFECYCLE (ZONE 1 CAPABILITY)",
-    "purge_text": "RAG pipeline embeddings and intermediate calculation vectors are held in ephemeral memory and discarded upon script completion. Persistent model state remains under the custody of the client's Common Data Environment (CDE)."
+    "title": "3. Engineering Data Handling, Retention & Future Edge AI Objectives",
+    "notice_title": "CURRENT PROJECT DATA, PUBLIC WEBSITE & PHASE III R&D OBJECTIVES",
+    "notice_text": "In Phase I, specialist BIM engineering data is handled within agreed client-authorized environments, project-specific CDEs, agreed exchange channels, and applicable contractual confidentiality and retention terms. Public website submissions (Cloudflare/Turnstile, Contact, Early Access, ROI requests, transactional email, and operational logs) are handled separately under website privacy practices. Sovereign Enterprise Edge AI (Phase III) is future R&D—dedicated development starts only after Phase II completion and validation, with no announced release date—and aims to avoid external AI-related telemetry while preserving necessary local security and audit logging.",
+    "purge_title": "PROPOSED IN-MEMORY PROCESSING & ARTIFACT LIFECYCLE OBJECTIVES (PHASE III R&D)",
+    "purge_text": "In the conceptual Phase III R&D architecture, temporary processing artifacts and intermediate vectors are intended as design objectives to be handled transiently in memory and disposed of after task completion—distinct from source BIM models in the client CDE, authorized deliverables, persistent indexes where configured, and local audit logs. These memory-lifecycle controls are future engineering goals, not currently implemented or verified sanitization guarantees."
   },
   "block4": {
     "title": "4. Security Engineering & Infrastructure Protocols",
-    "sector1_title": "GPU-VPS Sector (Private Plugins)",
+    "sector1_title": "Private Automation & Cloud Connect (Phase I / Phase II Target Q4 2027)",
     "sector1_items": [
       {
-        "title": "Drive Encryption Support",
-        "text": "Supports AES-256 at-rest disk encryption and secure boot on client-designated private VPS instances."
+        "title": "Encryption at Rest, Access Control & Workspaces",
+        "text": "Where required by client IT policies or project contracts, Phase I tooling can align with client-managed encryption at rest (such as AES-256), role-based access control, and workspace separation; these are also planned architectural requirements for pyBIM Cloud Connect (Phase II, ~70% in development, conditional Q4 2027 target, not yet commercially available)."
       },
       {
-        "title": "Secure Networking Tunnels",
-        "text": "Configurable for administrative access via authenticated WireGuard or Tailscale tunnels, dropping unauthenticated traffic."
+        "title": "Transport Encryption & Network Segmentation",
+        "text": "Encryption in transit and network segmentation depend on agreed client environments. Encrypted administrative tunnels (such as WireGuard or Tailscale) are referenced as optional project-specific controls or planned Phase II options, not standard deployed pyBIM infrastructure."
       }
     ],
-    "sector2_title": "Edge Appliance Sector (Sovereign AI)",
+    "sector2_title": "Future Edge Appliance Concept (Phase III R&D — No Release Date)",
     "sector2_items": [
       {
-        "title": "Hardened OS Architecture",
-        "text": "Supports hardened Linux environments with mandatory access controls such as AppArmor or SELinux."
+        "title": "Hardened Linux & Access-Control Evaluation",
+        "text": "Conceptual post-Phase II R&D direction evaluating hardened Linux environments with mandatory access controls such as AppArmor or SELinux. Dedicated Phase III development has not started; these remain unimplemented design objectives, not certified operating systems."
       },
       {
-        "title": "Hardware Isolation Capability",
-        "text": "Can be deployed on headless on-premise hardware with unused physical I/O ports disabled at BIOS level where required."
+        "title": "On-Premise Headless Execution Objective",
+        "text": "Future R&D objective exploring isolated on-premise headless processing after Phase II completion and validation (30% reflects only shared Phase II foundations)—not an operational prototype, physical air-gap guarantee, or accredited hardware."
       }
     ],
-    "sector3_title": "Public Web Sector (Cloudflare & Edge)",
+    "sector3_title": "Public Website Infrastructure (Web & Inbound Services)",
     "sector3_items": [
       {
-        "title": "Edge Delivery & Turnstile",
-        "text": "Public website served globally via Cloudflare Workers serverless edge. Cloudflare Turnstile provides bot defense without tracking cookies."
+        "title": "Cloudflare Workers, Turnstile & Endpoint Checks",
+        "text": "The public site runs on Cloudflare Workers over HTTPS/TLS with Cloudflare-managed security controls, server-side input validation, application-level rate limiting, privacy-safe operational logging, and Cloudflare Turnstile verification on Contact, Early Access, and ROI eligibility endpoints. Edge rate-limiting rules are configured on Cloudflare, though live enforcement has not been independently demonstrated and no comprehensive attack resistance is claimed."
       },
       {
-        "title": "Transactional Email (Resend)",
-        "text": "Contact submissions and ROI lead notifications dispatched via Resend TLS-encrypted transactional APIs with payload validation."
+        "title": "Outbound Transactional Email (Resend)",
+        "text": "Production inbound enquiries trigger transactional email notifications through the Resend HTTPS API over TLS-protected transport. Transport encryption protects delivery in transit between mail servers where supported, which is not end-to-end email encryption across the entire email lifecycle."
       }
     ]
   }

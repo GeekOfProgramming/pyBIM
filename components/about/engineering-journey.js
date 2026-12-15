@@ -214,9 +214,9 @@ export default function EngineeringJourney() {
 
                   {/* Right Column: Simplified Readable Engineering Diagram */}
                   <div className="lg:col-span-5 rounded-xl border border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-950/20 p-5">
-                    <div className="flex items-center justify-between text-caption font-mono text-emerald-700 dark:text-emerald-400 mb-4 pb-2 border-b border-emerald-500/20">
-                      <span className="font-bold tracking-wider">{t("about.journey.p1_diag_header")}</span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-caption font-mono text-emerald-700 dark:text-emerald-400 mb-4 pb-2 border-b border-emerald-500/20">
+                      <span className="min-w-0 font-bold tracking-wider break-words">{t("about.journey.p1_diag_header")}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 max-w-full whitespace-normal">
                         {t("about.journey.p1_diag_status")}
                       </span>
                     </div>
@@ -224,12 +224,12 @@ export default function EngineeringJourney() {
                     {/* Process Flow: Vertical Stack with clear connector arrows */}
                     <div className="space-y-2.5">
                       {/* Station 1: BIM Data */}
-                      <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-brand-textPrimary">
+                      <div className="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-brand-textPrimary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step1")}
                           </span>
-                          <span className="text-caption font-mono text-brand-textSecondary">
+                          <span className="min-w-0 text-caption font-mono text-brand-textSecondary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step1_sub")}
                           </span>
                         </div>
@@ -241,12 +241,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 2: Engineering Review */}
-                      <div className="rounded-xl border-2 border-emerald-500/50 bg-emerald-50/60 dark:bg-emerald-950/30 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                      <div className="min-w-0 rounded-xl border-2 border-emerald-500/50 bg-emerald-50/60 dark:bg-emerald-950/30 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step2")}
                           </span>
-                          <span className="text-caption font-mono text-emerald-600 dark:text-emerald-300">
+                          <span className="min-w-0 text-caption font-mono text-emerald-600 dark:text-emerald-300 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step2_sub")}
                           </span>
                         </div>
@@ -258,12 +258,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 3: Project Delivery */}
-                      <div className="rounded-xl border-2 border-emerald-500 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-brand-textPrimary">
+                      <div className="min-w-0 rounded-xl border-2 border-emerald-500 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-brand-textPrimary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step3")}
                           </span>
-                          <span className="text-caption font-mono text-emerald-600 dark:text-emerald-400 font-medium">
+                          <span className="min-w-0 text-caption font-mono text-emerald-600 dark:text-emerald-400 font-medium break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p1_diag_step3_sub")}
                           </span>
                         </div>
@@ -336,9 +336,9 @@ export default function EngineeringJourney() {
 
                   {/* Right Column: Simplified Readable Internal Automation Diagram */}
                   <div className="lg:col-span-5 rounded-xl border border-brand-primary/25 bg-brand-primary/[0.04] dark:bg-blue-950/20 p-5">
-                    <div className="flex items-center justify-between text-caption font-mono text-brand-primary mb-4 pb-2 border-b border-brand-primary/20">
-                      <span className="font-bold tracking-wider">{t("about.journey.p2_diag_header")}</span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-brand-primary/15 text-brand-primary dark:text-blue-300 border border-brand-primary/25">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-caption font-mono text-brand-primary mb-4 pb-2 border-b border-brand-primary/20">
+                      <span className="min-w-0 font-bold tracking-wider break-words">{t("about.journey.p2_diag_header")}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-brand-primary/15 text-brand-primary dark:text-blue-300 border border-brand-primary/25 max-w-full whitespace-normal">
                         {t("about.journey.p2_diag_status")}
                       </span>
                     </div>
@@ -346,12 +346,12 @@ export default function EngineeringJourney() {
                     {/* Process Flow: Vertical Stack with bi-directional and forward connectors */}
                     <div className="space-y-2.5">
                       {/* Station 1: BIM Delivery */}
-                      <div className="rounded-xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                      <div className="min-w-0 rounded-xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-emerald-700 dark:text-emerald-400 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step1")}
                           </span>
-                          <span className="text-caption font-mono text-brand-textSecondary">
+                          <span className="min-w-0 text-caption font-mono text-brand-textSecondary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step1_sub")}
                           </span>
                         </div>
@@ -363,12 +363,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 2: Internal Automation (Center Stage) */}
-                      <div className="rounded-xl border-2 border-brand-primary bg-brand-primary/15 dark:bg-brand-primary/20 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-brand-primary">
+                      <div className="min-w-0 rounded-xl border-2 border-brand-primary bg-brand-primary/15 dark:bg-brand-primary/20 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-brand-primary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step2")}
                           </span>
-                          <span className="text-caption font-mono text-brand-primary font-medium">
+                          <span className="min-w-0 text-caption font-mono text-brand-primary font-medium break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step2_sub")}
                           </span>
                         </div>
@@ -380,12 +380,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 3: Engineering Feedback */}
-                      <div className="rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-brand-textPrimary">
+                      <div className="min-w-0 rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-brand-textPrimary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step3")}
                           </span>
-                          <span className="text-caption font-mono text-brand-textSecondary">
+                          <span className="min-w-0 text-caption font-mono text-brand-textSecondary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p2_diag_step3_sub")}
                           </span>
                         </div>
@@ -458,9 +458,9 @@ export default function EngineeringJourney() {
 
                   {/* Right Column: Simplified Readable Research Diagram */}
                   <div className="lg:col-span-5 rounded-xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/50 p-5">
-                    <div className="flex items-center justify-between text-caption font-mono text-slate-500 dark:text-slate-400 mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-800/60">
-                      <span className="font-bold tracking-wider">{t("about.journey.p3_diag_header")}</span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-caption font-mono text-slate-500 dark:text-slate-400 mb-4 pb-2 border-b border-slate-200/60 dark:border-slate-800/60">
+                      <span className="min-w-0 font-bold tracking-wider break-words">{t("about.journey.p3_diag_header")}</span>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-technical font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 max-w-full whitespace-normal">
                         {t("about.journey.p3_diag_status")}
                       </span>
                     </div>
@@ -468,12 +468,12 @@ export default function EngineeringJourney() {
                     {/* Process Flow: Vertical Stack with clear connector arrows */}
                     <div className="space-y-2.5">
                       {/* Station 1: Engineering Data */}
-                      <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-slate-700 dark:text-slate-300">
+                      <div className="min-w-0 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-slate-700 dark:text-slate-300 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step1")}
                           </span>
-                          <span className="text-caption font-mono text-slate-500 dark:text-slate-400">
+                          <span className="min-w-0 text-caption font-mono text-slate-500 dark:text-slate-400 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step1_sub")}
                           </span>
                         </div>
@@ -485,12 +485,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 2: AI Research (Conceptual) */}
-                      <div className="rounded-xl border border-dashed border-slate-400 dark:border-slate-600 bg-slate-100/70 dark:bg-slate-800/60 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-slate-700 dark:text-slate-300">
+                      <div className="min-w-0 rounded-xl border border-dashed border-slate-400 dark:border-slate-600 bg-slate-100/70 dark:bg-slate-800/60 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-slate-700 dark:text-slate-300 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step2")}
                           </span>
-                          <span className="text-caption font-mono text-slate-500 dark:text-slate-400">
+                          <span className="min-w-0 text-caption font-mono text-slate-500 dark:text-slate-400 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step2_sub")}
                           </span>
                         </div>
@@ -502,12 +502,12 @@ export default function EngineeringJourney() {
                       </div>
 
                       {/* Station 3: Human Review */}
-                      <div className="rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <span className="text-body-sm font-mono font-bold text-brand-primary">
+                      <div className="min-w-0 rounded-xl border border-brand-primary/40 bg-white dark:bg-slate-900 p-3.5 shadow-sm">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 min-w-0">
+                          <span className="min-w-0 text-body-sm font-mono font-bold text-brand-primary break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step3")}
                           </span>
-                          <span className="text-caption font-mono text-slate-500 dark:text-slate-400">
+                          <span className="min-w-0 text-caption font-mono text-slate-500 dark:text-slate-400 break-words [overflow-wrap:anywhere] hyphens-auto">
                             {t("about.journey.p3_diag_step3_sub")}
                           </span>
                         </div>

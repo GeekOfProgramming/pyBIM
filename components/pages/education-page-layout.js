@@ -83,7 +83,7 @@ export default function EducationPageLayout() {
           {/* ================= LEFT COLUMN: Editorial Hero & Actions ================= */}
           <motion.div 
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
             className="lg:col-span-7 flex flex-col items-start text-left lg:pt-2"
           >
@@ -171,7 +171,7 @@ export default function EducationPageLayout() {
           {/* Upper: ArchitecturalCanvas / Lower: Knowledge Areas Panel */}
           <motion.div 
             id="knowledge-areas"
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.55, delay: shouldReduceMotion ? 0 : 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="scroll-mt-28 lg:col-span-5 w-full flex flex-col gap-6"

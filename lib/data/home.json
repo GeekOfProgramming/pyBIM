@@ -1,160 +1,160 @@
 {
   "en": {
     "hero": {
-      "badge": "BIM ENGINEERING · PROJECT DELIVERY",
-      "title_main": "BIM Engineering That Delivers.",
-      "title_highlight": "Technology That Moves It Forward.",
-      "description": "pyBIM supports AEC teams with BIM modeling, model coordination, quality assurance, and structured digital delivery. Our flexible engineering specialists combine established BIM practices with in-house Revit automation and AI-assisted workflows where appropriate.",
+      "badge": "BIM ENGINEERING · MULTIDISCIPLINARY COORDINATION",
+      "title_main": "BIM Engineering Services.",
+      "title_highlight": "From Modeling to Project Delivery.",
+      "description": "pyBIM supports architecture, engineering and construction teams with specialist BIM modeling, multidisciplinary coordination, model quality assurance and structured digital deliverables. Computational design and custom Revit automation extend our engineering capabilities across the project lifecycle.",
       "cta_primary": "Discuss Your BIM Project",
-      "cta_secondary": "Explore BIM Services",
-      "capability_line": "BIM Modeling · Coordination · Model QA · Digital Delivery",
+      "cta_secondary": "Explore Our Services",
+      "capability_line": "ISO 19650 · openBIM / IFC · Revit API",
       "schematic": {
-        "badge": "BIM Delivery Pipeline",
-        "tag": "pyBIM // ARCHITECTURE",
-        "node1_title": "BIM Modeling & Development",
-        "node1_badge": "LOD 300–400",
-        "node1_desc": "Multidisciplinary architectural and MEP model authoring with structured parameter schemas.",
-        "node2_title": "Coordination & Clash Audit",
+        "badge": "BIM Delivery Workflow",
+        "tag": "pyBIM // ENGINEERING",
+        "node1_title": "Multidisciplinary BIM Modeling",
+        "node1_badge": "PROJECT SPEC",
+        "node1_desc": "Architectural, structural and MEP models developed according to project-specific information requirements.",
+        "node2_title": "BIM Coordination & Clash Detection",
         "node2_badge": "ISO 19650",
-        "node2_desc": "Automated conflict resolution matrices across design disciplines in shared CDE environments.",
+        "node2_desc": "Federated model coordination, clash detection and issue tracking within the client's CDE.",
         "node3_title": "Model QA & Digital Handover",
-        "node3_badge": "VERIFIED",
-        "node3_desc": "Automated model health auditing, parameter completeness checks, and IFC compliance verification.",
-        "footer_label": "Delivery Standard",
-        "footer_val": "OpenBIM · IFC4 · Revit API"
+        "node3_badge": "QA / QC",
+        "node3_desc": "Model quality checks, parameter validation and IFC deliverables according to project requirements.",
+        "footer_label": "Technical Frameworks",
+        "footer_val": "openBIM · IFC · Revit API"
       }
     },
     "paradigmShift": {
       "badge": "BIM ENGINEERING SERVICES",
-      "section_title": "BIM Services, Built Around Your Project.",
-      "section_subtitle": "From BIM model development and multidisciplinary coordination to information validation and digital deliverables, pyBIM provides engineering-led services tailored to your project requirements.",
-      "supporting_positioning": "Engineering-led delivery, supported by purpose-built digital workflows.",
-      "scope_heading": "Typical Scope",
-      "deliverables_heading": "Typical Deliverables",
+      "section_title": "Specialist BIM services for every project stage.",
+      "section_subtitle": "From discipline-specific modeling to multidisciplinary coordination, model verification and digital handover, we support project teams with defined engineering services and project-specific deliverables.",
+      "supporting_positioning": "Engineering expertise supported by dedicated digital workflows.",
+      "scope_heading": "Scope of services",
+      "deliverables_heading": "Typical deliverables",
       "cta_primary": "Discuss Your Project",
       "cta_secondary": "Explore All BIM Services",
       "services": [
         {
           "id": "modeling_development",
-          "title": "BIM Modeling & Development",
-          "description": "Develop, refine and update BIM models using project documentation, existing model files and agreed information requirements.",
+          "title": "BIM Modeling",
+          "description": "Architectural, structural and MEP model development based on project documentation and information requirements.",
           "scope": [
-            "BIM model development and updates",
-            "Revit-based modeling workflows",
-            "Discipline-specific and multidisciplinary model support",
-            "Model information organization"
+            "Discipline-specific BIM modeling",
+            "Revit model development",
+            "Scan-to-BIM and CAD-to-BIM",
+            "Model updates and information enrichment"
           ],
           "deliverables": [
-            "Updated BIM model files",
-            "Structured model information",
-            "Agreed model outputs and documentation"
+            "RVT and IFC models",
+            "Structured model data",
+            "Model-based drawings"
           ]
         },
         {
           "id": "coordination_clash",
           "title": "BIM Coordination & Clash Detection",
-          "description": "Support multidisciplinary project teams through federated model review, clash identification, coordination checks and structured issue reporting.",
+          "description": "Coordination of discipline models and technical interfaces at project level.",
           "scope": [
-            "Federated model coordination",
-            "Clash detection and interference review",
-            "Coordination issue identification",
-            "Multidisciplinary review support"
+            "Discipline and overall BIM coordination",
+            "Federated model review",
+            "Clash detection and issue tracking",
+            "CDE-based coordination workflows"
           ],
           "deliverables": [
-            "Coordination findings",
-            "Clash or issue reports",
-            "Reviewed models and agreed coordination outputs"
+            "Federated coordination models",
+            "Clash reports and BCF issues",
+            "Coordination records"
           ]
         },
         {
           "id": "model_qa_validation",
-          "title": "BIM Model QA & Information Validation",
-          "description": "Review model structure, parameters, classifications and information consistency against agreed project requirements.",
+          "title": "Model Quality Assurance",
+          "description": "Systematic verification of geometric and information quality against agreed project requirements.",
           "scope": [
-            "Model QA/QC",
-            "Parameter consistency checks",
-            "Naming and classification review",
-            "Information requirements validation"
+            "Geometry and parameter checks",
+            "Classification and naming checks",
+            "EIR and BEP requirements review",
+            "IFC data verification"
           ],
           "deliverables": [
-            "Model review findings",
-            "Information validation reports",
-            "Recommended corrections or agreed QA outputs"
+            "Model QA/QC reports",
+            "Nonconformity records",
+            "Correction recommendations"
           ]
         },
         {
           "id": "documentation_delivery",
-          "title": "BIM Documentation & Digital Delivery",
-          "description": "Prepare structured model outputs and BIM-related documentation to support coordinated project delivery and handover.",
+          "title": "Documentation & Digital Handover",
+          "description": "Preparation of coordinated technical documentation and structured information packages.",
           "scope": [
-            "BIM deliverable preparation",
-            "Model-based documentation",
-            "Output organization",
-            "Digital handover coordination"
+            "Model-based drawings and schedules",
+            "Information extraction",
+            "Deliverable package preparation",
+            "Digital handover support"
           ],
           "deliverables": [
-            "Agreed model and documentation packages",
-            "Structured information exports",
-            "Project-specific digital handover files"
+            "Drawings and schedules",
+            "RVT, IFC and agreed exports",
+            "Structured handover packages"
           ]
         }
       ]
     },
     "deploymentModels": {
-      "eyebrow": "HOW pyBIM DELIVERS",
-      "heading": "The Right Expertise. Assembled Around Your Project.",
-      "description": "We organize BIM specialists around each project's technical requirements, support suitable tasks with in-house automation, and keep technical oversight and quality review in the hands of our engineering team.",
-      "diagram_aria_label": "pyBIM Engineering Delivery Network: Connected diagram showing Project Requirements feeding into pyBIM Coordinated Delivery supported by Flexible Engineering, In-House Automation, and Human Quality Review to produce Reviewed BIM Deliverables.",
+      "eyebrow": "HOW pyBIM WORKS",
+      "heading": "Specialist expertise. Coordinated BIM delivery.",
+      "description": "We organize BIM specialists according to the disciplines, information requirements and delivery needs of each project. Technical coordination, purpose-built automation and engineering quality reviews support the work from model development to digital handover.",
+      "diagram_aria_label": "Engineering delivery diagram connecting project requirements, BIM specialists, coordinated execution, automation and technical quality reviews to reviewed BIM deliverables.",
       "input": {
-        "label": "PROJECT INPUT",
+        "label": "PROJECT REQUIREMENTS",
         "title": "Your Project Requirements",
-        "supporting": "Scope · Disciplines · Deliverables",
-        "description": "Project objectives, available documentation, relevant BIM disciplines, and agreed delivery requirements define the starting point."
+        "supporting": "Scope · Disciplines · Information Requirements",
+        "description": "Project documentation, information requirements, relevant disciplines and agreed delivery milestones define the scope of our BIM services."
       },
       "center": {
         "label": "pyBIM ENGINEERING",
-        "title": "pyBIM Coordinated Delivery",
-        "supporting": "Engineering-led project execution",
-        "description": "We assemble suitable BIM expertise, coordinate the agreed work, and use in-house automation where it adds practical value.",
+        "title": "Coordinated BIM Delivery",
+        "supporting": "Specialist modeling · BIM coordination",
+        "description": "We organize the required BIM specialists, coordinate multidisciplinary models and execute the agreed technical services within the project's information management framework.",
         "capabilities": [
           {
             "id": "flexible_engineering",
-            "tag": "LIQUID TEAM APPROACH",
-            "title": "Flexible Engineering Capacity",
-            "description": "A project-fit mix of BIM specialists and technical disciplines, organized around the agreed scope."
+            "tag": "BIM SPECIALISTS",
+            "title": "Project-Specific Engineering Expertise",
+            "description": "Architectural, structural and MEP modeling specialists and BIM coordinators are organized according to the project's technical requirements and delivery needs."
           },
           {
             "id": "automation",
-            "tag": "IN-HOUSE TOOLING",
-            "title": "Purpose-Built Automation",
-            "description": "Revit API, Python and C# tools support suitable repetitive and data-intensive tasks where appropriate."
+            "tag": "IN-HOUSE TOOLS",
+            "title": "Engineering Automation",
+            "description": "Revit API, Python and C# tools support repetitive modeling, data processing and rule-based verification tasks."
           },
           {
             "id": "quality_review",
-            "tag": "HUMAN OVERSIGHT",
-            "title": "Human-Led Quality Review",
-            "description": "Technical checks, model coordination and deliverable review remain under engineering responsibility."
+            "tag": "TECHNICAL QUALITY CONTROL",
+            "title": "Engineering Quality Review",
+            "description": "BIM specialists review model geometry, information consistency and deliverables against agreed project requirements."
           }
         ]
       },
       "output": {
-        "label": "DELIVERY OUTPUT",
+        "label": "PROJECT DELIVERABLES",
         "title": "Reviewed BIM Deliverables",
-        "supporting": "Models · Documentation · Coordination Outputs",
-        "description": "Model files and supporting project documentation are reviewed and prepared according to the agreed delivery scope."
+        "supporting": "Models · Documentation · Coordination",
+        "description": "Reviewed models, technical documentation and coordination records are prepared according to the agreed scope and delivery requirements."
       },
-      "supporting_statement": "Flexible by design. Accountable in delivery."
+      "supporting_statement": "Project-specific expertise. Coordinated execution. Technical accountability."
     },
     "executionPipeline": {
-      "eyebrow": "ENGINEERING OUTPUTS",
-      "heading": "Inside a BIM Deliverable.",
-      "description": "Explore a conceptual BIM model to see how geometry, coordination review, and structured model information come together during engineering delivery.",
+      "eyebrow": "BIM MODEL INSPECTION",
+      "heading": "Understanding BIM deliverables.",
+      "description": "Explore how model geometry, multidisciplinary coordination and structured information are reviewed throughout BIM project delivery. This interactive illustration presents three key aspects of technical model verification.",
       "viewer": {
-        "header": "BIM Evidence Studio",
-        "status": "Illustrative Engineering Demonstration",
-        "disclosure": "Conceptual BIM illustration — not a client project or an actual Revit model.",
-        "datums_label": "ISO 19650 ELEVATION DATUMS",
-        "quick_inspect_label": "SELECT INSPECTION FOCUS",
+        "header": "BIM Inspection Studio",
+        "status": "Illustrative Model",
+        "disclosure": "Conceptual BIM illustration for demonstration purposes. Not a client project, an actual Revit model or a certified engineering assessment.",
+        "datums_label": "MODEL LEVEL DATUMS",
+        "quick_inspect_label": "SELECT INSPECTION TOPIC",
         "check_prefix": "CHECK",
         "annotations": {
           "level_roof": "ROOF LEVEL",
@@ -162,7 +162,10 @@
           "level_base": "BASE LEVEL",
           "interface_tag": "INTERFACE 01",
           "clearance_check": "CLEARANCE CHECK",
-          "qa_verified": "QA VERIFIED"
+          "qa_verified": "DATA QA",
+          "dimension_label": "Dim.",
+          "material_label": "Material",
+          "fire_rating_label": "Fire resistance"
         }
       },
       "cta": {
@@ -172,20 +175,20 @@
       "visual": {
         "mode": "schematic",
         "image": null,
-        "image_alt": "Conceptual isometric BIM model schematic showing levels, columns, MEP routing, and QA data callouts",
-        "source_note": "pyBIM Conceptual Architecture Engine v1"
+        "image_alt": "Conceptual isometric BIM schematic showing building levels, structural columns, MEP routing and illustrative IFC property information.",
+        "source_note": "pyBIM conceptual BIM illustration"
       },
       "topics": [
         {
           "id": "geometry",
           "title": "Model Geometry",
           "tag": "LEVELS & STRUCTURE",
-          "callout": "Floor Slabs · Structural Grid · Spatial Volumes",
-          "description": "Explore the spatial organization of structural elements, levels, and model geometry in a conceptual BIM representation.",
+          "callout": "Levels · Structural Grid · Geometry",
+          "description": "Inspect the spatial organization of building elements, level datums and structural geometry within a conceptual BIM model.",
           "details": [
-            "Multi-level floor slab plates at defined elevations (L01–L03)",
-            "Extruded structural column grid maintaining load alignment",
-            "Spatial building envelope volume with isometric coordinate fidelity"
+            "Floor slabs at defined model elevations.",
+            "Structural column positions and grid consistency.",
+            "Spatial relationships and geometric organization of model elements."
           ],
           "hotspot": {
             "x": 33,
@@ -195,13 +198,13 @@
         {
           "id": "coordination",
           "title": "Coordination Review",
-          "tag": "INTERFACE INSPECTION",
-          "callout": "MEP Routing · Multidisciplinary Interface Marker",
-          "description": "Inspect an illustrative interface between building elements and engineering systems, highlighting an example issue for multidisciplinary review.",
+          "tag": "INTERFACE CHECK",
+          "callout": "MEP Routing · Clash Detection",
+          "description": "Examine an illustrative interface between structural elements and building services to understand how coordination issues are identified and reviewed.",
           "details": [
-            "Mechanical conduit routing traversing structural bays",
-            "Illustrative clearance inspection marker at service interface",
-            "Multi-discipline coordination review point for engineering oversight"
+            "MEP routing through structural bays.",
+            "Clearance and potential interference checks between disciplines.",
+            "Coordination issue review and identification of required actions."
           ],
           "hotspot": {
             "x": 48,
@@ -212,12 +215,12 @@
           "id": "information",
           "title": "Information QA",
           "tag": "DATA VERIFICATION",
-          "callout": "Classification Schema · Property Sets · QA Audit",
-          "description": "See how model properties, classifications, and information checks contribute to structured BIM deliverables.",
+          "callout": "IFC Classes · Properties · Requirements",
+          "description": "Explore how model properties and structured information are reviewed against project-specific information requirements, including the applicable EIR and BEP.",
           "details": [
-            "Semantic IFC property classification schema (IfcColumn / IfcSlab)",
-            "Structured material specifications and performance parameters",
-            "Engineering deliverable verification prior to release"
+            "IFC entity classes and associated property sets.",
+            "Material, dimensional and performance-related information.",
+            "Information completeness and consistency checks before delivery."
           ],
           "hotspot": {
             "x": 67,
@@ -225,320 +228,323 @@
           }
         }
       ],
-      "diagram_aria_label": "Interactive BIM Evidence Studio: Isometric multi-level conceptual building model demonstrating geometry, coordination review, and information QA."
+      "diagram_aria_label": "Interactive conceptual BIM model illustrating model geometry, multidisciplinary coordination and information quality checks."
     },
     "systemBenchmarks": {
-      "eyebrow": "YOUR PROJECT, OUR PROCESS",
-      "heading": "From Your Brief to BIM Delivery.",
-      "description": "A structured approach to defining your project scope, coordinating engineering work, reviewing outputs, and preparing BIM deliverables around your requirements.",
-      "process_note": "A typical engagement framework — adapted to each project's scope and requirements.",
+      "eyebrow": "OUR BIM DELIVERY PROCESS",
+      "heading": "From project requirements to BIM delivery.",
+      "description": "A structured engineering workflow that defines the scope, responsibilities, information requirements and deliverables before execution, with coordinated modeling and technical quality reviews throughout the engagement.",
+      "process_note": "The workflow is adapted to the agreed scope and requirements of each project.",
       "output_label": "TYPICAL OUTPUT",
       "stages": [
         {
           "id": "discuss",
-          "label": "DISCUSS",
-          "title": "Start with your brief.",
-          "description": "Share your project objectives, available models or drawings, technical requirements, and the type of BIM support you need.",
-          "output": "Project enquiry and initial requirements"
+          "label": "REQUIREMENTS",
+          "title": "Understand your project.",
+          "description": "Review your project objectives, available drawings and models, required BIM disciplines, information requirements and delivery milestones.",
+          "output": "Initial project requirements"
         },
         {
           "id": "define",
-          "label": "DEFINE",
-          "title": "Agree on the scope.",
-          "description": "Clarify the required disciplines, project responsibilities, model expectations, deliverables, and review criteria before execution.",
-          "output": "Defined scope and deliverables"
+          "label": "SCOPE",
+          "title": "Define the engineering scope.",
+          "description": "Agree on services, responsibilities, deliverables and review criteria, considering ISO 19650 and applicable EIR and BEP requirements.",
+          "output": "Agreed scope and delivery plan"
         },
         {
           "id": "develop",
-          "label": "DEVELOP",
-          "title": "Build and coordinate.",
-          "description": "Our engineering team undertakes the agreed BIM modeling, coordination, and information-management activities, supported by internal tools where appropriate.",
-          "output": "Developed models and coordinated outputs"
+          "label": "EXECUTION",
+          "title": "Develop and coordinate.",
+          "description": "Perform discipline-specific BIM modeling, multidisciplinary coordination and information checks within the agreed project CDE. Apply engineering automation to suitable tasks.",
+          "output": "Developed models and coordination records"
         },
         {
           "id": "handover",
           "label": "HANDOVER",
-          "title": "Review and deliver.",
-          "description": "Review the agreed outputs against project requirements and prepare the model files, supporting documentation, and delivery package.",
+          "title": "Verify and deliver.",
+          "description": "Review model geometry, information consistency and documentation against the agreed requirements before preparing the digital delivery package.",
           "output": "Reviewed BIM deliverables"
         }
       ],
-      "closing_statement": "Your requirements define the workflow.",
+      "closing_statement": "A defined scope, coordinated execution and documented technical reviews.",
       "cta": {
         "label": "Discuss Your BIM Project",
         "href": "/contact#audit"
       },
-      "blueprint_aria_label": "Project Delivery Blueprint: Four-stage engagement process from project brief to BIM delivery."
+      "blueprint_aria_label": "Four-stage BIM delivery process covering project requirements, scope definition, coordinated execution and digital handover."
     },
     "coreArchitects": {
-      "eyebrow": "BEYOND TODAY'S BIM WORKFLOWS",
-      "heading": "The Next Layer of BIM Is Taking Shape.",
-      "description": "Alongside our engineering services, we're developing proprietary BIM automation technology and exploring future private AI workflows. Each initiative follows its own development and evaluation process.",
+      "eyebrow": "TECHNOLOGY DEVELOPMENT",
+      "heading": "Engineering expertise. Evolving digital capabilities.",
+      "description": "BIM engineering services are the core of our business. Alongside project delivery, we develop proprietary technologies to support the future of BIM automation, cloud-based workflows and private AI.",
       "phase2": {
         "label": "PHASE II",
-        "status": "CONTROLLED PRIVATE TESTING",
+        "status": "70% DEVELOPMENT PROGRESS",
         "title": "pyBIM Cloud Connect",
-        "positioning": "Connected automation for BIM teams.",
-        "description": "We're developing a Revit-connected automation environment designed to make selected engineering workflows and reusable tools more accessible to BIM teams. Development and evaluation continue in controlled private settings.",
+        "positioning": "Revit automation and cloud-based BIM workflows.",
+        "description": "pyBIM Cloud Connect is being developed to connect Revit automation with cloud-based management of BIM workflows. The platform is currently undergoing internal development and private evaluation and is not yet generally available.",
         "metadata": [
           {
             "label": "CURRENT STAGE",
-            "value": "Private evaluation"
+            "value": "Development and private evaluation"
           },
           {
-            "label": "INDICATIVE RELEASE WINDOW",
-            "value": "Q2–Q4 2027"
+            "label": "TARGET COMMERCIAL RELEASE",
+            "value": "Q4 2027"
           }
         ],
-        "timing_note": "Target timing is indicative and subject to development, integration testing, reliability and security review.",
+        "timing_note": "The Q4 2027 release target remains subject to final integration, reliability and security validation.",
         "cta": {
-          "label": "Apply for Private Access",
+          "label": "Request Private Access",
           "href": "/contact#priority-queue"
         },
-        "qualification": "Applications are reviewed individually. Submission does not guarantee access or acceptance."
+        "qualification": "Applications are reviewed individually. Access is not guaranteed."
       },
       "phase3": {
-        "eyebrow": "RESEARCH HORIZON",
+        "eyebrow": "FUTURE RESEARCH & DEVELOPMENT",
         "label": "PHASE III",
-        "status": "ACTIVE R&D",
-        "title": "Private AI Infrastructure",
-        "description": "Exploratory work into private AI environments and human-supervised engineering workflows, with deployment approaches and potential applications subject to ongoing research and technical validation.",
-        "availability_note": "Research-stage initiative. No public release date announced."
+        "status": "30% SHARED FOUNDATIONS",
+        "title": "Sovereign Enterprise Edge AI",
+        "description": "Research into private, on-premises AI infrastructure for engineering workflows. The current 30% progress reflects technological foundations shared with Phase II. Dedicated development will begin after Phase II is completed and fully validated.",
+        "availability_note": "Not commercially available. No release date announced."
       }
     },
     "strategicEcosystem": {
-      "eyebrow": "WHO WE SUPPORT",
-      "heading": "For the Teams That Make Projects Happen.",
-      "description": "pyBIM provides BIM engineering support adapted to the working needs of architecture practices, engineering consultancies, and construction delivery teams.",
+      "eyebrow": "OUR CLIENTS",
+      "heading": "BIM expertise across architecture, engineering and construction.",
+      "description": "We work alongside architecture practices, engineering consultancies and construction companies, providing specialist BIM services adapted to their technical responsibilities, project requirements and delivery objectives.",
       "audiences": [
         {
           "id": "architecture",
           "display": "Architecture.",
           "name": "Architecture Studios",
-          "description": "BIM model development, model updates, and documentation aligned with design information and agreed project requirements.",
-          "capability_line": "Model Development · BIM Documentation"
+          "description": "We support architecture teams with BIM model development, design revisions, model-based drawings and structured information, helping translate architectural design into coordinated digital deliverables.",
+          "capability_line": "Architectural BIM Modeling · Technical Documentation"
         },
         {
           "id": "engineering",
           "display": "Engineering.",
           "name": "Engineering Consultancies",
-          "description": "Discipline-specific model support, multidisciplinary coordination, and structured model information review.",
-          "capability_line": "Coordination · Model QA · Technical Information"
+          "description": "We support engineering teams with structural and MEP modeling, discipline and multidisciplinary BIM coordination, clash detection, technical information checks and customized engineering automation.",
+          "capability_line": "Structural & MEP Modeling · BIM Coordination · Model QA"
         },
         {
           "id": "construction",
           "display": "Construction.",
-          "name": "Contractors & Delivery Teams",
-          "description": "Coordination reviews, model-based documentation, and structured BIM deliverables aligned with the agreed project scope.",
-          "capability_line": "Coordination Reviews · Digital Deliverables"
+          "name": "Contractors & Construction Teams",
+          "description": "We support construction teams with model coordination, interference reviews, quantity extraction and technical documentation, helping prepare coordinated BIM information for construction and digital handover.",
+          "capability_line": "Construction Coordination · Model-Based Documentation"
         }
       ],
-      "closing_statement": "Different project requirements. A collaboration model adapted to your scope."
+      "closing_statement": "Specialist BIM services adapted to your discipline, project scope and delivery requirements."
     },
     "finalProjectCta": {
-      "badge": "BIM ENGINEERING · PROJECT DELIVERY",
-      "headline": "Ready to Move Your BIM Project Forward?",
-      "desc": "Whether you're developing BIM models, coordinating disciplines, or preparing a digital handover, pyBIM provides focused engineering support tailored to your project's scope. Our specialists combine established BIM practices with in-house automation where it adds value.",
+      "badge": "YOUR NEXT BIM PROJECT",
+      "headline": "Let's work on your BIM project.",
+      "desc": "From individual discipline models to multidisciplinary BIM coordination, pyBIM provides the specialist engineering support your project requires. We define the scope together, organize the appropriate expertise and prepare deliverables according to your project requirements.",
       "commitments": [
-        "BIM modeling, multidisciplinary coordination, and model QA",
-        "Flexible engineering expertise matched to project requirements",
-        "Structured BIM deliverables with human-led quality review"
+        "Specialist architectural, structural and MEP BIM services",
+        "Discipline and overall BIM coordination",
+        "Structured deliverables and technical quality reviews"
       ],
-      "cardBadge": "PROJECT ENQUIRY · BIM SERVICES",
-      "cardTitle": "Let's Define Your Project Scope.",
-      "cardDesc": "Tell us about your project, the disciplines involved, available drawings or models, and the deliverables you need. We'll review the information and discuss suitable next steps.",
-      "cta": "OPEN PROJECT ENQUIRY FORM",
-      "securityNotice": "Need an NDA? Confidentiality arrangements can be discussed before sharing sensitive project files.",
+      "cardBadge": "PROJECT INQUIRY",
+      "cardTitle": "Tell us about your project.",
+      "cardDesc": "Share your project objectives, required disciplines, available documentation and expected deliverables. We will review your requirements and discuss the appropriate scope of services and next steps.",
+      "cta": "OPEN PROJECT INQUIRY FORM",
+      "securityNotice": "An NDA can be agreed before sharing confidential project documentation.",
       "locationNotice": "Padua, Italy"
     }
   },
   "it": {
     "hero": {
-      "badge": "INGEGNERIA BIM · CONSEGNA PROGETTUALE",
-      "title_main": "Ingegneria BIM che Risponde con Precisione.",
-      "title_highlight": "Tecnologia che Fa Progredire i Progetti.",
-      "description": "pyBIM supporta i team AEC con modellazione BIM, coordinamento modelli, controllo qualità e consegna digitale strutturata. I nostri specialisti uniscono pratiche BIM consolidate ad automazione Revit interna e flussi assistiti da intelligenza artificiale mirati.",
-      "cta_primary": "Discuti il Tuo Progetto BIM",
-      "cta_secondary": "Esplora i Servizi BIM",
-      "capability_line": "Modellazione BIM · Coordinamento · Model QA · Consegna Digitale",
+      "badge": "INGEGNERIA BIM · COORDINAMENTO MULTIDISCIPLINARE",
+      "title_main": "Servizi di ingegneria BIM.",
+      "title_highlight": "Dalla modellazione alla consegna del progetto.",
+      "description": "pyBIM affianca studi di architettura, società di ingegneria e imprese di costruzione con servizi di modellazione BIM specialistica, coordinamento multidisciplinare, verifica dei modelli e produzione di elaborati digitali. La progettazione computazionale e l'automazione personalizzata di Revit integrano le nostre competenze nelle diverse fasi del progetto.",
+      "cta_primary": "Parliamo del vostro progetto BIM",
+      "cta_secondary": "I nostri servizi",
+      "capability_line": "UNI 11337 · UNI EN ISO 19650 · openBIM / IFC",
       "schematic": {
-        "badge": "Pipeline di Consegna BIM",
-        "tag": "pyBIM // ARCHITETTURA",
-        "node1_title": "Modellazione & Sviluppo BIM",
-        "node1_badge": "LOD 300–400",
-        "node1_desc": "Creazione di modelli architettonici e MEP multidisciplinari con schemi informativi strutturati.",
-        "node2_title": "Coordinamento & Audit Clash",
-        "node2_badge": "ISO 19650",
-        "node2_desc": "Matrici di risoluzione automatizzata dei conflitti tra discipline in ambienti CDE condivisi.",
-        "node3_title": "Model QA & Consegna Digitale",
-        "node3_badge": "VERIFICATO",
-        "node3_desc": "Audit automatizzato dello stato del modello, verifica completezza parametri e conformità IFC.",
-        "footer_label": "Standard di Consegna",
-        "footer_val": "OpenBIM · IFC4 · Revit API"
+        "badge": "Flusso di Consegna BIM",
+        "tag": "pyBIM // INGEGNERIA",
+        "node1_title": "Modellazione BIM multidisciplinare",
+        "node1_badge": "SU SPECIFICA",
+        "node1_desc": "Modelli architettonici, strutturali e impiantistici sviluppati secondo i requisiti informativi del progetto.",
+        "node2_title": "Coordinamento BIM e verifica delle interferenze",
+        "node2_badge": "UNI 11337",
+        "node2_desc": "Coordinamento dei modelli federati, verifica delle interferenze e gestione delle criticità nell'ACDat del cliente.",
+        "node3_title": "Verifica dei modelli e consegna digitale",
+        "node3_badge": "QA / QC",
+        "node3_desc": "Controllo della qualità dei modelli, verifica dei parametri e produzione di file IFC secondo i requisiti del progetto.",
+        "footer_label": "Riferimenti Tecnici",
+        "footer_val": "openBIM · IFC · Revit API"
       }
     },
     "paradigmShift": {
       "badge": "SERVIZI DI INGEGNERIA BIM",
-      "section_title": "Servizi BIM, Strutturati Intorno al Tuo Progetto.",
-      "section_subtitle": "Dallo sviluppo di modelli BIM e coordinamento multidisciplinare alla validazione informativa e deliverable digitali, pyBIM fornisce servizi ingegneristici su misura per i vostri requisiti di progetto.",
-      "supporting_positioning": "Consegna guidata dall'ingegneria, supportata da flussi di lavoro digitali dedicati.",
-      "scope_heading": "Ambito Tipico",
-      "deliverables_heading": "Deliverable Tipici",
-      "cta_primary": "Discuti il Tuo Progetto",
-      "cta_secondary": "Esplora Tutti i Servizi BIM",
+      "section_title": "Servizi BIM specialistici per ogni fase del progetto.",
+      "section_subtitle": "Dalla modellazione disciplinare al coordinamento multidisciplinare, fino alla verifica dei modelli e alla consegna digitale, affianchiamo i gruppi di progettazione con prestazioni tecniche e consegne definite in funzione dei requisiti informativi.",
+      "supporting_positioning": "Competenze ingegneristiche supportate da flussi di lavoro digitali dedicati.",
+      "scope_heading": "Ambito delle prestazioni",
+      "deliverables_heading": "Elaborati e consegne",
+      "cta_primary": "Parliamo del vostro progetto",
+      "cta_secondary": "Tutti i servizi BIM",
       "services": [
         {
           "id": "modeling_development",
-          "title": "Modellazione & Sviluppo BIM",
-          "description": "Sviluppare, perfezionare e aggiornare modelli BIM partendo dalla documentazione di progetto, file di modello esistenti e requisiti informativi concordati.",
+          "title": "Modellazione BIM specialistica",
+          "description": "Sviluppo di modelli architettonici, strutturali e impiantistici sulla base della documentazione e dei requisiti informativi del progetto.",
           "scope": [
-            "Sviluppo e aggiornamento di modelli BIM",
-            "Flussi di modellazione basati su Revit",
-            "Supporto a modelli specialistici e multidisciplinari",
-            "Organizzazione delle informazioni di modello"
+            "Modellazione BIM disciplinare",
+            "Sviluppo di modelli Revit",
+            "Scan-to-BIM e CAD-to-BIM",
+            "Aggiornamento e arricchimento informativo"
           ],
           "deliverables": [
-            "File di modello BIM aggiornati",
-            "Informazioni di modello strutturate",
-            "Elaborati grafici ed estrazioni concordate"
+            "Modelli RVT e IFC",
+            "Dati informativi strutturati",
+            "Elaborati grafici da modello"
           ]
         },
         {
           "id": "coordination_clash",
-          "title": "Coordinamento BIM & Rilevamento Interferenze",
-          "description": "Supportare i team multidisciplinari attraverso revisione di modelli federati, individuazione dei clash, verifiche di coordinamento e reportistica strutturata delle problematiche.",
+          "title": "Coordinamento BIM e verifica delle interferenze",
+          "description": "Coordinamento dei modelli disciplinari e delle interfacce tecniche a livello di progetto.",
           "scope": [
-            "Coordinamento di modelli federati",
-            "Rilevamento interferenze e clash review",
-            "Identificazione delle problematiche di coordinamento",
-            "Supporto alle sessioni di revisione multidisciplinare"
+            "Coordinamento disciplinare e generale BIM",
+            "Verifica dei modelli federati",
+            "Verifica delle interferenze e gestione delle criticità",
+            "Coordinamento nell’ACDat del cliente"
           ],
           "deliverables": [
-            "Evidenze di coordinamento",
-            "Report di clash e anomalie",
-            "Modelli revisionati e output di coordinamento concordati"
+            "Modelli federati di coordinamento",
+            "Report delle interferenze e segnalazioni BCF",
+            "Verbali e registri di coordinamento"
           ]
         },
         {
           "id": "model_qa_validation",
-          "title": "Model QA & Validazione Informativa BIM",
-          "description": "Verificare struttura del modello, parametri, classificazioni e coerenza informativa rispetto ai requisiti di progetto concordati.",
+          "title": "Verifica dei modelli informativi",
+          "description": "Controllo sistematico della qualità geometrica e informativa secondo i requisiti concordati.",
           "scope": [
-            "QA/QC del modello",
-            "Verifiche di coerenza dei parametri",
-            "Revisione delle denominazioni e classificazioni",
-            "Validazione dei requisiti informativi"
+            "Verifica geometrica e dei parametri",
+            "Controllo di classificazioni e denominazioni",
+            "Verifica rispetto al CI e al pGI applicabile",
+            "Verifica dei dati IFC"
           ],
           "deliverables": [
-            "Esiti di revisione del modello",
-            "Report di validazione informativa",
-            "Correzioni raccomandate o output QA concordati"
+            "Rapporti di verifica dei modelli",
+            "Registri delle non conformità",
+            "Indicazioni per le correzioni"
           ]
         },
         {
           "id": "documentation_delivery",
-          "title": "Documentazione BIM & Consegna Digitale",
-          "description": "Predisporre output di modello strutturati e documentazione tecnica BIM a supporto di una consegna coordinata e del passaggio di consegne.",
+          "title": "Documentazione BIM e consegna digitale",
+          "description": "Predisposizione di elaborati tecnici coordinati e pacchetti informativi strutturati.",
           "scope": [
-            "Predisposizione dei deliverable BIM",
-            "Documentazione basata sul modello",
-            "Organizzazione delle esportazioni",
-            "Coordinamento della consegna digitale"
+            "Elaborati grafici e abachi da modello",
+            "Estrazione delle informazioni",
+            "Predisposizione dei pacchetti di consegna",
+            "Supporto alla consegna digitale"
           ],
           "deliverables": [
-            "Pacchetti di modelli e documentazione concordati",
-            "Esportazioni informative strutturate",
-            "File di consegna digitale specifici per il progetto"
+            "Elaborati grafici e abachi",
+            "Modelli RVT, IFC ed esportazioni concordate",
+            "Pacchetti informativi di consegna"
           ]
         }
       ]
     },
     "deploymentModels": {
       "eyebrow": "COME LAVORA pyBIM",
-      "heading": "Le Competenze Giuste. Organizzate Attorno al Tuo Progetto.",
-      "description": "Organizziamo specialisti BIM attorno ai requisiti tecnici di ciascun progetto, supportiamo i task idonei con automazioni interne e manteniamo la supervisione tecnica e il controllo qualità nelle mani del nostro team di ingegneria.",
-      "diagram_aria_label": "Rete di Erogazione Ingegneristica pyBIM: Diagramma connesso che mostra i Requisiti di Progetto convogliati nell'Erogazione Coordinata pyBIM, supportata da Capacità Flessibile, Automazione Interna e Revisione Umana della Qualità per produrre Deliverable BIM Revisionati.",
+      "heading": "Competenze specialistiche. Esecuzione BIM coordinata.",
+      "description": "Organizziamo le competenze dei nostri specialisti BIM in funzione delle discipline, dei requisiti informativi e delle esigenze di consegna di ciascun progetto. Il coordinamento tecnico, gli strumenti di automazione sviluppati internamente e le verifiche di qualità supportano le attività dalla modellazione alla consegna digitale.",
+      "diagram_aria_label": "Schema operativo che collega i requisiti del progetto, le competenze degli specialisti BIM, il coordinamento, l'automazione e le verifiche tecniche alla produzione degli elaborati BIM verificati.",
       "input": {
-        "label": "INPUT DI PROGETTO",
-        "title": "I Requisiti del Tuo Progetto",
-        "supporting": "Ambito · Discipline · Deliverable",
-        "description": "Obiettivi del progetto, documentazione disponibile, discipline BIM pertinenti e requisiti di consegna concordati definiscono il punto di partenza."
+        "label": "REQUISITI DI PROGETTO",
+        "title": "Requisiti informativi e tecnici",
+        "supporting": "Ambito · Discipline · Requisiti informativi",
+        "description": "La documentazione progettuale, il Capitolato Informativo (CI), ove previsto, le discipline coinvolte e le scadenze concordate definiscono l'ambito delle prestazioni BIM."
       },
       "center": {
         "label": "INGEGNERIA pyBIM",
-        "title": "Erogazione Coordinata pyBIM",
-        "supporting": "Esecuzione del progetto guidata dall'ingegneria",
-        "description": "Assembliamo le competenze BIM più idonee, coordiniamo il lavoro concordato e utilizziamo automazioni interne laddove apportano reale valore pratico.",
+        "title": "Esecuzione BIM coordinata",
+        "supporting": "Modellazione specialistica · Coordinamento BIM",
+        "description": "Organizziamo le competenze BIM necessarie, coordiniamo i modelli disciplinari ed eseguiamo le prestazioni tecniche concordate nel rispetto dei requisiti informativi applicabili al progetto.",
         "capabilities": [
           {
             "id": "flexible_engineering",
-            "tag": "APPROCCIO LIQUID TEAM",
-            "title": "Capacità Ingegneristica Flessibile",
-            "description": "Un mix su misura di specialisti BIM e discipline tecniche, organizzato attorno all'ambito concordato."
+            "tag": "SPECIALISTI BIM",
+            "title": "Competenze tecniche su misura",
+            "description": "Specialisti della modellazione architettonica, strutturale e impiantistica e figure di coordinamento BIM vengono organizzati secondo le esigenze tecniche del progetto."
           },
           {
             "id": "automation",
-            "tag": "TOOLING INTERNO",
-            "title": "Automazione Mirata",
-            "description": "Strumenti Revit API, Python e C# supportano task ripetitivi e ad alta intensità di dati dove opportuno."
+            "tag": "STRUMENTI INTERNI",
+            "title": "Automazione dei processi BIM",
+            "description": "Strumenti basati su Revit API, Python e C# supportano la modellazione ripetitiva, l'elaborazione dei dati e le verifiche basate su regole."
           },
           {
             "id": "quality_review",
-            "tag": "SUPERVISIONE UMANA",
-            "title": "Revisione della Qualità Guidata dall'Uomo",
-            "description": "Controlli tecnici, coordinamento dei modelli e revisione degli elaborati rimangono sotto responsabilità ingegneristica."
+            "tag": "CONTROLLO QUALITÀ",
+            "title": "Verifica tecnica dei modelli",
+            "description": "Gli specialisti BIM verificano la geometria, la coerenza informativa dei modelli e gli elaborati rispetto ai requisiti concordati."
           }
         ]
       },
       "output": {
-        "label": "OUTPUT DI CONSEGNA",
-        "title": "Deliverable BIM Revisionati",
-        "supporting": "Modelli · Documentazione · Elaborati di Coordinamento",
-        "description": "I file di modello e la documentazione tecnica a supporto vengono revisionati e preparati secondo l'ambito di fornitura concordato."
+        "label": "ELABORATI DI PROGETTO",
+        "title": "Modelli ed elaborati verificati",
+        "supporting": "Modelli · Documentazione · Coordinamento",
+        "description": "I modelli verificati, la documentazione tecnica e gli elaborati di coordinamento vengono predisposti secondo le prestazioni e le modalità di consegna concordate."
       },
-      "supporting_statement": "Flessibile nella struttura. Responsabile nella consegna."
+      "supporting_statement": "Competenze dedicate. Esecuzione coordinata. Responsabilità tecnica."
     },
     "executionPipeline": {
-      "eyebrow": "OUTPUT INGEGNERISTICI",
-      "heading": "All'Interno di un Deliverable BIM.",
-      "description": "Esplora un modello BIM concettuale per osservare come geometria, revisione del coordinamento e informazioni strutturate del modello convergono durante la consegna ingegneristica.",
+      "eyebrow": "VERIFICA DEI MODELLI BIM",
+      "heading": "La qualità degli elaborati BIM.",
+      "description": "Scoprite come la geometria dei modelli, il coordinamento multidisciplinare e le informazioni vengono verificati durante lo sviluppo del progetto BIM. Questa rappresentazione interattiva illustra tre aspetti fondamentali della verifica dei modelli informativi.",
       "viewer": {
-        "header": "BIM Evidence Studio",
-        "status": "Dimostrazione Ingegneristica Illustrativa",
-        "disclosure": "Illustrazione BIM concettuale — non costituisce un progetto cliente né un modello Revit effettivo.",
-        "datums_label": "QUOTE DI ELEVAZIONE ISO 19650",
-        "quick_inspect_label": "SELEZIONA FOCUS DI ISPEZIONE",
+        "header": "Verifica del modello BIM",
+        "status": "Modello illustrativo",
+        "disclosure": "Rappresentazione BIM concettuale a scopo dimostrativo. Non costituisce un progetto di un cliente, un modello Revit effettivo o una verifica ingegneristica certificata.",
+        "datums_label": "QUOTE ALTIMETRICHE",
+        "quick_inspect_label": "SELEZIONA IL TIPO DI VERIFICA",
         "check_prefix": "VERIFICA",
         "annotations": {
-          "level_roof": "LIVELLO COPERTURA",
-          "level_mid": "LIVELLO INTERMEDIO",
-          "level_base": "LIVELLO BASE",
+          "level_roof": "COPERTURA",
+          "level_mid": "PIANO INTERMEDIO",
+          "level_base": "PIANO BASE",
           "interface_tag": "INTERFACCIA 01",
-          "clearance_check": "VERIFICA INTERFERENZA",
-          "qa_verified": "QA VERIFICATO"
+          "clearance_check": "INTERFERENZE",
+          "qa_verified": "VERIFICA DATI",
+          "dimension_label": "Dim.",
+          "material_label": "Materiale",
+          "fire_rating_label": "Resistenza al fuoco"
         }
       },
       "cta": {
-        "label": "Discuti il Tuo Progetto BIM",
+        "label": "Parliamo del vostro progetto BIM",
         "href": "/contact#audit"
       },
       "visual": {
         "mode": "schematic",
         "image": null,
-        "image_alt": "Schema concettuale isometrico di modello BIM che illustra livelli, pilastri, percorsi MEP e callout dati di QA",
-        "source_note": "pyBIM Conceptual Architecture Engine v1"
+        "image_alt": "Schema BIM isometrico concettuale con livelli, pilastri strutturali, tracciati impiantistici ed esempi di proprietà IFC.",
+        "source_note": "Rappresentazione BIM concettuale pyBIM"
       },
       "topics": [
         {
           "id": "geometry",
-          "title": "Geometria del Modello",
+          "title": "Geometria del modello",
           "tag": "LIVELLI E STRUTTURE",
-          "callout": "Solai di Piano · Griglia Strutturale · Volumi Spaziali",
-          "description": "Esplora l'organizzazione spaziale di elementi strutturali, livelli e geometria del modello in una rappresentazione BIM concettuale.",
+          "callout": "Quote · Griglia strutturale · Geometria",
+          "description": "Esaminate l'organizzazione spaziale degli elementi costruttivi, le quote altimetriche e la geometria strutturale di un modello BIM concettuale.",
           "details": [
-            "Solai di piano multilivello a quote definite (L01–L03)",
-            "Griglia pilastri strutturali per l'allineamento dei carichi",
-            "Volume dell'involucro edilizio con fedeltà di coordinate isometriche"
+            "Solai modellati a quote altimetriche definite.",
+            "Posizionamento dei pilastri e coerenza della griglia strutturale.",
+            "Relazioni spaziali e organizzazione geometrica degli elementi."
           ],
           "hotspot": {
             "x": 33,
@@ -547,14 +553,14 @@
         },
         {
           "id": "coordination",
-          "title": "Revisione del Coordinamento",
-          "tag": "ISPEZIONE INTERFACCIA",
-          "callout": "Percorso MEP · Marker Interfaccia Multidisciplinare",
-          "description": "Esamina un'interfaccia illustrativa tra elementi costruttivi e impianti, evidenziando un esempio per la revisione multidisciplinare.",
+          "title": "Verifica del coordinamento",
+          "tag": "VERIFICA INTERFERENZE",
+          "callout": "Tracciati impiantistici · Coordinamento",
+          "description": "Esaminate un'interfaccia esemplificativa tra elementi strutturali e impianti per comprendere come vengono individuate e analizzate le criticità di coordinamento.",
           "details": [
-            "Tracciato impiantistico MEP che attraversa le campate strutturali",
-            "Marker illustrativo di verifica interferenza all'interfaccia impiantistica",
-            "Punto di revisione del coordinamento per la supervisione ingegneristica"
+            "Tracciati impiantistici attraverso le campate strutturali.",
+            "Verifica degli spazi liberi e delle potenziali interferenze tra discipline.",
+            "Analisi delle criticità di coordinamento e individuazione delle azioni necessarie."
           ],
           "hotspot": {
             "x": 48,
@@ -563,14 +569,14 @@
         },
         {
           "id": "information",
-          "title": "QA delle Informazioni",
-          "tag": "VERIFICA DATI",
-          "callout": "Schema Classificazione · Property Set · Audit QA",
-          "description": "Scopri come proprietà del modello, classificazioni e verifiche informative contribuiscono a deliverable BIM strutturati.",
+          "title": "Verifica informativa",
+          "tag": "CONTROLLO INFORMAZIONI",
+          "callout": "Classi IFC · Proprietà · Requisiti",
+          "description": "Scoprite come le proprietà dei modelli e le informazioni strutturate vengono verificate rispetto ai requisiti informativi del progetto, al Capitolato Informativo (CI) e al pGI, ove applicabili.",
           "details": [
-            "Schema di classificazione semantica IFC (IfcColumn / IfcSlab)",
-            "Specifiche dei materiali strutturati e parametri prestazionali",
-            "Verifica dei deliverable ingegneristici prima del rilascio"
+            "Classi di entità IFC e relativi insiemi di proprietà.",
+            "Informazioni dimensionali, caratteristiche dei materiali e parametri prestazionali.",
+            "Verifica della completezza e della coerenza informativa prima della consegna."
           ],
           "hotspot": {
             "x": 67,
@@ -578,289 +584,289 @@
           }
         }
       ],
-      "diagram_aria_label": "BIM Evidence Studio Interattivo: Modello concettuale isometrico multilivello che dimostra geometria, revisione del coordinamento e QA delle informazioni."
+      "diagram_aria_label": "Modello BIM concettuale interattivo che illustra la geometria, il coordinamento multidisciplinare e la verifica delle informazioni."
     },
     "systemBenchmarks": {
-      "eyebrow": "IL TUO PROGETTO, IL NOSTRO PROCESSO",
-      "heading": "Dal Tuo Brief alla Consegna BIM.",
-      "description": "Un approccio strutturato per definire l'ambito del progetto, coordinare le attività ingegneristiche, revisionare gli output e predisporre i deliverable BIM attorno alle tue esigenze.",
-      "process_note": "Un quadro operativo tipico — adattato all'ambito e ai requisiti di ciascun progetto.",
-      "output_label": "OUTPUT TIPICO",
+      "eyebrow": "IL NOSTRO PROCESSO BIM",
+      "heading": "Dai requisiti di progetto alla consegna BIM.",
+      "description": "Un processo operativo strutturato che definisce prestazioni, responsabilità, requisiti informativi ed elaborati prima dell'esecuzione, integrando modellazione coordinata e verifiche tecniche durante lo svolgimento dell'incarico.",
+      "process_note": "Il processo viene adattato alle prestazioni concordate e ai requisiti di ciascun progetto.",
+      "output_label": "RISULTATO PREVISTO",
       "stages": [
         {
           "id": "discuss",
-          "label": "DISCUSSIONE",
-          "title": "Iniziamo dal tuo brief.",
-          "description": "Condividi gli obiettivi di progetto, i modelli o gli elaborati disponibili, i requisiti tecnici e la tipologia di supporto BIM richiesta.",
-          "output": "Richiesta di progetto e requisiti iniziali"
+          "label": "REQUISITI",
+          "title": "Analisi delle esigenze di progetto.",
+          "description": "Esaminiamo gli obiettivi, gli elaborati e i modelli disponibili, le discipline BIM coinvolte, i requisiti informativi e le scadenze di consegna.",
+          "output": "Requisiti iniziali del progetto"
         },
         {
           "id": "define",
           "label": "DEFINIZIONE",
-          "title": "Concordiamo l'ambito.",
-          "description": "Definiamo le discipline richieste, le responsabilità di progetto, i requisiti dei modelli, i deliverable e i criteri di revisione prima dell'esecuzione.",
-          "output": "Ambito e deliverable definiti"
+          "title": "Definizione delle prestazioni.",
+          "description": "Concordiamo le prestazioni, le responsabilità, gli elaborati e i criteri di verifica, considerando UNI 11337, UNI EN ISO 19650, il CI e l'oGI o il pGI, ove applicabili.",
+          "output": "Prestazioni e piano delle consegne concordati"
         },
         {
           "id": "develop",
-          "label": "SVILUPPO",
+          "label": "ESECUZIONE",
           "title": "Modellazione e coordinamento.",
-          "description": "Il nostro team di ingegneri svolge le attività concordate di modellazione BIM, coordinamento e gestione informativa, supportato da strumenti interni ove opportuno.",
-          "output": "Modelli sviluppati e output coordinati"
+          "description": "Eseguiamo la modellazione BIM disciplinare, il coordinamento multidisciplinare e le verifiche informative nell'ACDat di progetto concordato, integrando strumenti di automazione nelle attività appropriate.",
+          "output": "Modelli sviluppati ed elaborati di coordinamento"
         },
         {
           "id": "handover",
           "label": "CONSEGNA",
-          "title": "Revisione e rilascio.",
-          "description": "Revisioniamo gli output concordati rispetto ai requisiti di progetto e predisponiamo i file di modello, la documentazione a supporto e il pacchetto finale di consegna.",
-          "output": "Deliverable BIM verificati"
+          "title": "Verifica e consegna.",
+          "description": "Verifichiamo la geometria, la coerenza informativa dei modelli e la documentazione rispetto ai requisiti concordati prima di predisporre il pacchetto di consegna digitale.",
+          "output": "Modelli ed elaborati BIM verificati"
         }
       ],
-      "closing_statement": "I tuoi requisiti definiscono il flusso di lavoro.",
+      "closing_statement": "Prestazioni definite, esecuzione coordinata e verifiche tecniche documentate.",
       "cta": {
-        "label": "Discuti il Tuo Progetto BIM",
+        "label": "Parliamo del vostro progetto BIM",
         "href": "/contact#audit"
       },
-      "blueprint_aria_label": "Project Delivery Blueprint: Processo di collaborazione in quattro fasi, dal brief di progetto alla consegna BIM."
+      "blueprint_aria_label": "Processo BIM in quattro fasi: analisi dei requisiti, definizione delle prestazioni, esecuzione coordinata e consegna digitale."
     },
     "coreArchitects": {
-      "eyebrow": "OLTRE I WORKFLOW BIM ATTUALI",
-      "heading": "Il Prossimo Livello del BIM Sta Prendendo Forma.",
-      "description": "Accanto ai nostri servizi di ingegneria, stiamo sviluppando tecnologia proprietaria di automazione BIM ed esplorando futuri workflow di intelligenza artificiale privata. Ciascuna iniziativa segue il proprio percorso di sviluppo e valutazione.",
+      "eyebrow": "SVILUPPO TECNOLOGICO",
+      "heading": "Competenze ingegneristiche. Tecnologie digitali in evoluzione.",
+      "description": "I servizi di ingegneria BIM rappresentano il centro della nostra attività. Parallelamente alle commesse, sviluppiamo tecnologie proprietarie per l'automazione BIM, la gestione dei processi in cloud e l'intelligenza artificiale privata.",
       "phase2": {
         "label": "FASE II",
-        "status": "TESTING PRIVATO CONTROLLATO",
+        "status": "70% DI AVANZAMENTO",
         "title": "pyBIM Cloud Connect",
-        "positioning": "Automazione connessa per i team BIM.",
-        "description": "Stiamo sviluppando un ambiente di automazione connesso a Revit progettato per rendere flussi di lavoro ingegneristici selezionati e strumenti riutilizzabili più accessibili ai team BIM. Lo sviluppo e la valutazione proseguono in contesti privati controllati.",
+        "positioning": "Automazione Revit e gestione dei processi BIM in cloud.",
+        "description": "pyBIM Cloud Connect è una piattaforma in sviluppo che integra l'automazione di Revit con la gestione dei flussi di lavoro BIM in cloud. La piattaforma è attualmente in fase di sviluppo interno e valutazione riservata e non è ancora disponibile sul mercato.",
         "metadata": [
           {
-            "label": "FASE ATTUALE",
-            "value": "Valutazione privata"
+            "label": "STATO ATTUALE",
+            "value": "Sviluppo e valutazione riservata"
           },
           {
-            "label": "FINESTRA DI RILASCIO INDICATIVA",
-            "value": "Q2–Q4 2027"
+            "label": "OBIETTIVO DI LANCIO COMMERCIALE",
+            "value": "Q4 2027"
           }
         ],
-        "timing_note": "Le tempistiche target sono indicative e soggette a sviluppo, test di integrazione, revisione di affidabilità e sicurezza.",
+        "timing_note": "Il lancio previsto per il quarto trimestre del 2027 è subordinato alle verifiche finali di integrazione, affidabilità e sicurezza.",
         "cta": {
-          "label": "Richiedi Accesso Privato",
+          "label": "Richiesta di accesso riservato",
           "href": "/contact#priority-queue"
         },
-        "qualification": "Le richieste vengono esaminate individualmente. L'invio non garantisce l'accesso o l'accettazione."
+        "qualification": "Le richieste vengono valutate singolarmente. L'accesso non è garantito."
       },
       "phase3": {
-        "eyebrow": "ORIZZONTE DI RICERCA",
+        "eyebrow": "RICERCA E SVILUPPO FUTURI",
         "label": "FASE III",
-        "status": "R&S ATTIVA",
-        "title": "Infrastruttura AI Privata",
-        "description": "Attività esplorativa su ambienti di intelligenza artificiale privata e flussi di lavoro ingegneristici supervisionati dall'uomo, con modelli di implementazione e potenziali applicazioni soggetti a continua ricerca e convalida tecnica.",
-        "availability_note": "Iniziativa in fase di ricerca. Nessuna data di rilascio pubblico annunciata."
+        "status": "30% · BASI TECNOLOGICHE CONDIVISE",
+        "title": "Sovereign Enterprise Edge AI",
+        "description": "Ricerca su infrastrutture di intelligenza artificiale private e on-premise per i processi ingegneristici. L'avanzamento attuale del 30% riguarda le basi tecnologiche condivise con la Fase II. Lo sviluppo dedicato inizierà dopo il completamento e la validazione finale della Fase II.",
+        "availability_note": "Non disponibile sul mercato. Nessuna data di lancio annunciata."
       }
     },
     "strategicEcosystem": {
-      "eyebrow": "CHI SUPPORTIAMO",
-      "heading": "Per i Team Che Danno Vita ai Progetti.",
-      "description": "pyBIM fornisce supporto ingegneristico BIM adattato alle esigenze operative di studi di architettura, società di ingegneria e team di esecuzione cantieri.",
+      "eyebrow": "A CHI CI RIVOLGIAMO",
+      "heading": "Competenze BIM per l'architettura, l'ingegneria e le costruzioni.",
+      "description": "Affianchiamo studi di architettura, società di ingegneria e imprese di costruzione con prestazioni BIM specialistiche, definite in funzione delle responsabilità tecniche, dei requisiti informativi e degli obiettivi di consegna.",
       "audiences": [
         {
           "id": "architecture",
           "display": "Architettura.",
-          "name": "Studi di Architettura",
-          "description": "Sviluppo di modelli BIM, aggiornamenti e documentazione allineati alle informazioni di progetto e ai requisiti concordati.",
-          "capability_line": "Sviluppo Modelli · Documentazione BIM"
+          "name": "Studi di architettura",
+          "description": "Supportiamo gli studi di architettura nello sviluppo dei modelli BIM, negli aggiornamenti progettuali, nella produzione di elaborati grafici da modello e nella strutturazione delle informazioni, contribuendo alla predisposizione di consegne digitali coordinate.",
+          "capability_line": "Modellazione architettonica · Elaborati tecnici"
         },
         {
           "id": "engineering",
           "display": "Ingegneria.",
-          "name": "Società di Ingegneria",
-          "description": "Supporto modellazione specialistica per disciplina, coordinamento multidisciplinare e revisione strutturata delle informazioni informative.",
-          "capability_line": "Coordinamento · Model QA · Informazioni Tecniche"
+          "name": "Studi e società di ingegneria",
+          "description": "Affianchiamo i gruppi di progettazione nella modellazione strutturale e impiantistica, nel coordinamento BIM disciplinare e generale, nella verifica delle interferenze e dei requisiti informativi, anche attraverso strumenti di automazione dedicati.",
+          "capability_line": "Modellazione strutturale e impiantistica · Coordinamento BIM · Verifiche"
         },
         {
           "id": "construction",
           "display": "Costruzioni.",
-          "name": "Imprese & Team di Consegna",
-          "description": "Revisioni di coordinamento, documentazione basata sui modelli ed elaborati BIM strutturati allineati all'ambito contrattuale concordato.",
-          "capability_line": "Revisioni di Coordinamento · Consegne Digitali"
+          "name": "Imprese di costruzione",
+          "description": "Supportiamo le imprese nel coordinamento dei modelli, nella verifica delle interferenze, nell'estrazione delle quantità e nella produzione di documentazione tecnica, predisponendo informazioni BIM coordinate a supporto delle attività esecutive e della consegna digitale.",
+          "capability_line": "Coordinamento per l'esecuzione · Documentazione tecnica"
         }
       ],
-      "closing_statement": "Requisiti di progetto differenti. Un modello di collaborazione su misura per il vostro ambito operativo."
+      "closing_statement": "Prestazioni BIM specialistiche, definite in funzione delle discipline, dell'incarico e dei requisiti di progetto."
     },
     "finalProjectCta": {
-      "badge": "INGEGNERIA BIM · CONSEGNA PROGETTUALE",
-      "headline": "Pronti a far avanzare il vostro progetto BIM?",
-      "desc": "Che si tratti di sviluppare modelli BIM, coordinare le discipline o preparare la consegna digitale, pyBIM offre supporto ingegneristico mirato, adattato all'ambito del vostro progetto. I nostri specialisti combinano pratiche BIM consolidate con strumenti di automazione sviluppati internamente, quando apportano un valore concreto.",
+      "badge": "IL VOSTRO PROSSIMO PROGETTO BIM",
+      "headline": "Collaboriamo al vostro progetto BIM.",
+      "desc": "Dalla modellazione disciplinare al coordinamento BIM multidisciplinare, pyBIM offre le competenze specialistiche necessarie al vostro progetto. Definiamo insieme le prestazioni, organizziamo le risorse tecniche e predisponiamo gli elaborati secondo i requisiti concordati.",
       "commitments": [
-        "Modellazione BIM, coordinamento multidisciplinare e controllo qualità dei modelli",
-        "Competenze ingegneristiche flessibili, adeguate ai requisiti del progetto",
-        "Elaborati BIM strutturati con verifica qualitativa supervisionata da professionisti"
+        "Modellazione BIM architettonica, strutturale e impiantistica",
+        "Coordinamento BIM disciplinare e generale",
+        "Elaborati strutturati e verifiche tecniche dei modelli"
       ],
-      "cardBadge": "RICHIESTA DI PROGETTO · SERVIZI BIM",
-      "cardTitle": "Definiamo insieme l'ambito del vostro progetto.",
-      "cardDesc": "Raccontateci il vostro progetto, le discipline coinvolte, i disegni o i modelli disponibili e gli elaborati richiesti. Esamineremo le informazioni per comprendere le vostre esigenze e valutare i prossimi passi.",
-      "cta": "APRI IL MODULO DI RICHIESTA PROGETTO",
-      "securityNotice": "Serve un accordo di riservatezza (NDA)? Possiamo concordarlo prima della condivisione di documenti riservati.",
+      "cardBadge": "RICHIESTA DI COLLABORAZIONE",
+      "cardTitle": "Parliamo del vostro progetto.",
+      "cardDesc": "Indicate gli obiettivi del progetto, le discipline coinvolte, la documentazione disponibile e gli elaborati richiesti. Analizzeremo le vostre esigenze per definire le prestazioni più appropriate e i successivi passi operativi.",
+      "cta": "APRI IL MODULO DI RICHIESTA",
+      "securityNotice": "È possibile concordare un accordo di riservatezza (NDA) prima di condividere la documentazione riservata.",
       "locationNotice": "Padova, Italia"
     }
   },
   "de": {
     "hero": {
-      "badge": "BIM-ENGINEERING · PROJEKTABWICKLUNG",
-      "title_main": "BIM-Engineering, das verlässlich liefert.",
-      "title_highlight": "Technologie, die Projekte voranbringt.",
-      "description": "pyBIM unterstützt AEC-Teams bei BIM-Modellierung, Modellkoordination, Qualitätssicherung und strukturierter digitaler Projektabwicklung. Unsere flexiblen Spezialisten verbinden bewährte BIM-Praxis mit interner Revit-Automatisierung und gezielten KI-gestützten Workflows.",
+      "badge": "BIM-ENGINEERING · FACHÜBERGREIFENDE KOORDINATION",
+      "title_main": "BIM-Engineering und Projektabwicklung.",
+      "title_highlight": "Von der Modellierung bis zur digitalen Übergabe.",
+      "description": "pyBIM unterstützt Architektur- und Ingenieurbüros sowie Bauunternehmen mit fachgerechter BIM-Modellierung, Fach- und Gesamtkoordination, Modellqualitätssicherung und strukturierten digitalen Planungsunterlagen. Computational Design und individuelle Revit-Automatisierung ergänzen unsere Leistungen in den verschiedenen Projektphasen.",
       "cta_primary": "BIM-Projekt besprechen",
-      "cta_secondary": "BIM-Services entdecken",
-      "capability_line": "BIM-Modellierung · Koordination · Modell-QA · Digitale Abwicklung",
+      "cta_secondary": "Unsere Leistungen entdecken",
+      "capability_line": "DIN EN ISO 19650 · VDI 2552 · openBIM / IFC",
       "schematic": {
-        "badge": "BIM-Lieferpipeline",
-        "tag": "pyBIM // ARCHITEKTUR",
-        "node1_title": "BIM-Modellierung & Modellentwicklung",
-        "node1_badge": "LOD 300–400",
-        "node1_desc": "Multidisziplinäre architektonische und TGA-Modellerstellung mit strukturierten Parameterschemata.",
-        "node2_title": "Koordination & Kollisionsprüfung",
-        "node2_badge": "ISO 19650",
-        "node2_desc": "Automatisierte Konfliktlösungsmatrizen über Fachdisziplinen hinweg in gemeinsamen CDE-Umgebungen.",
-        "node3_title": "Modell-QA & Digitale Übergabe",
-        "node3_badge": "VERIFIZIERT",
-        "node3_desc": "Automatisierte Modellprüfung, Parameter-Vollständigkeitsprüfungen und IFC-Konformitätsvalidierung.",
-        "footer_label": "Lieferstandard",
-        "footer_val": "OpenBIM · IFC4 · Revit API"
+        "badge": "BIM-Lieferworkflow",
+        "tag": "pyBIM // ENGINEERING",
+        "node1_title": "Fachübergreifende BIM-Modellierung",
+        "node1_badge": "NACH VORGABE",
+        "node1_desc": "Architektur-, Tragwerks- und TGA-Modelle auf Grundlage der projektspezifischen Informationsanforderungen.",
+        "node2_title": "BIM-Koordination und Kollisionsprüfung",
+        "node2_badge": "VDI 2552",
+        "node2_desc": "Fachübergreifende Modellkoordination, Kollisionsprüfung und Nachverfolgung von Konflikten im CDE des Auftraggebers.",
+        "node3_title": "Modellprüfung und digitale Übergabe",
+        "node3_badge": "QA / QC",
+        "node3_desc": "Modellqualitätsprüfung, Parameterprüfung und IFC-Lieferobjekte gemäß den Projektanforderungen.",
+        "footer_label": "Referenzrahmen",
+        "footer_val": "openBIM · IFC · Revit API"
       }
     },
     "paradigmShift": {
-      "badge": "BIM-ENGINEERING-SERVICES",
-      "section_title": "BIM Services, Built Around Your Project.",
-      "section_subtitle": "Von der BIM-Modellentwicklung und multidisziplinären Koordination bis hin zur Informationsprüfung und digitalen Projektabwicklung bietet pyBIM ingenieurtechnische Leistungen, die präzise auf Ihre Projektanforderungen abgestimmt sind.",
-      "supporting_positioning": "Ingenieurgeleitete Projektabwicklung, unterstützt durch maßgeschneiderte digitale Workflows.",
-      "scope_heading": "Typischer Leistungsumfang",
-      "deliverables_heading": "Typische Ergebnisse",
+      "badge": "BIM-ENGINEERING-LEISTUNGEN",
+      "section_title": "Spezialisierte BIM-Leistungen für jede Projektphase.",
+      "section_subtitle": "Von der Fachmodellierung über die fachübergreifende Koordination bis zur Modellprüfung und digitalen Übergabe unterstützen wir Projektteams mit klar definierten Leistungen und projektspezifischen Ergebnissen.",
+      "supporting_positioning": "Ingenieurtechnische Kompetenz, unterstützt durch gezielte digitale Arbeitsabläufe.",
+      "scope_heading": "Leistungsumfang",
+      "deliverables_heading": "Typische Lieferobjekte",
       "cta_primary": "Projekt besprechen",
-      "cta_secondary": "Alle BIM-Services entdecken",
+      "cta_secondary": "Alle BIM-Leistungen entdecken",
       "services": [
         {
           "id": "modeling_development",
-          "title": "BIM-Modellierung & Modellentwicklung",
-          "description": "Erstellung, Weiterentwicklung und Aktualisierung von BIM-Modellen auf Basis von Projektdokumentation, Bestandsmodellen und vereinbarten Informationsanforderungen.",
+          "title": "BIM-Fachmodellierung",
+          "description": "Erstellung und Weiterentwicklung von Architektur-, Tragwerks- und TGA-Modellen auf Grundlage der Projektunterlagen und Informationsanforderungen.",
           "scope": [
-            "BIM-Modellerstellung und Modellfortschreibung",
-            "Revit-basierte Modellierungs-Workflows",
-            "Fachspezifische und multidisziplinäre Modellierungsunterstützung",
-            "Strukturierte Organisation von Modellinformationen"
+            "Disziplinspezifische BIM-Modellierung",
+            "Revit-Modellentwicklung",
+            "Scan-to-BIM und CAD-to-BIM",
+            "Modellfortschreibung und Informationsanreicherung"
           ],
           "deliverables": [
-            "Aktualisierte BIM-Modelldateien",
-            "Strukturierte Modellinformationen",
-            "Vereinbarte Planauswertungen und Modellexporte"
+            "RVT- und IFC-Modelle",
+            "Strukturierte Modelldaten",
+            "Modellbasierte Planunterlagen"
           ]
         },
         {
           "id": "coordination_clash",
-          "title": "BIM-Koordination & Kollisionsprüfung",
-          "description": "Unterstützung multidisziplinärer Projektteams durch Gesamtmodell-Prüfung, Kollisionserkennung, Koordinationsprüfungen und strukturierte Issue-Berichte.",
+          "title": "BIM-Koordination und Kollisionsprüfung",
+          "description": "Koordination der Fachmodelle und technischen Schnittstellen auf Projektebene.",
           "scope": [
-            "Koordination von Gesamt- und Teilmodellen",
-            "Kollisionsprüfung und geometrische Konfliktanalyse",
-            "Identifikation von Koordinationspunkten",
-            "Begleitung multidisziplinärer Abstimmungsrunden"
+            "BIM-Fach- und Gesamtkoordination",
+            "Prüfung von Koordinationsmodellen",
+            "Kollisionsprüfung und Konfliktverfolgung",
+            "Koordinationsprozesse im kundenseitigen CDE"
           ],
           "deliverables": [
-            "Koordinationsergebnisse",
-            "Kollisions- und Prüfberichte",
-            "Geprüfte Modelle und abgestimmte Koordinationsdateien"
+            "Koordinationsmodelle",
+            "Kollisionsberichte und BCF-Meldungen",
+            "Koordinationsprotokolle"
           ]
         },
         {
           "id": "model_qa_validation",
-          "title": "BIM-Modell-QA & Informationsprüfung",
-          "description": "Prüfung von Modellstruktur, Parametern, Klassifikationen und Informationskonsistenz gemäß den vereinbarten Projektanforderungen.",
+          "title": "Modellqualitätssicherung",
+          "description": "Systematische Prüfung der geometrischen und alphanumerischen Modellqualität anhand vereinbarter Projektanforderungen.",
           "scope": [
-            "Modell-Qualitätssicherung (QA/QC)",
-            "Prüfung der Parameterkonsistenz",
-            "Prüfung von Benennungskonventionen und Klassifikationen",
-            "Validierung der Informationsanforderungen"
+            "Geometrie- und Parameterprüfung",
+            "Prüfung von Klassifikationen und Benennungen",
+            "Prüfung anhand der AIA und des BAP",
+            "Prüfung der IFC-Daten"
           ],
           "deliverables": [
-            "Ergebnisse der Modellprüfung",
-            "Prüfberichte zur Informationsvalidierung",
-            "Korrekturvorschläge und vereinbarte QA-Auswertungen"
+            "Modellprüfberichte",
+            "Abweichungsprotokolle",
+            "Korrekturempfehlungen"
           ]
         },
         {
           "id": "documentation_delivery",
-          "title": "BIM-Dokumentation & Digitale Übergabe",
-          "description": "Aufbereitung strukturierter Modellausgaben und BIM-relevanter Dokumentation für eine koordinierte Projektabwicklung und Übergabe.",
+          "title": "BIM-Dokumentation und digitale Übergabe",
+          "description": "Aufbereitung koordinierter Planungsunterlagen und strukturierter Informationspakete.",
           "scope": [
-            "Erstellung von BIM-Lieferobjekten",
-            "Modellbasierte Dokumentationserstellung",
-            "Organisation von Datenexporten",
-            "Koordination der digitalen Übergabe"
+            "Modellbasierte Pläne und Bauteillisten",
+            "Informationsextraktion",
+            "Aufbereitung der Lieferpakete",
+            "Unterstützung der digitalen Übergabe"
           ],
           "deliverables": [
-            "Abgestimmte Modell- und Dokumentationspakete",
-            "Strukturierte Informationsexporte",
-            "Projektspezifische digitale Übergabedateien"
+            "Pläne und Bauteillisten",
+            "RVT-, IFC- und vereinbarte Exportdateien",
+            "Strukturierte Übergabepakete"
           ]
         }
       ]
     },
     "deploymentModels": {
-      "eyebrow": "WIE pyBIM LIEFERT",
-      "heading": "Die richtige Expertise. Um Ihr Projekt herum organisiert.",
-      "description": "Wir organisieren BIM-Spezialisten passgenau nach den technischen Anforderungen jedes Projekts, unterstützen geeignete Aufgaben durch interne Automatisierung und belassen die technische Aufsicht und Qualitätsprüfung in den Händen unseres Engineering-Teams.",
-      "diagram_aria_label": "pyBIM Engineering-Liefernetzwerk: Verbundenes Diagramm, das Projektanforderungen über die koordinierte pyBIM-Lieferung, gestützt durch flexible Kapazität, interne Werkzeuge und ingenieurgeführte Qualitätsprüfung, zu geprüften BIM-Deliverables führt.",
+      "eyebrow": "SO ARBEITET pyBIM",
+      "heading": "Fachkompetenz. Koordinierte BIM-Projektabwicklung.",
+      "description": "Wir stellen BIM-Fachkompetenzen entsprechend den Fachdisziplinen, Informationsanforderungen und Übergabezielen des jeweiligen Projekts zusammen. Technische Koordination, intern entwickelte Automatisierungslösungen und fachliche Qualitätsprüfungen unterstützen die Leistungen von der Modellierung bis zur digitalen Übergabe.",
+      "diagram_aria_label": "Ablaufdiagramm, das Projektanforderungen, BIM-Fachkompetenzen, koordinierte Projektabwicklung, Automatisierung und technische Qualitätsprüfungen mit den geprüften BIM-Lieferobjekten verbindet.",
       "input": {
-        "label": "PROJEKT-INPUT",
-        "title": "Ihre Projektanforderungen",
-        "supporting": "Umfang · Fachdisziplinen · Deliverables",
-        "description": "Projektziele, verfügbare Unterlagen, relevante BIM-Fachdisziplinen und vereinbarte Übergabekriterien bilden die Ausgangsbasis."
+        "label": "PROJEKTANFORDERUNGEN",
+        "title": "Informations- und Projektanforderungen",
+        "supporting": "Leistungsumfang · Fachdisziplinen · Informationsbedarf",
+        "description": "Projektunterlagen, Auftraggeber-Informationsanforderungen (AIA), sofern vorgesehen, beteiligte Fachdisziplinen und vereinbarte Übergabetermine definieren den Leistungsumfang."
       },
       "center": {
         "label": "pyBIM ENGINEERING",
-        "title": "Koordinierte pyBIM-Lieferung",
-        "supporting": "Ingenieurgeführte Projektabwicklung",
-        "description": "Wir stellen die passende BIM-Expertise zusammen, koordinieren die vereinbarten Leistungen und setzen interne Automatisierungen gezielt dort ein, wo sie praktischen Mehrwert bieten.",
+        "title": "Koordinierte BIM-Projektabwicklung",
+        "supporting": "Fachmodellierung · BIM-Koordination",
+        "description": "Wir organisieren die erforderlichen BIM-Fachkompetenzen, koordinieren die Fachmodelle und erbringen die vereinbarten technischen Leistungen auf Grundlage der projektspezifischen Informationsanforderungen.",
         "capabilities": [
           {
             "id": "flexible_engineering",
-            "tag": "LIQUID-TEAM-ANSATZ",
-            "title": "Flexible Engineering-Kapazität",
-            "description": "Ein projektspezifischer Mix aus BIM-Spezialisten und Fachdisziplinen, abgestimmt auf den vereinbarten Leistungsumfang."
+            "tag": "BIM-FACHKOMPETENZ",
+            "title": "Projektspezifische Fachkompetenz",
+            "description": "Spezialisten für Architektur-, Tragwerks- und TGA-Modellierung sowie BIM-Koordination werden entsprechend den technischen Projektanforderungen eingesetzt."
           },
           {
             "id": "automation",
             "tag": "INTERNE WERKZEUGE",
-            "title": "Zweckgerichtete Automatisierung",
-            "description": "Revit-API-, Python- und C#-Werkzeuge unterstützen geeignete repetitive und datenintensive Aufgaben, wo zweckmäßig."
+            "title": "BIM-Automatisierung",
+            "description": "Werkzeuge auf Basis der Revit API, Python und C# unterstützen wiederkehrende Modellierungsaufgaben, Datenverarbeitung und regelbasierte Prüfungen."
           },
           {
             "id": "quality_review",
-            "tag": "MENSCHLICHE AUFSICHT",
-            "title": "Ingenieurgeführte Qualitätsprüfung",
-            "description": "Technische Prüfungen, Modellkoordination und Überprüfung der Lieferergebnisse verbleiben in ingenieurmäßiger Verantwortung."
+            "tag": "QUALITÄTSSICHERUNG",
+            "title": "Technische Modellprüfung",
+            "description": "BIM-Fachkräfte prüfen Modellgeometrie, Informationskonsistenz und Lieferobjekte anhand der vereinbarten Projektanforderungen."
           }
         ]
       },
       "output": {
-        "label": "LIEFER-OUTPUT",
-        "title": "Geprüfte BIM-Deliverables",
-        "supporting": "Modelle · Dokumentation · Koordinationsergebnisse",
-        "description": "Modelldateien und begleitende Projektdokumentationen werden geprüft und exakt nach vereinbartem Leistungsumfang aufbereitet."
+        "label": "PROJEKTERGEBNISSE",
+        "title": "Geprüfte BIM-Lieferobjekte",
+        "supporting": "Modelle · Dokumentation · Koordination",
+        "description": "Geprüfte Modelle, technische Unterlagen und Koordinationsprotokolle werden entsprechend dem vereinbarten Leistungsumfang und den Übergabeanforderungen aufbereitet."
       },
-      "supporting_statement": "Flexibel im Aufbau. Verbindlich in der Lieferung."
+      "supporting_statement": "Projektspezifische Fachkompetenz. Koordinierte Abwicklung. Technische Verantwortung."
     },
     "executionPipeline": {
-      "eyebrow": "ENGINEERING-LIEFERERGEBNISSE",
-      "heading": "Einblick in ein BIM-Lieferergebnis.",
-      "description": "Erkunden Sie ein konzeptionelles BIM-Modell und erleben Sie, wie Geometrie, Koordinationsprüfung und strukturierte Modellinformationen in der Projektabwicklung zusammenwirken.",
+      "eyebrow": "BIM-MODELLPRÜFUNG",
+      "heading": "BIM-Lieferobjekte im Detail.",
+      "description": "Entdecken Sie, wie Modellgeometrie, fachübergreifende Koordination und strukturierte Informationen im Rahmen der BIM-Projektabwicklung geprüft werden. Diese interaktive Darstellung veranschaulicht drei wesentliche Aspekte der technischen Modellprüfung.",
       "viewer": {
-        "header": "BIM Evidence Studio",
-        "status": "Illustrative Engineering-Demonstration",
-        "disclosure": "Konzeptionelle BIM-Illustration — kein reales Kundenprojekt oder tatsächliches Revit-Modell.",
-        "datums_label": "ISO 19650 HÖHENKOTEN",
-        "quick_inspect_label": "PRÜFFOKUS AUSWÄHLEN",
+        "header": "BIM-Modellprüfung",
+        "status": "Beispielmodell",
+        "disclosure": "Schematische BIM-Darstellung zu Demonstrationszwecken. Kein reales Kundenprojekt, kein tatsächliches Revit-Modell und keine zertifizierte ingenieurtechnische Prüfung.",
+        "datums_label": "HÖHENKOTEN",
+        "quick_inspect_label": "PRÜFBEREICH AUSWÄHLEN",
         "check_prefix": "PRÜFUNG",
         "annotations": {
           "level_roof": "DACHEBENE",
@@ -868,30 +874,33 @@
           "level_base": "BASISEBENE",
           "interface_tag": "SCHNITTSTELLE 01",
           "clearance_check": "KOLLISIONSPRÜFUNG",
-          "qa_verified": "QA VERIFIZIERT"
+          "qa_verified": "DATENPRÜFUNG",
+          "dimension_label": "Maße",
+          "material_label": "Material",
+          "fire_rating_label": "Feuerwiderstand"
         }
       },
       "cta": {
-        "label": "Besprechen Sie Ihr BIM-Projekt",
+        "label": "BIM-Projekt besprechen",
         "href": "/contact#audit"
       },
       "visual": {
         "mode": "schematic",
         "image": null,
-        "image_alt": "Konzeptionelles isometrisches BIM-Modellschema mit Geschossebenen, Stützen, TGA-Trassenführung und QA-Datenabrufen",
-        "source_note": "pyBIM Conceptual Architecture Engine v1"
+        "image_alt": "Schematische isometrische BIM-Darstellung mit Geschossebenen, Tragwerksstützen, TGA-Trassen und beispielhaften IFC-Eigenschaften.",
+        "source_note": "Schematische BIM-Darstellung von pyBIM"
       },
       "topics": [
         {
           "id": "geometry",
           "title": "Modellgeometrie",
           "tag": "EBENEN & TRAGWERK",
-          "callout": "Geschossdecken · Tragwerksraster · Raumvolumen",
-          "description": "Erkunden Sie die räumliche Gliederung von Strukturelementen, Ebenen und Modellgeometrie in einer konzeptionellen BIM-Darstellung.",
+          "callout": "Höhenkoten · Tragwerksraster · Geometrie",
+          "description": "Untersuchen Sie die räumliche Anordnung der Bauteile, Höhenkoten und Tragwerksgeometrie innerhalb eines schematischen BIM-Modells.",
           "details": [
-            "Mehrgeschossige Deckenebenen auf definierten Höhenkoten (L01–L03)",
-            "Tragendes Stützenraster zur durchgängigen Lastabtragung",
-            "Räumliches Gebäudehüllenvolumen mit isometrischer Koordinatenpräzision"
+            "Geschossdecken auf definierten Höhenkoten.",
+            "Positionierung der Stützen und Konsistenz des Tragwerksrasters.",
+            "Räumliche Beziehungen und geometrische Anordnung der Modellelemente."
           ],
           "hotspot": {
             "x": 33,
@@ -902,12 +911,12 @@
           "id": "coordination",
           "title": "Koordinationsprüfung",
           "tag": "SCHNITTSTELLENPRÜFUNG",
-          "callout": "TGA-Trasse · Multidisziplinärer Schnittstellenmarker",
-          "description": "Prüfen Sie eine illustrative Schnittstelle zwischen Bauelementen und Gebäudetechnik als Beispiel für die multidisziplinäre Abstimmung.",
+          "callout": "TGA-Trassen · Kollisionsprüfung",
+          "description": "Untersuchen Sie eine beispielhafte Schnittstelle zwischen Tragwerk und Technischer Gebäudeausrüstung, um die Erkennung und Prüfung von Koordinationskonflikten nachzuvollziehen.",
           "details": [
-            "TGA-Leitungstrasse durch strukturelle Deckenfelder",
-            "Illustrativer Kollisionsprüfmarker an der Systemschnittstelle",
-            "Multidisziplinärer Prüfpunkt zur ingenieurmäßigen Qualitätssicherung"
+            "TGA-Trassenführung durch Tragwerksfelder.",
+            "Prüfung von Freiräumen und möglichen Kollisionen zwischen Fachdisziplinen.",
+            "Bewertung von Koordinationskonflikten und Ermittlung erforderlicher Maßnahmen."
           ],
           "hotspot": {
             "x": 48,
@@ -916,14 +925,14 @@
         },
         {
           "id": "information",
-          "title": "Informations-QA",
-          "tag": "DATENVERIFIKATION",
-          "callout": "Klassifikationsschema · Property Sets · QA-Audit",
-          "description": "Erfahren Sie, wie Modelleigenschaften, Klassifikationen und Datenprüfungen zu strukturierten BIM-Lieferergebnissen beitragen.",
+          "title": "Informationsprüfung",
+          "tag": "DATENPRÜFUNG",
+          "callout": "IFC-Klassen · Eigenschaften · Anforderungen",
+          "description": "Erfahren Sie, wie Modelleigenschaften und strukturierte Informationen anhand der projektspezifischen Informationsanforderungen sowie der anwendbaren AIA und des BAP geprüft werden.",
           "details": [
-            "Semantisches IFC-Klassifikationsschema (IfcColumn / IfcSlab)",
-            "Strukturierte Materialkennwerte und Leistungsparameter",
-            "Verifikation der Engineering-Lieferergebnisse vor Freigabe"
+            "IFC-Entitätsklassen und zugehörige Eigenschaftssätze.",
+            "Abmessungen, Materialkennwerte und Leistungsparameter.",
+            "Prüfung der Vollständigkeit und Konsistenz der Informationen vor der Übergabe."
           ],
           "hotspot": {
             "x": 67,
@@ -931,130 +940,130 @@
           }
         }
       ],
-      "diagram_aria_label": "Interaktives BIM Evidence Studio: Isometrisches mehrgeschossiges BIM-Modell zur Veranschaulichung von Geometrie, Koordinationsprüfung und Informations-QA."
+      "diagram_aria_label": "Interaktives schematisches BIM-Modell zur Veranschaulichung von Modellgeometrie, fachübergreifender Koordination und Informationsprüfung."
     },
     "systemBenchmarks": {
-      "eyebrow": "IHR PROJEKT, UNSER PROZESS",
-      "heading": "Von Ihrem Briefing zur BIM-Lieferung.",
-      "description": "Ein strukturierter Ansatz zur Festlegung des Leistungsumfangs, zur Koordination der Ingenieurleistungen, zur Prüfung der Arbeitsstände und zur Bereitstellung passgenauer BIM-Lieferergebnisse.",
-      "process_note": "Ein typischer Projektablauf — abgestimmt auf den Umfang und die Anforderungen jedes Projekts.",
+      "eyebrow": "UNSER BIM-PROJEKTABLAUF",
+      "heading": "Von den Projektanforderungen bis zur BIM-Übergabe.",
+      "description": "Ein strukturierter Arbeitsablauf, der Leistungsumfang, Verantwortlichkeiten, Informationsanforderungen und Lieferobjekte vor Beginn der Bearbeitung festlegt und die Modellierung durch fachübergreifende Koordination und technische Qualitätsprüfungen begleitet.",
+      "process_note": "Der Ablauf wird an den vereinbarten Leistungsumfang und die jeweiligen Projektanforderungen angepasst.",
       "output_label": "TYPISCHES ERGEBNIS",
       "stages": [
         {
           "id": "discuss",
-          "label": "ABSTIMMUNG",
-          "title": "Ausgangspunkt ist Ihr Briefing.",
-          "description": "Teilen Sie Ihre Projektziele, vorhandene Modelle oder Planunterlagen, technische Vorgaben und den gewünschten Umfang der BIM-Unterstützung mit uns.",
-          "output": "Projektanfrage und grundlegende Anforderungen"
+          "label": "ANFORDERUNGEN",
+          "title": "Projektanforderungen erfassen.",
+          "description": "Wir prüfen die Projektziele, vorhandene Planunterlagen und Modelle, beteiligte BIM-Fachdisziplinen, Informationsanforderungen und Übergabetermine.",
+          "output": "Grundlegende Projektanforderungen"
         },
         {
           "id": "define",
           "label": "DEFINITION",
-          "title": "Leistungsumfang vereinbaren.",
-          "description": "Festlegung der beteiligten Fachdisziplinen, Verantwortlichkeiten, Modellerwartungen, Lieferergebnisse und Prüfkriterien vor Beginn der Bearbeitung.",
-          "output": "Definierter Leistungsumfang und Lieferobjekte"
+          "title": "Leistungsumfang festlegen.",
+          "description": "Wir stimmen Leistungen, Verantwortlichkeiten, Lieferobjekte und Prüfkriterien unter Berücksichtigung von DIN EN ISO 19650, VDI 2552 sowie der anwendbaren AIA und des BAP ab.",
+          "output": "Abgestimmter Leistungsumfang und Übergabeplan"
         },
         {
           "id": "develop",
-          "label": "ENTWICKLUNG",
-          "title": "Modellierung und Koordination.",
-          "description": "Unser Ingenieurteam übernimmt die vereinbarte BIM-Modellierung, Koordination und das Informationsmanagement, bei Bedarf unterstützt durch interne Werkzeuge.",
-          "output": "Ausgearbeitete Fachmodelle und koordinierte Ergebnisse"
+          "label": "BEARBEITUNG",
+          "title": "Modellieren und koordinieren.",
+          "description": "Wir erstellen Fachmodelle, übernehmen die fachübergreifende BIM-Koordination und prüfen Modellinformationen im vereinbarten Projekt-CDE. Geeignete Aufgaben werden durch Automatisierung unterstützt.",
+          "output": "Ausgearbeitete Fachmodelle und Koordinationsprotokolle"
         },
         {
           "id": "handover",
           "label": "ÜBERGABE",
-          "title": "Prüfung und Bereitstellung.",
-          "description": "Abgleich der Ergebnisse mit den Projektanforderungen, Aufbereitung der Modelldateien, Begleitdokumentation und Zusammenstellung des Lieferpakets.",
-          "output": "Geprüfte BIM-Lieferergebnisse"
+          "title": "Prüfen und übergeben.",
+          "description": "Wir prüfen Modellgeometrie, Informationskonsistenz und Dokumentation anhand der vereinbarten Anforderungen und bereiten die digitale Übergabe vor.",
+          "output": "Geprüfte BIM-Lieferobjekte"
         }
       ],
-      "closing_statement": "Ihre Anforderungen bestimmen den Projektablauf.",
+      "closing_statement": "Definierte Leistungen, koordinierte Bearbeitung und dokumentierte technische Prüfungen.",
       "cta": {
-        "label": "Besprechen Sie Ihr BIM-Projekt",
+        "label": "BIM-Projekt besprechen",
         "href": "/contact#audit"
       },
-      "blueprint_aria_label": "Project Delivery Blueprint: Vierstufiger Projektablauf vom Briefing bis zur BIM-Übergabe."
+      "blueprint_aria_label": "Vierstufiger BIM-Projektablauf mit Anforderungsanalyse, Leistungsdefinition, koordinierter Bearbeitung und digitaler Übergabe."
     },
     "coreArchitects": {
-      "eyebrow": "ÜBER HEUTIGE BIM-WORKFLOWS HINAUS",
-      "heading": "Die nächste Ebene des BIM nimmt Gestalt an.",
-      "description": "Parallel zu unseren Ingenieurdienstleistungen entwickeln wir eigene BIM-Automatisierungstechnologie und erforschen künftige private KI-Workflows. Jede Initiative folgt ihrem eigenen Entwicklungs- und Evaluierungsprozess.",
+      "eyebrow": "TECHNOLOGIEENTWICKLUNG",
+      "heading": "Ingenieurkompetenz. Digitale Technologien in Entwicklung.",
+      "description": "BIM-Engineering-Leistungen bilden den Kern unseres Geschäfts. Parallel zur Projektabwicklung entwickeln wir eigene Technologien für BIM-Automatisierung, cloudbasierte Arbeitsabläufe und private KI.",
       "phase2": {
         "label": "PHASE II",
-        "status": "KONTROLLIERTER PRIVATER TESTBETRIEB",
+        "status": "70 % ENTWICKLUNGSFORTSCHRITT",
         "title": "pyBIM Cloud Connect",
-        "positioning": "Vernetzte Automatisierung für BIM-Teams.",
-        "description": "Wir entwickeln eine Revit-integrierte Automatisierungsumgebung, die ausgewählte Engineering-Workflows und wiederverwendbare Tools für BIM-Teams zugänglicher macht. Entwicklung und Evaluierung werden in kontrollierten privaten Umgebungen fortgeführt.",
+        "positioning": "Revit-Automatisierung und cloudbasierte BIM-Prozesse.",
+        "description": "pyBIM Cloud Connect wird als Plattform entwickelt, die Revit-Automatisierung mit der cloudbasierten Verwaltung von BIM-Arbeitsabläufen verbindet. Die Plattform befindet sich derzeit in der internen Entwicklung und einer geschlossenen Evaluierungsphase und ist noch nicht allgemein verfügbar.",
         "metadata": [
           {
-            "label": "AKTUELLE PHASE",
-            "value": "Private Evaluierung"
+            "label": "AKTUELLER STAND",
+            "value": "Entwicklung und geschlossene Evaluierung"
           },
           {
-            "label": "INDIKATIVES RELEASE-FENSTER",
-            "value": "Q2–Q4 2027"
+            "label": "ANGESTREBTE MARKTEINFÜHRUNG",
+            "value": "Q4 2027"
           }
         ],
-        "timing_note": "Der Zielzeitraum ist indikativ und unterliegt Entwicklung, Integrationstests, Zuverlässigkeits- und Sicherheitsprüfungen.",
+        "timing_note": "Die angestrebte Markteinführung im vierten Quartal 2027 steht unter dem Vorbehalt abschließender Integrations-, Zuverlässigkeits- und Sicherheitsprüfungen.",
         "cta": {
           "label": "Privaten Zugang anfragen",
           "href": "/contact#priority-queue"
         },
-        "qualification": "Bewerbungen werden individuell geprüft. Die Einreichung garantiert keinen Zugang oder Annahme."
+        "qualification": "Anfragen werden einzeln geprüft. Ein Zugang wird nicht garantiert."
       },
       "phase3": {
-        "eyebrow": "FORSCHUNGSHORIZONT",
+        "eyebrow": "ZUKÜNFTIGE FORSCHUNG UND ENTWICKLUNG",
         "label": "PHASE III",
-        "status": "AKTIVE F&E",
-        "title": "Private KI-Infrastruktur",
-        "description": "Explorative Arbeiten zu privaten KI-Umgebungen und menschlich beaufsichtigten Engineering-Workflows, wobei Bereitstellungsansätze und potenzielle Anwendungen fortlaufender Forschung und technischer Validierung unterliegen.",
-        "availability_note": "Initiative im Forschungsstadium. Kein öffentliches Veröffentlichungsdatum angekündigt."
+        "status": "30 % · GEMEINSAME GRUNDLAGEN",
+        "title": "Sovereign Enterprise Edge AI",
+        "description": "Forschung zu privaten, lokal betriebenen KI-Infrastrukturen für ingenieurtechnische Arbeitsabläufe. Der aktuelle Fortschritt von 30 % umfasst die gemeinsamen technologischen Grundlagen aus Phase II. Die eigenständige Entwicklung beginnt nach Abschluss und abschließender Validierung von Phase II.",
+        "availability_note": "Nicht kommerziell verfügbar. Kein Veröffentlichungstermin angekündigt."
       }
     },
     "strategicEcosystem": {
-      "eyebrow": "WEN WIR UNTERSTÜTZEN",
-      "heading": "Für die Teams, die Projekte Wirklichkeit werden lassen.",
-      "description": "pyBIM bietet BIM-Engineering-Unterstützung, abgestimmt auf die Arbeitsanforderungen von Architekturbüros, Ingenieurberatungen und Bauausführungsteams.",
+      "eyebrow": "UNSERE ZIELGRUPPEN",
+      "heading": "BIM-Fachkompetenz für Architektur, Ingenieurwesen und Bauausführung.",
+      "description": "Wir unterstützen Architektur- und Ingenieurbüros sowie Bauunternehmen mit spezialisierten BIM-Leistungen, abgestimmt auf ihre technischen Verantwortlichkeiten, Informationsanforderungen und Projektziele.",
       "audiences": [
         {
           "id": "architecture",
           "display": "Architektur.",
           "name": "Architekturbüros",
-          "description": "BIM-Modellerstellung, Modellfortschreibung und Dokumentation, abgestimmt auf Entwurfsinformationen und vereinbarte Projektanforderungen.",
-          "capability_line": "Modellerstellung · BIM-Dokumentation"
+          "description": "Wir unterstützen Architekturbüros bei der BIM-Modellentwicklung, Planungsänderungen, modellbasierten Planunterlagen und der strukturierten Aufbereitung von Modellinformationen für abgestimmte digitale Lieferobjekte.",
+          "capability_line": "BIM-Architekturmodellierung · Planunterlagen"
         },
         {
           "id": "engineering",
           "display": "Ingenieurwesen.",
-          "name": "Ingenieurberatungen",
-          "description": "Fachdisziplinäre Modellierungsunterstützung, multidisziplinäre Koordination und strukturierte Prüfung technischer Modellinformationen.",
-          "capability_line": "Koordination · Modell-QS · Technische Informationen"
+          "name": "Ingenieurbüros und Fachplaner",
+          "description": "Wir unterstützen Fachplanungsteams bei der Tragwerks- und TGA-Modellierung, BIM-Fach- und Gesamtkoordination, Kollisionsprüfung und Prüfung der Informationsanforderungen sowie durch individuell entwickelte Automatisierungswerkzeuge.",
+          "capability_line": "Tragwerks- und TGA-Modellierung · BIM-Koordination · Modellprüfung"
         },
         {
           "id": "construction",
           "display": "Bauausführung.",
-          "name": "Bauunternehmen & Ausführungsteams",
-          "description": "Koordinationsprüfungen, modellbasierte Dokumentation und strukturierte BIM-Deliverables im Einklang mit dem vereinbarten Projektumfang.",
-          "capability_line": "Koordinationsprüfungen · Digitale Deliverables"
+          "name": "Bauunternehmen und Ausführungsteams",
+          "description": "Wir unterstützen Bauunternehmen bei der Modellkoordination, Kollisionsprüfung, modellbasierten Mengenermittlung und technischen Dokumentation. Die abgestimmten BIM-Informationen dienen als Grundlage für die Bauausführung und digitale Übergabe.",
+          "capability_line": "Ausführungskoordination · Technische Dokumentation"
         }
       ],
-      "closing_statement": "Unterschiedliche Projektanforderungen. Ein Kooperationsmodell, abgestimmt auf Ihren Leistungsumfang."
+      "closing_statement": "Spezialisierte BIM-Leistungen, abgestimmt auf Ihre Fachdisziplinen, den Leistungsumfang und die Projektanforderungen."
     },
     "finalProjectCta": {
-      "badge": "BIM-ENGINEERING · PROJEKTABWICKLUNG",
-      "headline": "Bereit, Ihr BIM-Projekt voranzubringen?",
-      "desc": "Ob Sie BIM-Modelle entwickeln, Fachdisziplinen koordinieren oder eine digitale Projektübergabe vorbereiten möchten: pyBIM unterstützt Sie mit bedarfsgerechten Ingenieurleistungen, abgestimmt auf Ihren Projektumfang. Unsere Fachleute verbinden bewährte BIM-Verfahren mit eigens entwickelten Automatisierungswerkzeugen, wo dies sinnvoll ist.",
+      "badge": "IHR NÄCHSTES BIM-PROJEKT",
+      "headline": "Gemeinsam an Ihrem BIM-Projekt arbeiten.",
+      "desc": "Von der Fachmodellierung bis zur fachübergreifenden BIM-Koordination bietet pyBIM die spezialisierten Ingenieurleistungen, die Ihr Projekt benötigt. Wir stimmen den Leistungsumfang gemeinsam ab, organisieren die erforderliche Fachkompetenz und erstellen Lieferobjekte nach den vereinbarten Projektanforderungen.",
       "commitments": [
-        "BIM-Modellierung, fachübergreifende Koordination und Modellqualitätssicherung",
-        "Flexibel einsetzbare Ingenieurkompetenz, abgestimmt auf die Projektanforderungen",
-        "Strukturierte BIM-Lieferergebnisse mit fachlicher Qualitätsprüfung"
+        "BIM-Fachmodellierung für Architektur, Tragwerk und TGA",
+        "BIM-Fach- und Gesamtkoordination",
+        "Strukturierte Lieferobjekte und technische Modellprüfungen"
       ],
-      "cardBadge": "PROJEKTANFRAGE · BIM-DIENSTLEISTUNGEN",
-      "cardTitle": "Lassen Sie uns Ihren Projektumfang klären.",
-      "cardDesc": "Beschreiben Sie uns Ihr Vorhaben, die beteiligten Fachdisziplinen, vorhandene Pläne oder Modelle sowie die benötigten Lieferergebnisse. Wir prüfen Ihre Angaben und besprechen mögliche nächste Schritte.",
-      "cta": "PROJEKTANFRAGEFORMULAR ÖFFNEN",
-      "securityNotice": "Sie benötigen eine Vertraulichkeitsvereinbarung (NDA)? Diese können wir vor der Weitergabe sensibler Projektunterlagen besprechen.",
+      "cardBadge": "PROJEKTANFRAGE",
+      "cardTitle": "Beschreiben Sie uns Ihr Projekt.",
+      "cardDesc": "Teilen Sie uns Ihre Projektziele, beteiligten Fachdisziplinen, vorhandenen Unterlagen und benötigten Lieferobjekte mit. Wir prüfen Ihre Anforderungen und besprechen den geeigneten Leistungsumfang sowie die nächsten Schritte.",
+      "cta": "ANFRAGEFORMULAR ÖFFNEN",
+      "securityNotice": "Eine Vertraulichkeitsvereinbarung (NDA) kann vor der Weitergabe vertraulicher Projektunterlagen vereinbart werden.",
       "locationNotice": "Padua, Italien"
     }
   }

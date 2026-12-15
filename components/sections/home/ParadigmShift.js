@@ -45,7 +45,7 @@ export default function ParadigmShift() {
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header (Left-aligned editorial layout) */}
         <div className="max-w-3xl mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary font-mono text-caption font-bold tracking-wider mb-5 shadow-xs select-none">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-blue-700 dark:text-blue-400 font-mono text-caption font-bold tracking-wider mb-5 shadow-xs select-none">
             <span className="w-2 h-2 rounded-full bg-brand-primary" aria-hidden="true" />
             <span>{data.badge}</span>
           </div>

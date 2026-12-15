@@ -7,11 +7,13 @@ import { useLanguage } from "@/lib/LanguageContext";
 
 export default function FAQSection() {
   const [openFaq, setOpenFaq] = useState(0);
-  const { t } = useLanguage();
+  const { t, getLocalizedUrl } = useLanguage();
   const headingId = useId();
+  const formatFaqAnswer = (html) =>
+    html.replace('href="/services"', `href="${getLocalizedUrl("/services")}"`);
 
   const faqs = [
-    { id: "services", q: t("faq.q1"), a: t("faq.a1") },
+    { id: "services", q: t("faq.q1"), a: formatFaqAnswer(t("faq.a1")) },
     { id: "enquiries", q: t("faq.q2"), a: t("faq.a2") },
     { id: "international", q: t("faq.q3"), a: t("faq.a3") },
     { id: "confidentiality", q: t("faq.q4"), a: t("faq.a4") },

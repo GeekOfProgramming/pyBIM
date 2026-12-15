@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2 } from "lucide-react";
+import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useTheme } from "@/lib/ThemeContext";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -12,12 +12,12 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 const navItems = [
   { href: "/", tKey: "header.nav.home" },
   { href: "/services", tKey: "header.nav.services" },
-  { href: "/education", tKey: "header.nav.education" },
 ];
 
 const pyBimLeftMenu = [
   { id: "who_we_are", labelKey: "header.mega.who_we_are", href: "/about" },
   { id: "success_stories", labelKey: "header.mega.success_stories", href: "/success-stories" },
+  { id: "education", labelKey: "header.nav.education", href: "/education" },
   { id: "work_with_us", labelKey: "header.mega.work_with_us", href: "/careers" },
   { id: "contact_us", labelKey: "header.mega.contact_us", href: "/contact" },
 ];
@@ -49,27 +49,62 @@ const pyBimRightMenu = {
     { labelKey: "header.mega.audit", icon: Briefcase, href: "/contact#audit" },
     { labelKey: "header.mega.direct_channels", icon: Building, href: "/contact#direct-channels" },
     { labelKey: "header.mega.roi_matrix", icon: Calculator, href: "/contact#calculator" },
+    { labelKey: "header.mega.early_access", icon: Sparkles, href: "/contact#priority-queue" },
     { labelKey: "header.mega.faq", icon: Cog, href: "/contact#support" },
   ],
+  education: [
+    { labelKey: "header.mega.education_overview", icon: GraduationCap, href: "/education#education-intro" },
+    { labelKey: "header.mega.education_areas", icon: BookOpen, href: "/education#knowledge-areas" },
+  ],
 };
+
+const SCROLL_SHRINK_Y = 56;
+const SCROLL_EXPAND_Y = 12;
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [activeMegaMenuItem, setActiveMegaMenuItem] = useState("who_we_are");
+  const langButtonRef = useRef(null);
   
   const { t, language, changeLanguage, getLanguageHref, getLocalizedUrl } = useLanguage();
   const { theme, mounted } = useTheme();
   const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    let rafId1 = 0;
+    let rafId2 = 0;
+    const syncScrollState = () => {
+      const y = window.scrollY;
+      setIsScrolled((prev) => {
+        if (!prev && y > SCROLL_SHRINK_Y) return true;
+        if (prev && y < SCROLL_EXPAND_Y) return false;
+        return prev;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const scheduleSync = () => {
+      syncScrollState();
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+      rafId1 = requestAnimationFrame(() => {
+        syncScrollState();
+        rafId2 = requestAnimationFrame(syncScrollState);
+      });
+    };
+
+    scheduleSync();
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+    window.addEventListener("load", scheduleSync, { passive: true });
+    window.addEventListener("pageshow", scheduleSync, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId1);
+      cancelAnimationFrame(rafId2);
+      window.removeEventListener("scroll", syncScrollState);
+      window.removeEventListener("load", scheduleSync);
+      window.removeEventListener("pageshow", scheduleSync);
+    };
+  }, [pathname]);
 
   // Synchronize active mega-menu group with current route (e.g. Success Stories when on /success-stories)
   useEffect(() => {
@@ -82,37 +117,62 @@ export default function Header() {
       setActiveMegaMenuItem("work_with_us");
     } else if (pathname.includes("/contact")) {
       setActiveMegaMenuItem("contact_us");
+    } else if (pathname.includes("/education")) {
+      setActiveMegaMenuItem("education");
     }
   }, [pathname]);
 
-  // Close mega menu on Escape key
+  // Close mega menu or language switcher on Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === "Escape" && megaMenuOpen) {
-        setMegaMenuOpen(false);
+      if (e.key === "Escape") {
+        if (megaMenuOpen) {
+          setMegaMenuOpen(false);
+        }
+        if (langOpen) {
+          setLangOpen(false);
+          langButtonRef.current?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [megaMenuOpen]);
+  }, [megaMenuOpen, langOpen]);
+
+  // Reset desktop Mega Menu state when crossing below lg breakpoint (< 1024px)
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const handleBreakpointChange = (e) => {
+      if (!e.matches) {
+        setMegaMenuOpen(false);
+      }
+    };
+    mql.addEventListener("change", handleBreakpointChange);
+    return () => mql.removeEventListener("change", handleBreakpointChange);
+  }, []);
 
   if (pathname?.startsWith("/admin")) return null;
 
-  const logoSrc = (mounted && theme === "dark")
-    ? "/images/shared/brand/logo_white_transparent.png"
-    : "/images/shared/brand/logo_black_transparent.png";
-
   return (
-    <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-all duration-300 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8 transition-all duration-300">
+    <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-[padding,box-shadow,background-color] duration-200 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
         <Link href={`/${language}`} className="flex items-center gap-4 text-left" aria-label={t("header.brand.aria_label")}>
           <div className="flex items-center">
-            <Image 
-              src={logoSrc} 
+            <Image
+              src="/images/shared/brand/logo_black_transparent.png"
               alt={t("header.brand.logo_alt")}
-              width={180} 
-              height={80} 
-              className={`w-auto object-contain transition-all duration-300 ${isScrolled ? "h-10" : "h-14"}`} 
+              width={180}
+              height={80}
+              className={`block dark:hidden w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
+              priority
+            />
+            <Image
+              src="/images/shared/brand/logo_white_transparent.png"
+              alt={t("header.brand.logo_alt")}
+              width={180}
+              height={80}
+              className={`hidden dark:block w-auto object-contain transition-[height] duration-200 ${isScrolled ? "h-10" : "h-14"}`}
               priority
             />
           </div>
@@ -125,7 +185,7 @@ export default function Header() {
               <Link 
                 key={item.href} 
                 href={localizedHref} 
-                className={`transition px-4 py-2 rounded-full font-medium ${isActive ? "text-brand-primary bg-brand-primary/10" : "text-brand-textSecondary hover:text-brand-primary hover:bg-brand-surface"}`}
+                className={`transition px-4 py-2 rounded-full font-medium ${isActive ? "text-blue-700 dark:text-brand-primary bg-brand-primary/10" : "text-brand-textSecondary hover:text-brand-primary hover:bg-brand-surface"}`}
               >
                 {t(item.tKey)}
               </Link>
@@ -135,8 +195,8 @@ export default function Header() {
           {/* Megamenu Trigger */}
           <div 
             className="relative"
-            onMouseEnter={() => setMegaMenuOpen(true)}
-            onMouseLeave={() => setMegaMenuOpen(false)}
+            onPointerEnter={(e) => { if (e.pointerType !== "touch") setMegaMenuOpen(true); }}
+            onPointerLeave={(e) => { if (e.pointerType !== "touch") setMegaMenuOpen(false); }}
           >
             <button 
               id="pybim-megamenu-trigger"
@@ -178,9 +238,9 @@ export default function Header() {
                         onClick={() => setMegaMenuOpen(false)}
                         className={`flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
                           isSelectedGroup
-                            ? 'bg-white dark:bg-slate-800 shadow-sm text-brand-primary font-bold'
+                            ? 'bg-white dark:bg-slate-800 shadow-sm text-brand-primary dark:text-blue-400 font-bold'
                             : isCurrentPath
-                            ? 'text-brand-primary font-semibold bg-white/50 dark:bg-slate-800/40'
+                            ? 'text-brand-primary dark:text-blue-400 font-semibold bg-white/50 dark:bg-slate-800/40'
                             : 'text-brand-textSecondary hover:bg-white dark:hover:bg-slate-800/60 hover:text-brand-primary font-medium'
                         }`}
                       >
@@ -224,7 +284,14 @@ export default function Header() {
 
           {/* Language Dropdown */}
           <div className="relative">
-            <button 
+            <button
+              ref={langButtonRef}
+              id="language-switcher-button"
+              type="button"
+              aria-label={t("header.lang_switcher.aria_label")}
+              aria-haspopup="true"
+              aria-expanded={langOpen}
+              aria-controls="language-switcher-menu"
               onClick={() => setLangOpen(!langOpen)}
               className="flex items-center gap-2 bg-brand-surface border border-brand-border px-3 py-2 rounded-full transition hover:border-brand-primary/50 hover:bg-brand-surfaceHover"
             >
@@ -234,11 +301,11 @@ export default function Header() {
             {langOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setLangOpen(false)}></div>
-                <div className="absolute right-0 mt-2 w-24 bg-brand-base border border-brand-border rounded-xl overflow-hidden shadow-lg z-50">
+                <div id="language-switcher-menu" className="absolute right-0 mt-2 w-24 bg-brand-base border border-brand-border rounded-xl overflow-hidden shadow-lg z-50">
                   {['en', 'it', 'de'].map(lang => {
                     const href = getLanguageHref ? getLanguageHref(lang) : `/${lang}`;
                     const isExternal = href.startsWith('http');
-                    const className = `block w-full text-left px-4 py-3 text-sm font-bold uppercase transition ${language === lang ? 'bg-brand-primary/10 text-brand-primary' : 'text-brand-textSecondary hover:bg-brand-surface'}`;
+                    const className = `block w-full text-left px-4 py-3 text-sm font-bold uppercase transition ${language === lang ? 'bg-brand-primary/10 text-blue-700 dark:text-brand-primary' : 'text-brand-textSecondary hover:bg-brand-surface'}`;
 
                     if (isExternal) {
                       return (

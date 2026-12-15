@@ -29,27 +29,27 @@ export default function CtaLink({
   ...props
 }) {
   const baseClasses =
-    "group inline-flex items-center justify-center text-center font-semibold normal-case text-body-sm tracking-normal transition-all duration-200 rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-brand-base disabled:opacity-50 disabled:pointer-events-none";
+    "group inline-flex items-center justify-center text-center font-semibold normal-case text-body-sm tracking-normal transition-all duration-200 motion-reduce:transition-none rounded-full select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-actionPrimary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-base disabled:opacity-50 disabled:pointer-events-none";
 
   const sizeClasses = "min-h-[48px] sm:min-h-[52px] px-6 sm:px-7 py-3 sm:py-3.5";
 
   let variantClasses = "";
   if (variant === "primary") {
     variantClasses =
-      "bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary shadow-md shadow-brand-actionPrimary/20 hover:shadow-lg hover:shadow-brand-actionPrimary/30 active:scale-[0.99]";
+      "bg-brand-actionPrimary hover:bg-brand-actionPrimaryHover text-brand-actionOnPrimary shadow-md shadow-brand-actionPrimary/20 hover:shadow-lg hover:shadow-brand-actionPrimary/30 active:scale-[0.99] motion-reduce:active:scale-100";
   } else if (variant === "secondary") {
     variantClasses =
-      "bg-brand-surface hover:bg-brand-cardElevated text-brand-textPrimary hover:text-brand-primary border border-brand-border/80 hover:border-brand-primary/40 active:scale-[0.99]";
+      "bg-brand-surface hover:bg-brand-cardElevated text-brand-textPrimary hover:text-brand-primary border border-brand-border/80 hover:border-brand-primary/40 active:scale-[0.99] motion-reduce:active:scale-100";
   } else if (variant === "tertiary") {
     variantClasses =
-      "text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 !p-0 !min-h-0 !rounded-none font-semibold normal-case hover:underline";
+      "text-brand-primary hover:text-brand-primaryHover !p-0 !min-h-0 !rounded-none font-semibold normal-case hover:underline";
   }
 
   const widthClass = fullWidth ? "w-full" : "w-full sm:w-auto";
 
   const defaultIcon = (
     <ArrowRight
-      className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1 shrink-0"
+      className="w-4 h-4 ml-2 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 shrink-0"
       aria-hidden="true"
     />
   );

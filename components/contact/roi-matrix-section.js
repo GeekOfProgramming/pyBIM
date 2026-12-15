@@ -4,6 +4,7 @@ import { useState, useId, useMemo, useRef } from "react";
 import Link from "@/components/layout/LocalizedLink";
 import { ArrowRight, CheckCircle2, AlertCircle, ExternalLink, ChevronDown, ChevronUp, ShieldCheck, Info, Download, FileSpreadsheet } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { useTheme } from "@/lib/ThemeContext";
 import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 import TurnstileWidget from "@/components/common/turnstile-widget";
 import { parseApiResponse, getNetworkErrorMessage } from "@/lib/apiResponse";
@@ -45,8 +46,65 @@ import {
  */
 export default function RoiMatrixSection() {
   const { t, language } = useLanguage();
+  const { theme } = useTheme();
   const headingId = useId();
   const turnstileRef = useRef(null);
+  const [invalidField, setInvalidField] = useState(null);
+
+  const numberLocale = language === "it" ? "it-IT" : language === "de" ? "de-DE" : "en-US";
+  const formatHours = (val) =>
+    new Intl.NumberFormat(numberLocale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(val);
+  const formatCurrency = (val) =>
+    new Intl.NumberFormat(numberLocale, {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(val);
+  const formatReferenceHours = (val) =>
+    new Intl.NumberFormat(numberLocale, {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 1,
+    }).format(val);
+  const translateValidationError = (validation) => {
+    const firstCode = Object.values(validation?.errorCodes || {})[0];
+    if (firstCode) {
+      const key = `roi.validation.code_${firstCode}`;
+      const translated = t(key);
+      if (translated && translated !== key) return translated;
+    }
+    return Object.values(validation?.errors || {})[0] || t("roi.validation.required_fields");
+  };
+  const resolveRoiApiError = (parsed, status) => {
+    const data = parsed?.data;
+    if (data?.errorCode) {
+      const valKey = `roi.validation.code_${data.errorCode}`;
+      const valMsg = t(valKey);
+      if (valMsg && valMsg !== valKey) return valMsg;
+    }
+    if (data?.code) {
+      const normalizedCode =
+        data.code === "TURNSTILE_CONFIGURATION_ERROR" || data.code === "TURNSTILE_TEST_KEY_IN_PRODUCTION"
+          ? "TURNSTILE_SERVICE_UNAVAILABLE"
+          : data.code.startsWith("TURNSTILE_") &&
+              data.code !== "TURNSTILE_TOKEN_REQUIRED" &&
+              data.code !== "TURNSTILE_EXPIRED_OR_DUPLICATE" &&
+              data.code !== "TURNSTILE_SERVICE_UNAVAILABLE"
+            ? "TURNSTILE_VERIFICATION_FAILED"
+            : data.code;
+      const apiKey = `roi.api_err.${normalizedCode}`;
+      const apiMsg = t(apiKey);
+      if (apiMsg && apiMsg !== apiKey) return apiMsg;
+    }
+    if (status === 429) return t("roi.api_err.RATE_LIMIT_EXCEEDED");
+    if (status === 409) return t("roi.api_err.EMAIL_CONFLICT");
+    if (status === 403) return t("roi.api_err.TURNSTILE_VERIFICATION_FAILED");
+    if (status >= 500) return t("roi.api_err.INTERNAL_SERVER_ERROR");
+    return t("roi.access.err_default");
+  };
 
   // Group 01: Quick Estimate Operational Inputs
   const [modelerCount, setModelerCount] = useState(String(BENCHMARK_DEFAULTS.MODELER_COUNT));
@@ -83,6 +141,7 @@ export default function RoiMatrixSection() {
   const handleInputChange = (setter) => (val) => {
     setter(val);
     pendingAttemptRef.current = null;
+    if (invalidField) setInvalidField(null);
     if (verificationResult) {
       setVerificationResult(null);
     }
@@ -91,6 +150,7 @@ export default function RoiMatrixSection() {
   const updateIdentity = (field, value) => {
     setBusinessIdentity((prev) => ({ ...prev, [field]: value }));
     pendingAttemptRef.current = null;
+    if (invalidField === field) setInvalidField(null);
     if (verificationResult) {
       setVerificationResult(null);
     }
@@ -99,6 +159,7 @@ export default function RoiMatrixSection() {
   const handleRateTypeChange = (newType) => {
     setRateType(newType);
     pendingAttemptRef.current = null;
+    if (invalidField) setInvalidField(null);
     if (verificationResult) {
       setVerificationResult(null);
     }
@@ -161,9 +222,17 @@ export default function RoiMatrixSection() {
     advJudgmentHours,
   ]);
 
+  const focusRoiField = (fieldId) => {
+    if (typeof document !== "undefined") {
+      const el = document.getElementById(fieldId);
+      if (el && typeof el.focus === "function") el.focus();
+    }
+  };
+
   const handleVerifyEligibility = async (e) => {
     e.preventDefault();
     setVerificationResult(null);
+    setInvalidField(null);
 
     // 1. Client-side Quick Estimate validation
     const quickValidation = validateQuickEstimate({
@@ -176,8 +245,11 @@ export default function RoiMatrixSection() {
     });
 
     if (!quickValidation.valid) {
-      const firstError = Object.values(quickValidation.errors)[0];
-      setVerificationResult({ ok: false, error: firstError });
+      const errKeys = Object.keys(quickValidation.errors || {});
+      if (errKeys.includes("modelerCount")) { setInvalidField("modelerCount"); focusRoiField("roi-modeler-count"); }
+      else if (errKeys.includes("hourlyRate")) { setInvalidField("hourlyRate"); focusRoiField("roi-hourly-rate"); }
+      else if (errKeys.includes("workingWeeks")) { setInvalidField("workingWeeks"); focusRoiField("roi-working-weeks"); }
+      setVerificationResult({ ok: false, error: translateValidationError(quickValidation) });
       return;
     }
 
@@ -192,23 +264,37 @@ export default function RoiMatrixSection() {
       });
 
       if (!advancedValidation.valid) {
-        const firstError = Object.values(advancedValidation.errors)[0];
-        setVerificationResult({ ok: false, error: firstError });
+        setInvalidField("advanced");
+        focusRoiField("roi-adv-search");
+        setVerificationResult({ ok: false, error: translateValidationError(advancedValidation) });
         return;
       }
     }
 
     // 3. Client-side Business Identity validation
-    if (!businessIdentity.name.trim() || !businessIdentity.companyName.trim() || !businessIdentity.email.trim()) {
-      setVerificationResult({
-        ok: false,
-        error: t("roi.validation.required_fields"),
-      });
+    if (!businessIdentity.name.trim()) {
+      setInvalidField("name");
+      focusRoiField("roi-client-name");
+      setVerificationResult({ ok: false, error: t("roi.validation.required_fields") });
+      return;
+    }
+    if (!businessIdentity.companyName.trim()) {
+      setInvalidField("companyName");
+      focusRoiField("roi-client-company");
+      setVerificationResult({ ok: false, error: t("roi.validation.required_fields") });
+      return;
+    }
+    if (!businessIdentity.email.trim()) {
+      setInvalidField("email");
+      focusRoiField("roi-client-email");
+      setVerificationResult({ ok: false, error: t("roi.validation.required_fields") });
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(businessIdentity.email.trim())) {
+      setInvalidField("email");
+      focusRoiField("roi-client-email");
       setVerificationResult({
         ok: false,
         error: t("roi.validation.invalid_email"),
@@ -217,6 +303,8 @@ export default function RoiMatrixSection() {
     }
 
     if (!businessIdentity.privacyAccepted) {
+      setInvalidField("privacyAccepted");
+      focusRoiField("roi-privacy-consent");
       setVerificationResult({
         ok: false,
         error: t("roi.validation.privacy_required"),
@@ -349,7 +437,7 @@ export default function RoiMatrixSection() {
       if (!parsed.ok) {
         setVerificationResult({
           ok: false,
-          error: parsed.error || t("roi.access.err_default"),
+          error: resolveRoiApiError(parsed, response.status),
         });
         if (turnstileRef.current?.reset) turnstileRef.current.reset();
         setTurnstileToken("");
@@ -505,13 +593,8 @@ export default function RoiMatrixSection() {
                       </thead>
                       <tbody className="divide-y divide-brand-border/40">
                         {Object.values(previewData.scenarios).map((scenario) => {
-                          const formattedHours = scenario.annualRecoveredHours.toLocaleString(undefined, {
-                            minimumFractionDigits: 1,
-                            maximumFractionDigits: 1,
-                          });
-                          const formattedValue = `€${scenario.annualIllustrativeValue.toLocaleString(undefined, {
-                            maximumFractionDigits: 0,
-                          })}`;
+                          const formattedHours = formatHours(scenario.annualRecoveredHours);
+                          const formattedValue = formatCurrency(scenario.annualIllustrativeValue);
                           return (
                             <tr key={scenario.id} className="h-[52px] transition-colors hover:bg-brand-surface/40">
                               <td className="py-2 px-2 text-left font-mono font-semibold text-sm text-brand-textPrimary">
@@ -534,7 +617,11 @@ export default function RoiMatrixSection() {
                   <div className="pt-2 border-t border-brand-border/60 space-y-1.5">
                     <div className="flex items-center gap-1.5 text-technical font-mono text-brand-textSecondary font-medium">
                       <Info className="w-3.5 h-3.5 shrink-0 text-brand-primary" aria-hidden="true" />
-                      <span>{previewData.baseline.valuationTypeLabel}</span>
+                      <span>
+                        {rateType === "internal_labor"
+                          ? t("roi.preview.metric_internal_labor_value")
+                          : t("roi.preview.metric_consulting_value")}
+                      </span>
                     </div>
                     <p className="text-caption text-brand-textSecondary leading-relaxed">
                       {t("roi.preview.disclaimer_short")}
@@ -568,7 +655,8 @@ export default function RoiMatrixSection() {
                             {t("roi.preview.calc_annual_search_hours")}
                           </span>
                           <span className="text-brand-primary font-bold tabular-nums">
-                            {previewData.baseline.annualRepetitiveHoursTeam.toLocaleString()} hrs/yr
+                            {formatReferenceHours(previewData.baseline.annualRepetitiveHoursTeam)}{" "}
+                            {t("roi.units.hrs_yr")}
                           </span>
                         </div>
                         <p>
@@ -587,14 +675,14 @@ export default function RoiMatrixSection() {
                           • {t("roi.preview.calc_implementation")}
                         </p>
                         <p className="pt-1 text-[11px] border-t border-brand-border/50 text-brand-textSecondary/90">
-                          {previewData.disclaimer}
+                          {t("roi.preview.disclaimer")}
                         </p>
                       </div>
                     )}
                   </div>
                 </div>
               ) : (
-                <div className="w-full p-4 rounded-2xl bg-brand-base border border-brand-border space-y-3">
+                <div role="status" aria-live="polite" className="w-full p-4 rounded-2xl bg-brand-base border border-brand-border space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-brand-border/60">
                     <h3 className="text-base font-bold text-brand-textPrimary leading-snug">
                       {t("roi.preview.group_title")}
@@ -627,11 +715,11 @@ export default function RoiMatrixSection() {
                   {t("roi.citation.title")}
                 </span>
                 <span className="text-[11px] font-mono text-brand-textSecondary">
-                  2025 Study
+                  {t("roi.citation.study_badge")}
                 </span>
               </div>
               <p className="text-body-sm text-brand-textPrimary font-medium mb-3 leading-snug">
-                &ldquo;{t("roi.citation.finding") || AUTODESK_CITATION.finding}&rdquo;
+                {t("roi.citation.finding") || AUTODESK_CITATION.finding}
               </p>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-brand-primary font-medium mb-3">
                 <a
@@ -639,7 +727,7 @@ export default function RoiMatrixSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:underline"
-                  title="Autodesk 2025 State of Design & Make: Spotlight on Construction Primary Report"
+                  title={t("roi.citation.primary_link_title")}
                 >
                   <span>{t("roi.citation.primary_link")}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -650,7 +738,7 @@ export default function RoiMatrixSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:underline"
-                  title="Autodesk EMEA Construction Spotlight Blog"
+                  title={t("roi.citation.blog_link_title")}
                 >
                   <span>{t("roi.citation.blog_link")}</span>
                   <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -747,8 +835,9 @@ export default function RoiMatrixSection() {
                         <div className="inline-flex rounded-xl p-1 bg-brand-base border border-brand-border/80">
                           <button
                             type="button"
+                            aria-pressed={rateType === "consulting"}
                             onClick={() => handleRateTypeChange("consulting")}
-                            className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
+                            className={`px-3 py-1 rounded-lg text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                               rateType === "consulting"
                                 ? "bg-brand-primary text-white shadow-xs"
                                 : "text-brand-textSecondary hover:text-brand-textPrimary"
@@ -758,8 +847,9 @@ export default function RoiMatrixSection() {
                           </button>
                           <button
                             type="button"
+                            aria-pressed={rateType === "internal_labor"}
                             onClick={() => handleRateTypeChange("internal_labor")}
-                            className={`px-3 py-1 rounded-lg text-xs font-medium transition ${
+                            className={`px-3 py-1 rounded-lg text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary ${
                               rateType === "internal_labor"
                                 ? "bg-brand-primary text-white shadow-xs"
                                 : "text-brand-textSecondary hover:text-brand-textPrimary"
@@ -800,7 +890,7 @@ export default function RoiMatrixSection() {
                           step="1"
                           value={modelerCount}
                           onChange={(e) => handleInputChange(setModelerCount)(e.target.value)}
-                          placeholder="e.g. 1"
+                          placeholder={t("roi.inputs.modeler_count_ph")}
                           className="w-full h-11 rounded-xl border border-brand-border bg-brand-base px-3.5 text-sm font-semibold text-center tabular-nums text-brand-textPrimary placeholder:text-brand-textSecondary/70 placeholder:font-normal outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                       </div>
@@ -829,7 +919,7 @@ export default function RoiMatrixSection() {
                           id="roi-hourly-rate"
                           type="number"
                           required={rateType === "internal_labor"}
-                          min="1"
+                          min="0.01"
                           max="2000"
                           step="any"
                           value={rateType === "consulting" ? consultingRate : internalLaborRate}
@@ -841,7 +931,7 @@ export default function RoiMatrixSection() {
                               handleInputChange(setInternalLaborRate)(val);
                             }
                           }}
-                          placeholder={rateType === "consulting" ? "85" : "e.g. 45"}
+                          placeholder={rateType === "consulting" ? "85" : t("roi.inputs.hourly_rate_internal_ph")}
                           className="w-full h-11 rounded-xl border border-brand-border bg-brand-base px-3.5 text-sm font-semibold text-center tabular-nums text-brand-textPrimary placeholder:text-brand-textSecondary/70 placeholder:font-normal outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         />
                       </div>
@@ -887,20 +977,25 @@ export default function RoiMatrixSection() {
                           {t("roi.inputs.region_label")}
                         </label>
                         <span className="text-[11px] font-sans text-brand-textSecondary">
-                          {REGIONAL_CONTEXTS[region]?.name}
+                          {t(`roi.inputs.region_${region}`)}
                         </span>
                       </div>
-                      <select
-                        id="roi-region"
-                        value={region}
-                        onChange={(e) => handleInputChange(setRegion)(e.target.value)}
-                        className="w-full rounded-xl border border-brand-border bg-brand-base px-3.5 py-2.5 text-body-sm font-medium text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
-                      >
-                        <option value="global">{t("roi.inputs.region_global")}</option>
-                        <option value="dach">{t("roi.inputs.region_dach")}</option>
-                        <option value="it">{t("roi.inputs.region_it")}</option>
-                        <option value="uk">{t("roi.inputs.region_uk")}</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          id="roi-region"
+                          value={region}
+                          onChange={(e) => handleInputChange(setRegion)(e.target.value)}
+                          className="w-full appearance-none rounded-xl border border-brand-border bg-brand-base px-3.5 py-2.5 pr-10 text-body-sm font-medium text-brand-textPrimary outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                        >
+                          <option value="global" className="text-brand-textPrimary bg-brand-base dark:bg-slate-900">{t("roi.inputs.region_global")}</option>
+                          <option value="dach" className="text-brand-textPrimary bg-brand-base dark:bg-slate-900">{t("roi.inputs.region_dach")}</option>
+                          <option value="it" className="text-brand-textPrimary bg-brand-base dark:bg-slate-900">{t("roi.inputs.region_it")}</option>
+                          <option value="uk" className="text-brand-textPrimary bg-brand-base dark:bg-slate-900">{t("roi.inputs.region_uk")}</option>
+                        </select>
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-brand-textSecondary" aria-hidden="true">
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
+                        </div>
+                      </div>
                       <p className="text-[11px] text-brand-textSecondary leading-relaxed pt-0.5">
                         {t("roi.inputs.region_help")}
                       </p>
@@ -913,40 +1008,42 @@ export default function RoiMatrixSection() {
                 {/* --------------------------------------------------- */}
                 <div className="rounded-2xl border border-brand-border bg-brand-surface/40 overflow-hidden">
                   <button
+                    id="roi-advanced-toggle"
                     type="button"
                     onClick={() => {
                       setShowAdvanced((prev) => {
                         const next = !prev;
                         if (next && advSearchHours === "0") {
-                          setAdvSearchHours(searchHours);
+                          setAdvSearchHours(String(AUTODESK_REFERENCE_HOURS_PER_WEEK));
                         }
                         return next;
                       });
                       if (verificationResult) setVerificationResult(null);
                     }}
-                    className="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-brand-surface transition"
+                    className="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left hover:bg-brand-surface transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-primary"
                     aria-expanded={showAdvanced}
+                    aria-controls="roi-advanced-panel"
                   >
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-primary flex items-center gap-2">
+                    <span className="min-w-0 text-xs font-mono font-bold uppercase tracking-wider text-brand-primary flex items-center gap-2 whitespace-normal break-words">
                       {showAdvanced ? (
                         <>
-                          <ChevronUp className="w-4 h-4" />
+                          <ChevronUp className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{t("roi.advanced.toggle_close")}</span>
                         </>
                       ) : (
                         <>
-                          <ChevronDown className="w-4 h-4" />
+                          <ChevronDown className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{t("roi.advanced.toggle_open")}</span>
                         </>
                       )}
                     </span>
-                    <span className="text-[11px] font-mono text-brand-textSecondary">
-                      {showAdvanced ? "Active (Zero Double-Counting)" : "Optional Granularity"}
+                    <span className="shrink-0 text-right text-[11px] font-mono text-brand-textSecondary">
+                      {showAdvanced ? t("roi.advanced.badge_active") : t("roi.advanced.badge_optional")}
                     </span>
                   </button>
 
                   {showAdvanced && (
-                    <div className="p-5 pt-3 border-t border-brand-border/70 space-y-3.5 animate-in fade-in duration-200">
+                    <div id="roi-advanced-panel" className="p-5 pt-3 border-t border-brand-border/70 space-y-3.5 animate-in fade-in duration-200">
                       <p className="text-caption text-brand-textSecondary leading-relaxed">
                         {t("roi.advanced.desc")}
                       </p>
@@ -1108,10 +1205,12 @@ export default function RoiMatrixSection() {
                           id="roi-client-name"
                           type="text"
                           required
+                          aria-invalid={invalidField === "name"}
+                          aria-describedby={invalidField === "name" ? "roi-verification-status" : undefined}
                           value={businessIdentity.name}
                           onChange={(e) => updateIdentity("name", e.target.value)}
                           placeholder={t("roi.access.name_ph")}
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${invalidField === "name" ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
                       </div>
 
@@ -1127,10 +1226,12 @@ export default function RoiMatrixSection() {
                           id="roi-client-company"
                           type="text"
                           required
+                          aria-invalid={invalidField === "companyName"}
+                          aria-describedby={invalidField === "companyName" ? "roi-verification-status" : undefined}
                           value={businessIdentity.companyName}
                           onChange={(e) => updateIdentity("companyName", e.target.value)}
                           placeholder={t("roi.access.company_ph")}
-                          className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                          className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${invalidField === "companyName" ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                         />
                       </div>
                     </div>
@@ -1147,12 +1248,14 @@ export default function RoiMatrixSection() {
                         id="roi-client-email"
                         type="email"
                         required
+                        aria-invalid={invalidField === "email"}
+                        aria-describedby={invalidField === "email" ? "roi-email-guidance roi-verification-status" : "roi-email-guidance"}
                         value={businessIdentity.email}
                         onChange={(e) => updateIdentity("email", e.target.value)}
                         placeholder={t("roi.access.email_ph")}
-                        className="w-full rounded-2xl border border-brand-border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                        className={`w-full rounded-2xl border bg-brand-surface px-4 py-3 text-body-sm text-brand-textPrimary placeholder:text-brand-textSecondary/70 outline-none transition focus:border-brand-primary focus:ring-1 focus:ring-brand-primary ${invalidField === "email" ? "border-rose-500 dark:border-rose-400" : "border-brand-border"}`}
                       />
-                      <p className="text-[11px] text-brand-textSecondary pt-0.5">
+                      <p id="roi-email-guidance" className="text-[11px] text-brand-textSecondary pt-0.5">
                         {t("roi.access.email_guidance")}
                       </p>
                     </div>
@@ -1162,6 +1265,8 @@ export default function RoiMatrixSection() {
                       <TurnstileWidget
                         ref={turnstileRef}
                         action="roi_matrix"
+                        language={language}
+                        theme={theme === "dark" ? "dark" : "light"}
                         onVerify={(token) => setTurnstileToken(token)}
                         onError={() => setTurnstileToken("")}
                         onExpire={() => setTurnstileToken("")}
@@ -1175,6 +1280,8 @@ export default function RoiMatrixSection() {
                         type="checkbox"
                         id="roi-privacy-consent"
                         checked={businessIdentity.privacyAccepted}
+                        aria-invalid={invalidField === "privacyAccepted"}
+                        aria-describedby={invalidField === "privacyAccepted" ? "roi-verification-status" : undefined}
                         onChange={(e) => updateIdentity("privacyAccepted", e.target.checked)}
                         className="mt-1 w-4 h-4 rounded border-brand-border bg-brand-surface text-brand-primary focus:ring-brand-primary cursor-pointer"
                       />
@@ -1208,6 +1315,9 @@ export default function RoiMatrixSection() {
                     {/* Verification Result Display */}
                     {verificationResult && (
                       <div
+                        id="roi-verification-status"
+                        role={verificationResult.ok ? "status" : "alert"}
+                        aria-live="polite"
                         className={`p-4 rounded-2xl border flex flex-col gap-2 text-body-sm ${
                           verificationResult.ok
                             ? "bg-emerald-500/10 border-emerald-500/25 text-brand-textPrimary"

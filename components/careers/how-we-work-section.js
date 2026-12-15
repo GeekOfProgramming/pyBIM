@@ -102,7 +102,7 @@ export default function HowWeWorkSection() {
           {/* ========================================================= */}
           <motion.div
             variants={itemVariants}
-            className="lg:col-span-4 flex flex-col items-start text-left"
+            className="lg:col-span-4 min-w-0 flex flex-col items-start text-left"
           >
             {/* Eyebrow */}
             <div className="flex items-center gap-3 mb-4">
@@ -115,7 +115,7 @@ export default function HowWeWorkSection() {
             {/* Section Headline (H2) */}
             <h2
               id={titleId}
-              className="text-3xl sm:text-[34px] lg:text-section font-extrabold tracking-tight text-brand-textPrimary leading-[1.2] mb-5"
+              className="w-full text-3xl sm:text-[34px] lg:text-section font-extrabold tracking-tight text-brand-textPrimary leading-[1.2] mb-5 whitespace-normal break-words [overflow-wrap:anywhere] hyphens-auto"
             >
               {t("careers.culture.title")}
             </h2>

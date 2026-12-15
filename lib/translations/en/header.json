@@ -28,7 +28,11 @@
   "header.mega.audit": "Technical & AI Audit",
   "header.mega.direct_channels": "Direct Channels",
   "header.mega.roi_matrix": "Algorithmic ROI Matrix",
+  "header.mega.early_access": "Early Access",
   "header.mega.faq": "FAQ",
+  "header.mega.education_overview": "Education Overview",
+  "header.mega.education_areas": "Planned Learning Areas",
   "header.portal_btn": "Client Portal",
-  "header.mega.aria_label": "pyBIM Menu"
+  "header.mega.aria_label": "pyBIM Menu",
+  "header.lang_switcher.aria_label": "Change language"
 }

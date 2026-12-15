@@ -230,7 +230,7 @@ console.log("6. Testing Support Lead Notification to support@pybim.com (14 field
   assert.ok(email.text.includes("Customer-Supplied Custom Rate"), "6. Rate Origin");
   assert.ok(email.text.includes("8"), "7. BIM Professionals");
   assert.ok(email.text.includes("46"), "8. Effective Working Weeks");
-  assert.ok(email.text.includes("Regional Market Context: UK / International Practice (Informational)"), "8b. Regional Context");
+  assert.ok(email.text.includes("Regional Market Context: UK / International (Informational)"), "8b. Regional Context");
   assert.ok(email.text.includes("13 hrs/week/person"), "9. Autodesk Benchmark");
   assert.ok(email.text.includes("10%"), "10. Verification Allowance");
   assert.ok(email.text.includes("20% Adoption"), "11a. Scenario 20");
@@ -241,10 +241,12 @@ console.log("6. Testing Support Lead Notification to support@pybim.com (14 field
   assert.ok(email.text.includes("Protected Engineering Judgment: 9 hrs/wk"), "12. Diagnostic Assessment");
   assert.ok(email.text.includes(notifJson.referenceId), "13. Export Reference");
   assert.ok(email.text.includes("EXPORT_INITIATED"), "14. Event status");
+  assert.ok(email.text.includes("The browser download is attempted after a successful API response."), "14b. Accurate download lifecycle wording in text");
 
   // Verify HTML body contains escaped values
   assert.ok(email.html.includes("Imperial Architecture Ltd"));
   assert.ok(email.html.includes("EXPORT_INITIATED"));
+  assert.ok(email.html.includes("The browser download is attempted after a successful API response."), "14c. Accurate download lifecycle wording in HTML");
 }
 console.log("   ✓ Support notification sent to support@pybim.com with all 14 required fields");
 

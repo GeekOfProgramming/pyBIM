@@ -487,11 +487,11 @@ console.log("   ✓ parseApiResponse safely handles HTML 429/403, JSON errors, 5
 const contactSource = fs.readFileSync("components/pages/contact-page-layout.js", "utf-8");
 assert.ok(contactSource.includes("submissionId"), "Contact form must integrate submissionId");
 assert.ok(contactSource.includes("parseApiResponse"), "Contact form must use parseApiResponse");
-assert.ok(contactSource.includes("getNetworkErrorMessage"), "Contact form must use getNetworkErrorMessage");
+assert.ok(contactSource.includes("resolvePublicFormCaughtError") || contactSource.includes("getNetworkErrorMessage"), "Contact form must use localized network error handling");
 
 const queueSource = fs.readFileSync("components/sections/priority-queue-section.js", "utf-8");
 assert.ok(queueSource.includes("submissionId"), "PriorityQueue must integrate submissionId");
 assert.ok(queueSource.includes("parseApiResponse"), "PriorityQueue must use parseApiResponse");
-assert.ok(queueSource.includes("getNetworkErrorMessage"), "PriorityQueue must use getNetworkErrorMessage");
+assert.ok(queueSource.includes("resolvePublicFormCaughtError") || queueSource.includes("getNetworkErrorMessage"), "PriorityQueue must use localized network error handling");
 
 console.log("   ✓ Contact and Early Access components verify submissionId and resilient response parsing\n");

@@ -6,7 +6,7 @@ import Link from "@/components/layout/LocalizedLink";
 import LegalPageShell, { LegalPageSection } from "@/components/common/LegalPageShell";
 
 export default function PrivacyPolicyClient() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <LegalPageShell>
@@ -20,7 +20,7 @@ export default function PrivacyPolicyClient() {
           <ol className="flex items-center gap-2 text-xs font-mono text-brand-textSecondary">
             <li>
               <Link href="/" className="hover:text-brand-primary transition-colors">
-                pybim.com
+                {language === "it" ? "pybim.it" : "pybim.com"}
               </Link>
             </li>
             <li aria-hidden="true" className="text-brand-border">/</li>
@@ -38,7 +38,7 @@ export default function PrivacyPolicyClient() {
             </div>
             <div>
               <span className="text-technical font-mono uppercase tracking-wider text-brand-primary font-semibold block mb-1">
-                Data Protection & Compliance
+                {t("privacy.hero.eyebrow")}
               </span>
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-brand-textPrimary">
                 {t("privacy.hero.title")}
@@ -64,7 +64,7 @@ export default function PrivacyPolicyClient() {
           >
             <div className="flex items-start justify-between flex-wrap gap-3">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-brand-primary border border-brand-primary/20">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-technical font-mono font-semibold uppercase tracking-wider bg-brand-primary/10 text-blue-700 dark:text-blue-400 border border-brand-primary/20">
                   <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {t("privacy.iubenda.badge")}
                 </span>
@@ -167,6 +167,14 @@ export default function PrivacyPolicyClient() {
                   {t("privacy.sec2.item2.desc")}
                 </p>
               </div>
+              <div className="rounded-xl border border-brand-border bg-brand-surface p-4 sm:p-5 space-y-1.5">
+                <strong className="text-sm font-semibold text-brand-textPrimary block">
+                  {t("privacy.sec2.item3.title")}
+                </strong>
+                <p className="text-[15px] text-brand-textSecondary leading-[1.7]">
+                  {t("privacy.sec2.item3.desc")}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -211,6 +219,10 @@ export default function PrivacyPolicyClient() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec3.item4")}</span>
               </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec3.item5")}</span>
+              </li>
             </ul>
           </div>
 
@@ -242,6 +254,10 @@ export default function PrivacyPolicyClient() {
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec4.item3")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec4.item4")}</span>
               </li>
             </ul>
           </div>
@@ -283,6 +299,10 @@ export default function PrivacyPolicyClient() {
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec5.item3")}</span>
               </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec5.item4")}</span>
+              </li>
             </ul>
           </div>
 
@@ -314,6 +334,14 @@ export default function PrivacyPolicyClient() {
               <li className="flex items-start gap-2.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
                 <span className="leading-[1.7]">{t("privacy.sec6.item3")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec6.item4")}</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2.5 shrink-0" />
+                <span className="leading-[1.7]">{t("privacy.sec6.item5")}</span>
               </li>
             </ul>
           </div>

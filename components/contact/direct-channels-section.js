@@ -3,6 +3,7 @@
 import { useId } from "react";
 import { Mail, Linkedin, Github, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
+import { getBusinessEmail } from "@/lib/site-copy";
 import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
 
 /**
@@ -25,8 +26,9 @@ import EngineeringBackdrop from "@/components/ui/engineering-backdrop";
  * - Complete localization (EN, IT, DE) with zero hardcoded user-facing strings
  */
 export default function DirectChannelsSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const headingId = useId();
+  const businessEmail = getBusinessEmail(language);
 
   const channels = [
     {
@@ -35,8 +37,8 @@ export default function DirectChannelsSection() {
       iconWrapClass:
         "bg-brand-primary/10 text-brand-primary border-brand-primary/25",
       title: t("contact.channels.email.title"),
-      destinationDisplay: "info@pybim.com",
-      destinationHref: "mailto:info@pybim.com",
+      destinationDisplay: businessEmail,
+      destinationHref: `mailto:${businessEmail}`,
       description: t("contact.channels.email.desc"),
       ctaLabel: t("contact.channels.email.cta"),
       isExternal: false,

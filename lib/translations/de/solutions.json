@@ -1,0 +1,13 @@
+{
+  "solutions.meta.eyebrow": "Lösungsstruktur-Grundlage",
+  "solutions.meta.title": "Zielgruppenspezifische Lösungen",
+  "solutions.meta.subtitle": "Interne Strukturgrundlage zur Einordnung freigegebener spezialisierter BIM-Ingenieurleistungen der Phase I nach verifizierten Zielgruppen. Nicht veröffentlicht.",
+  "solutions.status.unpublished_notice": "Diese Grundlage befindet sich in Vorbereitung und ist erst nach Freigabe der Zielgruppenanalyse und Leistungszuordnung öffentlich verfügbar.",
+  "solutions.sections.needs_title": "Anforderungen & Herausforderungen",
+  "solutions.sections.capabilities_title": "Engineering-Kompetenzen",
+  "solutions.sections.workflows_title": "Anwendbare Leistungen & Workflows",
+  "solutions.sections.deliverables_title": "Erwartete Ergebnisse",
+  "solutions.sections.evidence_title": "Freigegebene Referenzen",
+  "solutions.sections.contact_title": "Kontaktweg",
+  "solutions.cta.contact": "pyBIM kontaktieren"
+}

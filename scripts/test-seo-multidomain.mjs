@@ -575,12 +575,33 @@ console.log('13. Testing Brand Entity Architecture, JSON-LD Linkage & Content In
 
 import { siteMetadata } from '../lib/site-copy.js';
 
-// 13a. Approved 4-Pillar Brand Description
+// 13a. Approved Organization Description (Specialist BIM Engineering & Connected BIM R&D)
 const orgDesc = siteMetadata.organizationDescription;
-assert.ok(orgDesc.includes('BIM engineering') && orgDesc.includes('digital delivery'), 'Pillar 1: BIM Engineering & Digital Delivery must be present');
-assert.ok(orgDesc.includes('software automation') || orgDesc.includes('Revit API'), 'Pillar 2: Software Engineering & Custom Automation must be present');
-assert.ok(orgDesc.includes('AI') && orgDesc.includes('LLM'), 'Pillar 3: AI & LLM Development must be present');
-assert.ok(orgDesc.includes('AEC'), 'Pillar 4: AEC industry focus must be present');
+assert.ok(
+  /\bbim\s+specialist\s+engineering\s+services\b|\bspecialist\s+bim\s+engineering\b/i.test(orgDesc),
+  'Organization description must state specialist BIM engineering services'
+);
+assert.ok(
+  /architectural/i.test(orgDesc) && /structural/i.test(orgDesc) && /\bmep\b/i.test(orgDesc) && /modeling/i.test(orgDesc),
+  'Organization description must cover architectural, structural, and MEP modeling'
+);
+assert.ok(
+  /multidisciplinary\s+coordination/i.test(orgDesc) && /qa\/qc/i.test(orgDesc),
+  'Organization description must cover multidisciplinary coordination and QA/QC'
+);
+assert.ok(
+  /scan-to-bim/i.test(orgDesc) && /cad-to-bim/i.test(orgDesc),
+  'Organization description must cover Scan-to-BIM and CAD-to-BIM'
+);
+assert.ok(
+  /computational\s+design/i.test(orgDesc) && /revit\s+automation/i.test(orgDesc),
+  'Organization description must cover computational design and Revit automation'
+);
+assert.ok(/\baec\b/i.test(orgDesc), 'Organization description must state AEC industry focus');
+assert.ok(
+  /internal\s+r&d/i.test(orgDesc) && /connected\s+bim\s+automation/i.test(orgDesc),
+  'Organization description must state internal R&D into connected BIM automation'
+);
 
 // 13b. Verify Homepage JSON-LD Schema file contents
 const homePageFile = fs.readFileSync(new URL('../app/[locale]/page.js', import.meta.url), 'utf8');

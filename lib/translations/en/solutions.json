@@ -1,0 +1,13 @@
+{
+  "solutions.meta.eyebrow": "Engineering Solutions Foundation",
+  "solutions.meta.title": "Audience-Specific Solutions",
+  "solutions.meta.subtitle": "Internal structural foundation for organizing approved Phase I specialist BIM engineering services around verified target audiences. Not published.",
+  "solutions.status.unpublished_notice": "This solutions foundation is in preparation and not publicly available until audience research and service mappings are approved.",
+  "solutions.sections.needs_title": "Needs & Challenges",
+  "solutions.sections.capabilities_title": "Engineering Capabilities",
+  "solutions.sections.workflows_title": "Applicable Services & Workflows",
+  "solutions.sections.deliverables_title": "Expected Deliverables",
+  "solutions.sections.evidence_title": "Approved References",
+  "solutions.sections.contact_title": "Contact Pathway",
+  "solutions.cta.contact": "Contact pyBIM"
+}
