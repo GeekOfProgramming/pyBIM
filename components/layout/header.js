@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Code2, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen, Sparkles } from "lucide-react";
+import { Globe, ChevronDown, ChevronRight, Briefcase, FileText, Users, Building, Activity, Shield, Terminal, Cog, Calculator, UserCircle, Cpu, GitBranch, Layers, FileCheck2, GraduationCap, BookOpen, Sparkles } from "lucide-react";
 import { useLanguage } from "@/lib/LanguageContext";
 import { useTheme } from "@/lib/ThemeContext";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -27,7 +27,6 @@ const pyBimRightMenu = {
     { labelKey: "header.mega.manifesto", icon: Terminal, href: "/about#manifesto" },
     { labelKey: "header.mega.philosophy", icon: Layers, href: "/about#philosophy" },
     { labelKey: "header.mega.journey", icon: Activity, href: "/about#journey" },
-    { labelKey: "header.mega.tech_stack", icon: Code2, href: "/about#tech-stack" },
     { labelKey: "header.mega.impact", icon: FileCheck2, href: "/about#impact" },
     { labelKey: "header.mega.collaboration", icon: Briefcase, href: "/about#collaboration" },
     { labelKey: "header.mega.team", icon: Users, href: "/about#team" },

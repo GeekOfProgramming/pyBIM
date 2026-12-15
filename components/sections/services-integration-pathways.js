@@ -29,11 +29,11 @@ export default function ServicesIntegrationPathways({ data }) {
   return (
     <section 
       id="integration-pathways" 
-      className="scroll-mt-28 py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border relative overflow-hidden"
+      className="scroll-mt-28 py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border relative overflow-hidden"
       aria-labelledby={`${baseId}-title`}
     >
       {/* Family B (Surface / Technical) Background */}
-      <EngineeringBackdrop variant="surface" />
+      <EngineeringBackdrop variant="base" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

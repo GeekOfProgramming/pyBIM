@@ -89,11 +89,11 @@ export default function EngineeringImpact() {
   return (
     <section
       id="impact"
-      className="relative w-full py-24 lg:py-32 bg-brand-surface border-b border-brand-border overflow-hidden"
+      className="relative w-full py-24 lg:py-32 bg-brand-base border-b border-brand-border overflow-hidden"
       aria-labelledby={`${sectionId}-heading`}
     >
       {/* Background Family B: Surface / Technical */}
-      <EngineeringBackdrop variant="surface" />
+      <EngineeringBackdrop variant="base" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         

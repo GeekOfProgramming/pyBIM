@@ -77,11 +77,11 @@ export default function ServicesExecutionPipeline({ data }) {
   return (
     <section 
       id="execution-pipeline"
-      className="py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border relative overflow-hidden scroll-mt-20 lg:scroll-mt-24"
+      className="py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border relative overflow-hidden scroll-mt-20 lg:scroll-mt-24"
       aria-labelledby={`${baseId}-title`}
     >
       {/* Background Architectural Canvas (Family A - Base) */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

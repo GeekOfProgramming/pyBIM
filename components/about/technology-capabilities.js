@@ -140,11 +140,11 @@ export default function TechnologyCapabilities() {
   return (
     <section
       id="tech-stack"
-      className="relative w-full py-24 lg:py-32 bg-brand-base border-b border-brand-border overflow-hidden"
+      className="scroll-mt-28 relative w-full py-24 lg:py-32 bg-brand-surface border-b border-brand-border overflow-hidden"
       aria-labelledby={`${sectionId}-heading`}
     >
       {/* Background Family A (Base / Architectural) */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         

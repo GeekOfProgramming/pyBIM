@@ -66,11 +66,11 @@ export default function ServicesExecutionRoadmap({ data }) {
   return (
     <section 
       id="roadmap" 
-      className="scroll-mt-28 relative py-20 md:py-28 lg:py-32 bg-brand-surface border-y border-brand-border overflow-hidden"
+      className="scroll-mt-28 relative py-20 md:py-28 lg:py-32 bg-brand-base border-y border-brand-border overflow-hidden"
       aria-labelledby={`${baseId}-headline`}
     >
       {/* Family B (Surface) Architectural Background */}
-      <EngineeringBackdrop variant="surface" />
+      <EngineeringBackdrop variant="base" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

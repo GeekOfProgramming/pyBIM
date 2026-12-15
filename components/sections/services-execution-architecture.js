@@ -59,11 +59,11 @@ export default function ServicesExecutionArchitecture({ data }) {
   return (
     <section
       id="execution-architecture"
-      className="scroll-mt-28 relative py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border overflow-hidden"
+      className="scroll-mt-28 relative py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border overflow-hidden"
       aria-labelledby={`${baseId}-title`}
     >
       {/* Family A (Base) Architectural Background */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

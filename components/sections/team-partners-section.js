@@ -24,9 +24,9 @@ export default function TeamPartnersSection({ teamData }) {
     <>
       {/* 1. CORE TEAM SECTION */}
       {teamMembers.length > 0 && (
-        <section id="team" className="relative bg-brand-surface w-full border-b border-brand-border py-24 lg:py-32 overflow-hidden">
+        <section id="team" className="relative bg-brand-base w-full border-b border-brand-border py-24 lg:py-32 overflow-hidden">
           {/* Background Family B (Surface / Technical) */}
-          <EngineeringBackdrop variant="surface" />
+          <EngineeringBackdrop variant="base" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
             <div className="text-center mb-16 max-w-3xl mx-auto">

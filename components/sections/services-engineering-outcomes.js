@@ -88,13 +88,13 @@ export default function ServicesEngineeringOutcomes({ data }) {
   return (
     <section 
       id="engineering-outcomes"
-      className="scroll-mt-28 relative py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border overflow-hidden"
+      className="scroll-mt-28 relative py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border overflow-hidden"
       aria-labelledby={`${baseId}-title`}
     >
       {/* ========================================================================= */}
       {/* BACKGROUND: Family B (Surface) — Soft Architectural Drafting & Tone       */}
       {/* ========================================================================= */}
-      <EngineeringBackdrop variant="surface" />
+      <EngineeringBackdrop variant="base" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

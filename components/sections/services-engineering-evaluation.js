@@ -32,11 +32,11 @@ export default function ServicesEngineeringEvaluation({ data }) {
   return (
     <section 
       id="engineering-evaluation"
-      className="scroll-mt-28 py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border relative overflow-hidden"
+      className="scroll-mt-28 py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border relative overflow-hidden"
       aria-labelledby={`${baseId}-title`}
     >
       {/* Background Rhythm: Family A (Base / Architectural) */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

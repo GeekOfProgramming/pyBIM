@@ -47,11 +47,11 @@ export default function ServicesEngineeringCapabilities({ data }) {
   return (
     <section 
       id="capabilities"
-      className="py-20 md:py-24 lg:py-28 bg-brand-surface border-b border-brand-border relative overflow-hidden scroll-mt-20 lg:scroll-mt-24"
+      className="py-20 md:py-24 lg:py-28 bg-brand-base border-b border-brand-border relative overflow-hidden scroll-mt-20 lg:scroll-mt-24"
       aria-labelledby={`${baseId}-title`}
     >
       {/* Background Architectural Canvas (Family B - Surface) */}
-      <EngineeringBackdrop variant="surface" />
+      <EngineeringBackdrop variant="base" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         

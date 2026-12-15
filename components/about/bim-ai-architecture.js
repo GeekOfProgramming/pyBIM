@@ -8,9 +8,9 @@ export default function BimAiArchitecture() {
   const { t } = useLanguage();
 
   return (
-    <section id="bim-ai-architecture" className="scroll-mt-24 relative bg-brand-base w-full border-t border-brand-border py-24 lg:py-32 overflow-hidden text-brand-textPrimary font-sans">
+    <section id="bim-ai-architecture" className="scroll-mt-24 relative bg-brand-surface w-full border-t border-brand-border py-24 lg:py-32 overflow-hidden text-brand-textPrimary font-sans">
       {/* Background Family A (Base / Architectural) */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         

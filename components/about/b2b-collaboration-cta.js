@@ -9,9 +9,9 @@ export default function B2BCollaborationCTA() {
   const { t } = useLanguage();
 
   return (
-    <section id="collaboration" className="scroll-mt-24 relative bg-brand-base w-full py-24 lg:py-32 border-b border-brand-border overflow-hidden">
+    <section id="collaboration" className="scroll-mt-24 relative bg-brand-surface w-full py-24 lg:py-32 border-b border-brand-border overflow-hidden">
       {/* Background Family A (Base / Architectural) */}
-      <EngineeringBackdrop variant="base" />
+      <EngineeringBackdrop variant="surface" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
