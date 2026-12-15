@@ -1,6 +1,10 @@
 import puppeteer from 'puppeteer-core';
 import { spawn } from 'child_process';
 import assert from 'assert';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 console.log("=== RUNNING REAL NEXT.JS + PUPPETEER INTEGRATION TEST SUITE ===");
 
@@ -13,7 +17,7 @@ function startServer() {
   return new Promise((resolve, reject) => {
     console.log(`Starting Next.js production server on port ${PORT}...`);
     serverProcess = spawn('npm.cmd', ['run', 'start', '--', '-p', String(PORT)], {
-      cwd: 'C:/bim',
+      cwd: REPO_ROOT,
       shell: true,
       stdio: ['ignore', 'pipe', 'pipe'],
     });

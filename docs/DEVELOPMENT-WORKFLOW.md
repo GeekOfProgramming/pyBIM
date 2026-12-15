@@ -11,8 +11,8 @@ This document defines the permanent development, branching, release, and emergen
    - All feature and maintenance work originates from the latest `main`.
    - Direct pushes to `main` are restricted under repository governance; changes must land via validated Pull Requests.
 
-2. **Single Local Checkout (`C:\bim`)**:
-   - All development takes place directly in the root working directory: `C:\bim`.
+2. **Single Local Checkout (`C:\pyBIM Project Files\pyBIM-website\bim`)**:
+   - All development takes place directly in the root working directory: `C:\pyBIM Project Files\pyBIM-website\bim`.
    - **No new local Git worktrees** (`.worktrees/` is retired).
    - Only **one active task branch** is checked out at any given time.
 

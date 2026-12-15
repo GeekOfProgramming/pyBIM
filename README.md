@@ -46,7 +46,7 @@ pyBIM is a specialized engineering and software development lab for the Architec
 ## 📂 Project Structure
 
 ```
-c:\bim\
+C:\pyBIM Project Files\pyBIM-website\bim\
 ├── app/
 │   ├── [locale]/                     # Trilingual localized routing (en, it, de)
 │   │   ├── (auth)/                   # Authentication gateway
