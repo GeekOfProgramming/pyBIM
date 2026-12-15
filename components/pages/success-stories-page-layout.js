@@ -78,7 +78,7 @@ export default function SuccessStoriesPageLayout() {
       <section 
         id="success-stories"
         aria-label={t("projects.hero.aria_label") || "Success Stories Hero"}
-        className="relative w-full bg-brand-base border-b border-brand-border/60 pt-16 pb-16 md:pt-24 md:pb-20 lg:pt-28 lg:pb-24 overflow-hidden scroll-mt-28"
+        className="relative w-full bg-brand-base border-b border-brand-border/60 pt-16 pb-16 md:pt-24 md:pb-20 lg:pt-28 [@media(min-width:1024px)_and_(max-width:1279px)]:pt-[56px] [@media(min-width:1024px)_and_(max-width:1279px)_and_(min-height:800px)]:pt-[80px] lg:pb-24 overflow-hidden scroll-mt-28"
       >
         {/* Family A (Base) Unified Architectural Backdrop */}
         <EngineeringBackdrop variant="base" />
@@ -114,7 +114,7 @@ export default function SuccessStoriesPageLayout() {
               {/* H1 Title */}
               <motion.h1 
                 variants={fadeInVariants} 
-                className="text-4xl sm:text-[44px] lg:text-display font-extrabold text-brand-textPrimary tracking-tight mb-4 leading-[1.12] lg:leading-[1.14]"
+                className="text-4xl sm:text-[44px] lg:text-display [@media(min-width:1024px)_and_(max-width:1279px)]:text-[46px] font-extrabold text-brand-textPrimary tracking-tight mb-4 leading-[1.12] lg:leading-[1.14]"
               >
                 {t("projects.hero.title") || "Success Stories"}
               </motion.h1>
@@ -655,39 +655,39 @@ export default function SuccessStoriesPageLayout() {
             </div>
 
             {/* Workstream Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               {researchWorkstreams.map((ws) => (
                 <div 
                   key={ws.id}
-                  className="rounded-3xl bg-brand-card/90 dark:bg-slate-900/90 border border-brand-border/80 hover:border-cyan-500/40 p-6 flex flex-col justify-between shadow-sm transition-all duration-200"
+                  className="rounded-3xl bg-brand-card/90 dark:bg-slate-900/90 border border-brand-border/80 hover:border-cyan-500/40 p-6 flex flex-col justify-between shadow-sm transition-all duration-200 min-w-0"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <span className="text-technical font-mono text-cyan-600 dark:text-cyan-400 font-semibold">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4 min-w-0">
+                      <span className="text-technical font-mono text-cyan-600 dark:text-cyan-400 font-semibold min-w-0 break-words">
                         {ws.focusKey ? (t(ws.focusKey) || ws.focus) : ws.focus}
                       </span>
-                      <span className="text-technical font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25">
+                      <span className="text-technical font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 max-w-full whitespace-normal">
                         {ws.statusBadgeKey ? (t(ws.statusBadgeKey) || ws.statusBadge) : (t(ws.statusKey) || ws.statusBadge)}
                       </span>
                     </div>
 
-                    <h4 className="text-lg sm:text-card-title font-bold text-brand-textPrimary tracking-tight mb-2.5 leading-snug">
+                    <h4 className="text-lg sm:text-card-title font-bold text-brand-textPrimary tracking-tight mb-2.5 leading-snug break-words [overflow-wrap:anywhere]">
                       {t(ws.titleKey)}
                     </h4>
 
-                    <p className="text-body-sm text-brand-textSecondary font-normal leading-relaxed mb-6">
+                    <p className="text-body-sm text-brand-textSecondary font-normal leading-relaxed mb-6 break-words [overflow-wrap:anywhere]">
                       {t(ws.descKey)}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-brand-border/60">
+                  <div className="pt-4 border-t border-brand-border/60 min-w-0">
                     <div className="flex flex-wrap gap-1.5">
                       {ws.techTags.map((tagItem, tIdx) => {
                         const tagLabel = typeof tagItem === "object" ? (t(tagItem.key) || tagItem.fallback) : tagItem;
                         return (
                           <span 
                             key={tIdx}
-                            className="text-technical font-mono px-2 py-0.5 rounded bg-brand-surface dark:bg-slate-800 border border-brand-border text-brand-textSecondary"
+                            className="text-technical font-mono px-2 py-0.5 rounded bg-brand-surface dark:bg-slate-800 border border-brand-border text-brand-textSecondary max-w-full whitespace-normal break-words"
                           >
                             {tagLabel}
                           </span>
