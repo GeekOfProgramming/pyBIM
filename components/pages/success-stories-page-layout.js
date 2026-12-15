@@ -663,7 +663,7 @@ export default function SuccessStoriesPageLayout() {
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3 mb-4 min-w-0">
-                      <span className="text-technical font-mono text-cyan-600 dark:text-cyan-400 font-semibold min-w-0 break-words">
+                      <span className="text-technical font-mono text-cyan-700 dark:text-cyan-400 font-semibold min-w-0 break-words">
                         {ws.focusKey ? (t(ws.focusKey) || ws.focus) : ws.focus}
                       </span>
                       <span className="text-technical font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/25 max-w-full whitespace-normal">
