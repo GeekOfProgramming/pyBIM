@@ -1,6 +1,7 @@
 import "../globals.css";
 import localFont from "next/font/local";
 import Header from "@/components/layout/header";
+import { isSolutionsDevPreviewEnabled } from "@/lib/data/solutionsData";
 import Footer from "@/components/layout/footer";
 import GoToTop from "@/components/layout/go-to-top";
 import { LanguageProvider } from "@/lib/LanguageContext";
@@ -100,6 +101,8 @@ export function generateStaticParams() {
 }
 
 export default function RootLayout({ children, params }) {
+  const showSolutionsPreview = isSolutionsDevPreviewEnabled();
+
   return (
     <html lang={params?.locale || "en"} className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
@@ -112,7 +115,7 @@ export default function RootLayout({ children, params }) {
         <ThemeProvider>
           <LanguageProvider>
             <div className="fixed inset-0 -z-10 bg-brand-base" />
-            <Header />
+            <Header showSolutionsPreview={showSolutionsPreview} />
             <main className="pb-20 lg:pb-0">{children}</main>
             <GoToTop />
             <Footer />

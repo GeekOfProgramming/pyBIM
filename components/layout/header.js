@@ -60,7 +60,7 @@ const pyBimRightMenu = {
 const SCROLL_SHRINK_Y = 56;
 const SCROLL_EXPAND_Y = 12;
 
-export default function Header() {
+export default function Header({ showSolutionsPreview = false }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
@@ -153,6 +153,10 @@ export default function Header() {
 
   if (pathname?.startsWith("/admin")) return null;
 
+  const visibleNavItems = showSolutionsPreview
+    ? [...navItems, { href: "/solutions", tKey: "header.nav.solutions" }]
+    : navItems;
+
   return (
     <header className={`sticky top-0 z-[1000] border-b border-brand-border bg-white/95 dark:bg-brand-base/90 dark:border-white/10 backdrop-blur-xl transition-[padding,box-shadow,background-color] duration-200 ${isScrolled ? "py-2 shadow-sm" : "py-4"}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-8">
@@ -177,13 +181,16 @@ export default function Header() {
           </div>
         </Link>
         <nav className="hidden items-center gap-2 text-sm lg:flex">
-          {navItems.map((item) => {
+          {visibleNavItems.map((item) => {
             const localizedHref = getLocalizedUrl(item.href);
-            const isActive = pathname === localizedHref || pathname === item.href;
+            const isActive = item.href === "/"
+              ? (pathname === localizedHref || pathname === item.href)
+              : (pathname === localizedHref || pathname === item.href || pathname?.startsWith(localizedHref + "/"));
             return (
               <Link 
                 key={item.href} 
-                href={localizedHref} 
+                href={localizedHref}
+                aria-current={isActive ? "page" : undefined}
                 className={`transition px-4 py-2 rounded-full font-medium ${isActive ? "text-blue-700 dark:text-brand-primary bg-brand-primary/10" : "text-brand-textSecondary hover:text-brand-primary hover:bg-brand-surface"}`}
               >
                 {t(item.tKey)}
